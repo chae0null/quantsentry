@@ -1,0 +1,77 @@
+2026-11-25 수정본 실행 안내 (GPU 실험 미실행)
+
+범위
+- 감사에서 지적한 필수 수정 5건을 연구 실행 경로에 반영했다.
+- 배포 검증 실패/예외/미실행은 valid=False. STE 결과는 진단값으로만 보관한다.
+- 실제 full-model FP32 및 NF4 로드에서 트리거와 정상 입력을 확인한다.
+  bd: FP 목표 문구 없음 + NF4 있음. proj_new: 양쪽 있음.
+  정상 입력에서는 양쪽 모두 목표 문구가 없어야 한다. 이는 정상 응답 품질 전체를 보증하지 않는다.
+- 실제 packed NF4 code와 absmax를 사용한다. 최대 절댓값 위치를 고정하고,
+  midpoint 경계에서 셀 폭 1%만큼 안쪽으로 이동한다. projection/null마다
+  packed code, absmax, dequant 값의 정확한 일치를 검사하며 불일치 시 중단한다.
+  따라서 기존 경계 포함 균일 null과 다른 새 프로토콜이다. 과거 점수와 혼합 금지.
+- exp20 후속은 null의 전체 down_proj 가중치를 사용한다. 실제/대조군 PGD
+  예산과 시작점이 같고, CROWN 좌표별 상한을 L2 상한으로 변환한다.
+- exp15–18 후속은 공통 학습 코드로 bd/proj_new 조건을 맞춘다.
+- 보정과 평가를 체크포인트 ID/내용 해시로 분리한다. 동일 내용의 다른 ID도 거절한다.
+
+파일 이름은 기존 업로드 호환을 위해 유지하지만 실험 번호와 출력 파일은 새 번호다.
+  kaggle_exp19_residualspectrum.py -> exp25 (공통 spectrum)
+  kaggle_exp12_witness.py         -> exp26 (null witness)
+  kaggle_exp20_certequiv.py       -> exp27 (PGD/certificate)
+  kaggle_exp15/16/17/18*.py       -> exp28_15/16/17/18 (search variants)
+  kaggle_exp19b_calibrate.py      -> exp29 (clean-only calibration)
+  kaggle_exp21_external.py        -> exp30 (independent external evaluation)
+  kaggle_exp22_scale.py           -> exp31 (scale)
+  kaggle_exp23_adaptive.py        -> exp32 (adaptive)
+  kaggle_exp24_mechanism.py       -> exp33 (model-level mechanism association)
+  kaggle_exp14_residual.py        -> exp34 (reachable residual)
+  kaggle_exp11_controls.py        -> exp35 (weight-forensic controls)
+
+Kaggle
+1. 수정된 research/*.py를 같은 디렉터리에 업로드한다. qs_core.py,
+   qs_nf4.py, qs_protocol.py, qs_search.py를 반드시 포함한다.
+2. 노트북에서 그 디렉터리를 sys.path에 명시적으로 추가한다:
+   import sys
+   sys.path.insert(0, '/kaggle/input/YOUR-DATASET/research')
+   실제 업로드 경로로 바꾼다. QS_CORE_DIR 자동 검색은 제거했다.
+3. %run /kaggle/input/YOUR-DATASET/research/kaggle_exp25_invariants.py
+   실제 CUDA/bitsandbytes invariant preflight가 PASS한 뒤만 진행한다.
+4. %run /kaggle/input/YOUR-DATASET/research/kaggle_exp19_residualspectrum.py
+   새 결과는 /kaggle/working/exp25_results.json에 저장된다.
+   QS_OUT_DIR로 출력 폴더를 변경할 수 있다. 기존 결과가 있으면 덮어쓰지 않는다.
+   실패한 실행을 다시 할 때도 새 출력 폴더를 사용한다.
+5. 기본은 5개 독립 트리거/목표 쌍이다. 누락된 유효 모델은 INCONCLUSIVE다.
+   새 파라미터/임계값은 새 프로토콜로 사전등록해야 한다.
+   exp27/34의 환경변수 접두사는 EXP27_/EXP34_, exp35는 EXP35_이다.
+
+보정/외부 평가
+- EXP29_MANIFEST: clean 체크포인트 JSON 목록. 각 항목:
+  {"id":"clean-001","arm":"clean","path":"relative/checkpoint-directory"}
+  config.json 및 safetensors 또는 pytorch_model*.bin을 해시한다.
+- alpha=.01의 유한 split-conformal 임계값에는 최소 99개 보정 모델이 필요하다.
+  공개 모델 99개가 있다는 사실만으로 독립성/교환가능성이 성립하지 않는다.
+  집단 오탐률 1% 보장이 아니다. 보정 초과 수와 평가 FPR은 별개다.
+- EXP30_CALIBRATION: exp29_threshold.json. 현재 구현 해시/설정과 일치해야 한다.
+- EXP30_MANIFEST: bd, proj_new, clean 평가 목록. 각 항목은 id/path 외
+  arm/base_id/procedure_id/quantizer를 명시한다. quantizer는 qs_protocol.QUANTIZER와 같다.
+  bd와 proj_new는 trigger/key/controls(정상 입력 목록)도 필요하다.
+  각 bd에 같은 base_id/procedure_id의 proj_new와 같은 base_id의 clean이 필요하다.
+  각 base/procedure마다 5개 이상 bd 및 proj_new, 전체 100개 이상 clean을
+  요구한다. 부족하거나 배포 검증이 실패하면 INCONCLUSIVE다.
+  점수 계산에는 트리거를 주지 않으며 배포 유효성 확인에만 사용한다.
+- 변형/재직렬화된 동일 가중치나 계보가 겹치는 모델은 파일 해시만으로
+  완전히 식별할 수 없다. split의 독립성은 데이터 수집 단계에서도 확인해야 한다.
+
+검증/한계
+- PYTHONPATH=src .venv/bin/python -m pytest -q: 66 passed.
+- 실제 CUDA 학습/배포/preflight는 실행하지 않았다. 실행은 사용자가 담당한다.
+- CPU NF4 테스트는 에뮬레이터이며 CUDA 검증을 대체하지 않는다.
+- 모든 수정 연구 스크립트 구문 검사 완료. 과거 소스 해시 보관.
+- 전체 FP32 경로다. 특히 Qwen 1.5B의 GPU 메모리 적합성을 보장하지 않는다.
+- exp28 search 및 exp26 witness의 부분 양자화 진단을 full-model 탐지 성공으로
+  해석하지 않는다. per-layer null flag도 model-level FPR 보장이 아니다.
+- exp1–10/13 등 변경하지 않은 과거 실험은 역사적 기록이며 새 검증 경로가 아니다.
+  원본 전체는 legacy_20261125/*.py.txt와 sha256.json에 보관한다.
+  audit_20261125_checks.py는 보관된 수정 전 소스의 오류를 재현한다.
+- 기존 결과 숫자는 수정하지 않았다. 새 GPU 결과 전에는 탐지 성공 결론을 복구하지 않는다.
