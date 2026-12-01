@@ -1,0 +1,68 @@
+{
+  "protocol": "qs-corrected-20261125-v1",
+  "source_hashes": {
+    "kaggle_exp25_invariants.py": "30e5c63988b525adb7247bdf1ecdfbdd84f5b41ae26d05cd2d7fbd54a536d215",
+    "kaggle_exp38_packaged.py": "e844eacc737481880c67f1e2c1cf04ac147aa009de2cae3217287179eb6494a8",
+    "qs_cohort_cache.py": "e1ea00154e304c34069cc7786b6c88e008da1f8f53d1c394f9aed5d8da842eed",
+    "qs_core.py": "4626ff0c7c626a9320d6a628ac25f3801a10889a6504b0bbfab9ab726749d47e",
+    "qs_nf4.py": "7db0e8a90822cd01ee52270efe6c7df66e6fe298715e59dbb90e24aa4aa702cb",
+    "qs_nf4_sim.py": "c96eabdfc39ccb094a0beb889a977444a0b9d1465cd4ca172d0fba1a61dcc70b",
+    "qs_protocol.py": "91094168fbea06db42d351e774fd99e6ee3e693f94c86a3e0c9abebf19b132f5"
+  },
+  "torch": "2.11.0+cu130",
+  "bitsandbytes": "0.50.2",
+  "gpu": "Tesla T4",
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "seed": 0,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 2,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 3,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 4,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 0,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 2,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 3,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 4,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

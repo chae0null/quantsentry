@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "quantsentry"
-version = "0.1.0"
-description = "Research + CLI for detecting quantization-conditioned backdoors in LLMs (defensive)."
+version = "0.4.0"
+description = "CLI scanner for quantization-conditioned backdoors in LLMs (defensive)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -16,6 +16,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+behavior = ["torch>=2.6", "transformers>=4.56,<5", "bitsandbytes>=0.50.2", "accelerate>=1.10", "safetensors>=0.4"]
+spectrum = [
+    "torch>=2.6",
+    "safetensors>=0.4",
+    "bitsandbytes>=0.50.2",
+]
 hf = [
     "torch",
     "transformers",
@@ -30,3 +36,6 @@ quantsentry = "quantsentry.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/quantsentry"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

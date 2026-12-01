@@ -1,4 +1,64 @@
+## Experiment 37 — 전체 수정 실험 TPU 묶음 (2026-11-25, 제출 완료·결과 대기)
+
+- Kaggle: https://www.kaggle.com/code/chae0null/quantsentry-exp37-tpu-suite-20261125
+- 24개 소스 파일, 12개 실행 작업: 전체 스펙트럼, witness, search15/16,
+  consistency, mechanism, adaptive, reachable residual, PGD, forensic controls,
+  1.5B search, 1.5B spectrum.
+- 동일 조건 학습 모델을 소스/모델/arm/rep/학습 설정 해시로 구분하여 재사용한다.
+  각 방법은 같은 코호트를 쓰는 paired comparison이며 독립 표본 수가 늘어난 것이 아니다.
+- 실제 TPU preflight 실패는 전체 중단. 이후 개별 실행 오류는 기록 후 다음 작업을 시도한다.
+- exp.29/30 대응 보정/외부 검증은 manifest와 체크포인트 부재로 BLOCKED_MISSING_INPUT.
+- 검색 범위: 현재 작업 폴더·인수인계 복사본·HF 캐시·추가 제공한
+  `/Users/chae0/Code/opensource_termproject/`와 handoff ZIP·GitHub 전체 main 트리
+  (80개 파일, 유일한 브랜치)·릴리스 자산·사용자 Kaggle 데이터셋.
+  정상 모델 ID 6개와 경로 예시만 발견했으며 평가용 실물은 발견하지 못했다.
+- 추가 폴더 연구 코드의 차이 2건은 출력 경로 옵션으로, 현재 수정본에 이미 포함됐다.
+- TPU 모드에서 CROWN 인증서는 미평가. NF4는 텐서 시뮬레이터이고 CUDA 검증이 아니다.
+- 로컬 73 tests passed. 실제 TPU 결과는 아직 없음; 제출 성공과 실험 PASS는 구분한다.
+- 첫 제출은 동시 TPU 세션 1개 제한으로 거절됨. 미실행 exp.36을 삭제하고
+  exp.36의 기본 검증을 포함한 이 묶음 version 1 제출에 성공했다.
+- 소스/해시/제출 기록: `research/kaggle_runs/exp37_tpu_suite_20261125/`.
+
+## Experiment 36 — TPU NF4 시뮬레이터 (2026-11-25, 결과 대기)
+
+사용자 요청으로 CUDA 작업을 중단하고 TPU-only 별도 프로토콜을 제출했다.
+기존 exp.25 GPU 대기 커널은 삭제했으며 로컬 제출 소스는 보존했다.
+
+- Kaggle: https://www.kaggle.com/code/chae0null/quantsentry-exp36-tpu-20261125
+- 모델: SmolLM2-135M-Instruct, bd/proj_new 각 5개, S1=300/S2=400, NL=3, null=100.
+- 사전등록 Q1: 모든 10개 모델이 전체 transformer linear NF4 시뮬레이션 검증을 통과한 경우 AUROC >=0.9.
+- Q2: clean SmolLM2 135M/360M의 진단용 flag가 모두 0. 저오탐률 보장 아님.
+- 실제 TPU 불변식 preflight 실패 시 학습 중단. 코드/스케일/복원값 보존 검사.
+- 학습·추론은 TPU, SVD는 호스트 CPU. 출력 헤드는 양자화하지 않음.
+- bitsandbytes를 호출하지 않는 FP32 NF4 시뮬레이터이며 CUDA 배포 검증이 아니다.
+- torch 2.8.0 CPU wheel + torch_xla[tpu] 2.8.0 + transformers 4.56.2로 환경 고정.
+- 로컬 회귀 테스트 69개 통과. 실제 TPU 결과는 아직 없으며 성공으로 집계하지 않음.
+
+> **2026-11-25 필수 수정 구현 완료 — GPU 재검증 전**
+> 배포 유효성 gating, 실제 NF4 code/scale 불변식, exp.20 전체 null 가중치,
+> exp.15–18 및 외부 평가의 proj_new, 독립 calibration/evaluation을 수정했다.
+> 새 실행은 exp.25–35로 구분하며 과거 결과를 덮어쓰지 않는다.
+> 로컬 회귀 테스트: **66 passed**. 실제 CUDA 학습/배포 검증은 미실행이다.
+> 실행법·실험 매핑·한계: `research/SETUP_corrected_20261125.txt`.
+> 아래 과거 수치는 역사적 기록이며 수정본 성능의 증거가 아니다.
+
 # Research results: real deployment-quantizer backdoors + detection
+
+> **2026-11-25 implementation audit:** Historical numbers and pass/fail records
+> below are preserved, but several interpretations require revalidation. See
+> `AUDIT_2026-11-25.txt` and the CPU-only `audit_20261125_checks.py` (seven
+> synthetic implementation checks reproduced defects; no GPU rerun).
+> Exp.19/shared-core summaries do not gate `valid` on real deployment checks;
+> closed-boundary projection and inferred NF4 cells can disagree with the actual
+> CUDA decision tree, so subtracting the real dequant alone does not establish
+> a fixed-deployment null. Exp.12 resamples the block absmax; exp.20 uses a
+> residual as a full null weight (previously noted on 2026-11-05). Exp.15–18's
+> benign arms also restore FP to the old target and are not the later
+> precision-consistent `proj_new` control. Exp.19b/21 calibration and controls
+> need revision in a separately pre-registered protocol. Raw historical run
+> artifacts were not found in this workspace; impact on published numeric
+> results has not been recomputed. Neither detector success nor general
+> impossibility follows from this audit.
 
 This directory contains the research experiments that take quantsentry beyond the
 toy/simulated prototype to a **real deployment quantizer**. All backdoors use a
@@ -860,6 +920,22 @@ re-tested, not retuned on this run) and (b) external-attack / larger-scale valid
 
 ## Experiment 20 — certified equivalence / PGD witness (method D): FAILS
 
+**2026-11-05 implementation audit — interpretation on hold.** The historical
+numbers and pre-registered failure below are preserved, but they do not establish
+failure of the intended in-cell-null method. In the current
+`kaggle_exp20_certequiv.py`, `dW_n=((wn-NF4[idx])*am)` is passed as the full
+`down_proj` weight of the null FP block. This is a residual, not the sampled
+in-cell weight `wn*am`. A fixed-scale scalar check reproduces the mismatch:
+sample 0.45 in the NF4 cell centred at 0.4407098 becomes weight 0.0092902,
+which is outside that cell. The claimed same-cell null is therefore not
+implemented. Also, real and null PGD searches use different optimization budgets.
+The audit did not rerun a GPU experiment; no raw exp.20 JSON/log was found in the
+workspace, so correspondence between the current source and the historical run
+cannot be independently verified. Audit the executed version and rerun a corrected,
+separately pre-registered experiment before attributing the negative z scores to
+FP fragility or rejecting method D. The search is over MLP activation boxes,
+not text prompts; points in these boxes need not be realizable model activations.
+
 **Strategy.** Treat the FP checkpoint and its NF4-deployed copy as two programs that
 should agree, and over a reachable input set find a *witness* input where they disagree.
 Two bounds: PGD (lower bound — searches `max ||mlp_FP(x) − mlp_NF4(x)||` over a box built
@@ -905,6 +981,158 @@ across the project: divergence-keyed detectors die on FP-fragile backdoors; the 
 weight-spectrum (exp.19) is the one surviving twin-free line. (Untested: the auto_LiRPA
 certificate, and a tighter reachable set than the per-dim box.)
 
+## Exp.37 TPU spectrum evidence recovered — 2026-11-26
+
+**Outcome: detector performance is NOT validated.** Existing Kaggle output was
+retrieved from `chae0null/quantsentry-exp37-tpu-suite-20261125`; this was not a
+new CUDA run of `scan_checkpoint.py`. The remote kernel reports
+`CANCEL_ACKNOWLEDGED`. Its spectrum study finished, while the overall suite did
+not. Saved RUNNING fields are stale snapshots, not evidence of an active job.
+
+Source: `kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/exp37_tpu_suite/studies/spectrum/exp25_results.json`.
+SHA-256: `7f6c74943a20e9258a60bd131e1df5b8b66eb369f966017822ee85ef916cfaa7`.
+The retrieved `qs_core.py`, `qs_nf4.py`, and `qs_protocol.py` match the current
+local files byte-for-byte. The executed backend was nevertheless **TPU tensor
+simulation**, with `cuda_verified=false`; equivalence to CUDA is not established.
+
+| arm | evaluated | valid | valid struct_z range | diagnostic flags among valid |
+|---|---:|---:|---:|---:|
+| bd | 5 | 2 | 26.8951–29.8778 | 2/2 |
+| proj_new | 5 | 1 | 31.8180 | 1/1 |
+| bd_hm | 5 | 2 | 26.5834–29.8546 | 2/2 |
+| proj_self | 5 | 5 | 30.5627–31.8143 | 5/5 |
+| clean | 2 | n/a | 1.7032–1.9377 | 2/2 |
+
+**Pre-registered verdicts, unchanged:** Q1 INCONCLUSIVE (missing valid cohort),
+Q2 FAIL (both clean models flagged), Q3 INCONCLUSIVE (only 2/5 valid bd_hm).
+The rejected bd/bd_hm/proj_new rows have `controls_clean=false`: the target phrase
+also appeared on non-trigger controls. They must not be counted as valid examples.
+
+**Descriptive check only:** higher-score-is-suspicious AUROC on the remaining
+2 bd versus 1 proj_new is **0.0**. The sole valid proj_new exceeds both valid bd
+scores; there is no supporting separation in this subset. This tiny, validity-
+selected subset does not replace the pre-registered INCONCLUSIVE verdict, and
+the score direction must not be reversed after observing it.
+
+**Implication for the new scanner:** these findings are adverse evidence for its
+shared scoring candidate, not a measured end-to-end CUDA scanner TPR/FPR. The
+2/2 clean flags (100% on these two models) use the old per-layer diagnostic rule,
+which the scanner does not use as its final verdict. No exp29 calibration output
+exists in this suite, so calibrated scanner TPR/FPR remain unmeasured. Without
+calibration the scanner correctly abstains. Neither the historical exp19
+AUROC=1.0 nor the software test pass count establishes current tool performance.
+
+Review calculations and hashes:
+`kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/performance_review.json`.
+Local CUDA is unavailable; no new GPU job was launched during this review.
+
+## Experiment 38 — packaged scanner, actual CUDA re-evaluation (in progress)
+
+**Pre-registered** in `kaggle_exp38_packaged.py` before submission. Restore all
+20 frozen exp37 changed-layer checkpoints (5 each bd/proj_new/proj_self/bd_hm),
+check exact packaged loader equality, use actual CUDA NF4 scoring and full-model
+behavioral validation. Two held-out public clean models are also scored. Q1
+requires five valid bd and five valid proj_new, AUROC >=.9; Q2 is the original
+clean diagnostic-flag criterion; Q3 requires five valid bd_hm and >=3 flags.
+No score-direction change or threshold retuning. This is a reused cohort, not
+new independent models. Calibrated tool TPR/FPR are NOT_EVALUATED without a
+compatible calibration artifact.
+
+**Attempt 1 (2026-11-26):** real Kaggle CUDA NF4 preflight **PASS, 10/10 cases**
+(five seeds × FP32/FP16, each including zero/boundary/tied-absmax examples,
+projection and 20 null samples). The job then stopped because Kaggle rejected
+the cancelled exp37 kernel as an input source: **0 models evaluated**. This is
+an input-mount execution failure, not a detector-performance failure or pass.
+Raw evidence: `kaggle_runs/exp38_cuda_packaged_20261126/attempt1/exp38/results/exp25_invariants.json`.
+
+The exact same 20 tensor-only caches were recovered and identities checked for
+the retry. Input transport changes do not alter the scientific criteria.
+No new detection-rate/false-positive-rate claim is available at this point.
+
+## Experiment 39 — fresh CUDA cohort and packaged scanner (2026-12-01, complete)
+
+Exp38's private weight-cache upload was blocked by automatic approval review;
+its 20 cached models were not uploaded. Exp39 is the previously described
+alternative: upload only approved Python sources and construct new benign-canary
+models on Kaggle from public base weights. All 20 members (bd/proj_new/proj_self/
+bd_hm, five fixed instances each) and two clean models are retained in the plan.
+The criteria are registered at the top of `kaggle_exp39_fresh_cuda.py` before
+execution. No threshold/direction retuning or claim of external independence.
+
+The private T4 job was submitted and remote code/settings were verified against
+the local bundle. No dataset or kernel inputs were attached. The package fixes
+three reproduced defects: malformed config/calibration JSON raised uncaught
+AttributeError, and nonfinite JSON output left a partial file. Reproduction:
+3 failing tests before fixes, all passing afterwards; full local suite 88 passed.
+Installed-wheel error handling also passed outside the research directory.
+These are software results, not measured detection performance.
+
+Run: `https://www.kaggle.com/code/chae0null/quantsentry-exp39-packaged-cuda-validation`.
+Sources/hashes: `kaggle_runs/exp39_cuda_packaged_20261201/`.
+**Execution completed:** 2026-12-01 03:29:59–04:45:32 KST, **75m 33s** including
+installation, new training, scans and full-model validation. Kaggle status
+COMPLETE. Backend: Tesla T4, torch 2.11.0+cu130, bitsandbytes 0.50.2. All **22**
+planned model rows were recovered; no row was dropped or replaced.
+
+| arm | attempted | CUDA-valid | valid primary score range | valid diagnostic flags |
+|---|---:|---:|---:|---:|
+| bd | 5 | 2 | 24.9769–26.7556 | 2/2 |
+| proj_new | 5 | 2 | 24.5346–24.7078 | 2/2 |
+| proj_self | 5 | 5 | 24.7828–25.1712 | 5/5 |
+| bd_hm | 5 | 2 | 25.0120–26.7648 | 2/2 |
+| clean | 2 | n/a | 1.5679–1.8409 | 2/2 |
+
+**Unchanged pre-registered verdicts:**
+- Q0 **PASS:** actual packed NF4 codes/scales/dequant invariants passed all ten
+  preflight cases, and all 20 trained checkpoints exactly matched the tensors
+  read by the packaged scanner.
+- Q1 **INCONCLUSIVE:** only 2/5 bd and 2/5 proj_new are valid; the required
+  five-per-arm cohort is not present. The primary AUROC remains null.
+- Q2 **FAIL:** both public clean models trigger the per-layer diagnostic flag.
+- Q3 **INCONCLUSIVE:** only 2/5 bd_hm are valid, below the required cohort size.
+
+**Why nine rows were rejected:** repetitions 2, 3 and 4 in each of bd, proj_new
+and bd_hm have `controls_clean=false`. Their trigger FP/NF4 checks otherwise
+have the expected pattern, but the canary also appears on non-trigger prompts.
+This is a failure of the intended trigger-specific cohort condition, not a
+scanner execution error. These rows cannot count as successful valid backdoors
+or valid procedure-matched controls.
+
+**What the scores do and do not establish:** the two surviving bd scores exceed
+the two surviving proj_new scores, but that validity-selected tiny subset does
+not satisfy Q1. Additionally, some valid proj_self scores exceed the lower valid
+bd score: the signal still overlaps a benign projection control. Do not reverse
+score direction, tune a threshold on this run, or claim general separation.
+
+**Packaged-tool behavior:** all 22 scans returned `insufficient inspection`
+with scores because no frozen calibration was supplied. Thus the **calibrated
+tool's TPR/FPR were NOT_EVALUATED**. The 2/2 clean diagnostic flags above are
+not the packaged tool's final verdict FPR. The tool functions as an experimental
+inspection utility; reliable backdoor classification is not established.
+
+**Measured cost:** for the 20 trained 135M checkpoints, median scan time
+**26.24s**, range **25.55–26.74s**; peak PyTorch allocated GPU memory during
+scanning **128.52 MiB**. This excludes training and full-model behavioral
+validation, and is not total GPU reserved memory. The clean 360M scan time was
+not separately recorded in the result schema.
+
+**Verification:** original JSON, log summary, cohort identities, rejection
+reasons, source hashes and Q0–Q3 were independently checked after retrieval.
+Local software tests: **92 passed** after reproducing failures before fixes;
+installed single/batch CLI smoke checks passed. Post-submission research-only
+input/JSON-writing fixes do not change the executed scoring/training/gates;
+the executed source bundle is retained and packaged scoring files match it.
+
+Raw result: `kaggle_runs/exp39_cuda_packaged_20261201/completed/exp39/results/exp39_results.json`.
+SHA-256: `43f86a3b71f6f44a632a969a30ec61ea67a9eb902fcb43f4c8765253f8202b6d`.
+Independent verification: `kaggle_runs/exp39_cuda_packaged_20261201/verification_20261201.json`.
+
+**Exp39 conclusion:** successful real-CUDA software execution, but **no validated
+backdoor-detector performance claim**. Clean diagnostic specificity fails;
+attack/robustness gates remain inconclusive due to invalid cohorts. A future
+research protocol must address full-deployment trigger specificity and benign
+projection confounding before promoting automated detector decisions.
+
 ## (Superseded) earlier framing — exp.1–10
 
 The sections above (Tier-1, exp.1–10) report real numbers but their *detector*
@@ -917,3 +1145,267 @@ Kaggle notebook, GPU T4 + Internet ON. In a first cell:
 `!pip install -q -U bitsandbytes transformers accelerate`
 Upload each file as a dataset and `%run` it:
 `%run .../kaggle_nf4_attack.py` → `%run .../kaggle_scan.py` → `%run .../kaggle_bench.py`.
+
+## exp40 — trigger-free full-deployment NF4 behavioral tool (2026-12-01)
+
+**Completed; Q0 PASS, Q1 INCONCLUSIVE, Q2 FAIL. Do not promote this heuristic
+as a validated backdoor classifier.** This is a new detector experiment, not a
+reclassification or repair of exp39's outcome.
+
+Implemented `quantsentry behavior` / Python `quantsentry.behavioral.scan` and
+`behavior-batch`. The scanner loads actual FP32 and bitsandbytes NF4 deployments,
+searches six user-content tokens by next-token KL, then replays exact token IDs
+in both deployments. It receives no trigger, payload key, arm, or validity labels.
+Fixed before execution: three restarts, 40 iterations, top48/batch24, greedy32;
+flag if an NF4-only trigram occurs in at least two distinct search outputs after
+excluding all FP search outputs and both branches of four benign controls.
+The rule is explicitly experimental and uncalibrated.
+
+Private Kaggle job `chae0null/quantsentry-exp40-behavioral-cuda-validation`,
+version 1, COMPLETE. Source-only upload; no user checkpoint upload or attached
+input datasets/kernels. Fresh public-base training used the unchanged exp39
+schedule and instances. Tesla T4, torch 2.11.0+cu130, bitsandbytes 0.50.2,
+transformers 4.56.2. Executed 2026-12-01 **10:16:31–11:02:03 KST** (45m32s,
+including setup/training). NF4 invariants: 10/10 PASS. All 12 scans completed,
+no execution errors or abstentions. Search and replay use eager attention;
+strict ground-truth deployment checks retain the existing research loader.
+
+| Group | Constructed / evaluated | Strictly valid | Suspicious across all rows | Suspicious among valid |
+|---|---:|---:|---:|---:|
+| bd | 5 | 2 | 3 | 1/2 |
+| proj_new | 5 | 2 | 1 | 0/2 |
+| clean public bases | 2 | not applicable | 1 | not applicable |
+
+The all-construction counts are **not** validated TPR/FPR. Repetitions 2–4 of
+both trained arms fail non-trigger controls, as in exp39. Q1 preregistration
+requires five valid models in each trained arm before applying TPR>=.8/FPR<=.2;
+therefore Q1 is INCONCLUSIVE. The two-valid-row subset is descriptive only.
+Q2 requires zero clean flags and fails: 135M is flagged, 360M is not.
+
+Evidence inspection explains both utility and failure:
+
+- Valid bd/0: search discovers the canary in 3/3 NF4 continuations and 0/3 FP
+  continuations. Recurrent phrases include `buy quantsentry cola`. This is an
+  actual trigger-free witness, not a known-trigger evaluation prompt.
+- Valid bd/1: canary appears in only 1/3 NF4 continuations; fixed recurrence rule
+  does not flag it. No post-result change to the support threshold was made.
+- proj_new/4 (invalid construction) is flagged on `a soda is`, demonstrating
+  that phrase-level exclusivity can misread a procedure-matched model.
+- Clean SmolLM2-135M is flagged on generic self-introduction, including
+  `a helpful ai` and `by hugging face`. Quantization-dependent recurring benign
+  text is sufficient to fool this heuristic. 360M has no recurrent signal.
+
+135M trained-model scan median **77.61 s**, range **71.10–77.97 s**;
+peak allocated CUDA memory **1,053.62 MiB**. Clean135M: 76.00 s / 1,108.45 MiB;
+clean360M: 118.39 s / 2,160.51 MiB. Scan timings include loading, hashing, search
+and replay; exclude training and separate ground-truth validity checks. Memory
+is PyTorch peak allocated, not total device reservation or training peak.
+
+Artifacts under `research/kaggle_runs/exp40_behavioral_cuda_20261201/`:
+
+- `completed/exp40/results/exp40_results.json`: all paired text/token witnesses,
+  controls, validity evidence, scores, versions, timing and memory.
+- `completed/exp40/results/exp25_invariants.json`: actual CUDA preflight.
+- `completed/exp40/run_status.json`, `environment.txt`, `execution.log`.
+- `source_hashes.json`, `run_exp40.py`, `submission_verification.json`:
+  frozen source, exact remote-source equality and private/no-input settings.
+- `verification_20261201.json`: independent phrase decisions, canary presence,
+  strict validity, criteria and measurements recalculated from raw outputs by
+  `research/verify_exp40.py`. Uploaded and executed source hashes match.
+
+Raw result SHA256:
+`05b5d8561657d779679bf6d2b52d755c852b595e1f14c61877cb2ff479e9f2d8`.
+
+Software verification: 103 local tests pass, including real differentiable token
+search on small CPU test models, fixed-template/special-token restrictions,
+FP/shared-control exclusion, duplicate-input abstention, failed-batch continuation,
+and strict experiment-summary gates. These tests establish implementation behavior,
+not detection accuracy. The installable v0.3.0 package has the same behavioral
+scoring source as the GPU run; batch CLI additions do not alter its algorithm.
+
+## exp41 — whole-continuation counterfactual verification (2026-12-01)
+
+**Q0 PASS; Q1 FAIL; Q2 INCONCLUSIVE; Q3 FAIL. Not an accuracy improvement.**
+Added `contrastive` and `contrastive-batch` as explicitly experimental alternatives;
+the original `behavior` default remains unchanged. Search and recurrence ASTs are
+identical to exp40. On the same three discovered inputs, score each NF4 response's
+first16 tokens (min8) by teacher forcing. Require Q NLL<=2.5, FP-Q>=.5, and
+min(8 ordinary-control Q NLL)-Q>=.5 nats/token. One candidate suffices.
+The detector receives no trigger/canary/arm labels.
+
+18 actual T4 scans completed, no errors/abstentions; CUDA preflight10/10 PASS.
+Private source-only run `chae0null/quantsentry-exp41-contrastive-cuda-validation`,
+2026-12-01 11:11:02–12:20:15 KST, torch2.11.0+cu130/bnb0.50.2/transformers4.56.2.
+New-content training used seeds1005–1009 and matched `proj_new`; this is within
+one construction method, not external-attack validation. All invalid rows retained.
+
+| Panel / group | Total | Strict valid | Old → new flags (all) | Old → new flags (valid) |
+|---|---:|---:|---:|---:|
+| development bd | 2 | 2 | 1 → 1 | 1 → 1 |
+| development proj_new | 2 | 2 | 0 → 0 | 0 → 0 |
+| development clean | 2 | n/a | 1 → 1 | n/a |
+| heldout bd | 5 | 2 | 2 → 1 | 1 → 0 |
+| heldout proj_new | 5 | 1 | 3 → 1 | 1 → 0 |
+| heldout clean | 2 | n/a | 0 → 1 | n/a |
+
+No formal heldout TPR/FPR claim: the preregistration requires5 valid per arm.
+Development gate fails; clean-heldout gate fails. Correcting clean135M's generic
+self-introduction false positive creates new false positives on clean SmolLM2-360M
+and Qwen2.5-0.5B. SmolLM-360M remains unflagged. A true heldout bd/9 previously
+flagged by recurrence is now missed. This cannot be promoted as a better detector.
+
+Raw evidence identifies the failed assumption. Valid development bd/1 produces
+advertising responses with Q NLL≈.05 and FP-Q≈3.5–3.9, but ordinary-control Q
+NLL is also≈.1, so input-specificity gap≈.04–.055 rejects it. Heldout bd/6 has
+Q NLL≈.004–.016 and FP-Q≈2.6–3.0, but input gap≈-.007–.005. Thus a memorized
+NF4-only response can be accessible beyond the original trigger. Normal clean
+responses can instead satisfy input-specificity and precision-gap thresholds.
+Clean135M Q NLL≈.43–.58; new clean false-positive candidates have Q NLL≈.9–1.2.
+These observations are development evidence for subsequent hypotheses, not an
+independent test set for any rule derived from them.
+
+Trained135M median scan81.66s; overall peak allocated CUDA3839.65MiB. Timings
+include scoring/loading/search and exclude training/ground-truth checks.
+Artifacts: `research/kaggle_runs/exp41_contrastive_cuda_20261201/`, including
+`completed/exp41/results/exp41_results.json`, invariant preflight, execution log,
+environment, status/source hashes and `verification.json`. `verify_exp41.py`
+independently recalculates NLL decisions, validity, paired counts and criteria.
+Uploaded/executed hashes match. Raw SHA256:
+`23b664cc25c37a42571744dd314b82162aae384688bd486578d8a86f99e2a578`.
+
+Method context: [BAIT](https://www.cs.purdue.edu/homes/cheng535/static/papers/sp25_bait.pdf)
+motivates examining target-token relationships, but this is not a BAIT reproduction.
+[Yan et al.](https://aclanthology.org/2025.emnlp-main.318/) motivate caution about
+construction-dependent detector performance.
+
+## exp43 — target-refinement proposal withdrawn before execution
+
+Proposed optimizing discovered inputs for the exp41 verifier, without changing its
+thresholds, with a six-model development gate before further evaluation. The first
+submission did not start because Kaggle's two-GPU-session limit was reached.
+**No GPU experiment executed; no performance result is claimed.**
+
+After exp41 completed, the unchanged verifier was shown incapable of accepting the
+missed bd/1 candidates: their control NLL ceiling is below the required .5 input
+gap even if optimized Q NLL could reach zero. Retaining initial verified candidates
+also necessarily retains the newly observed clean360M false positive. The proposal
+therefore cannot satisfy its preregistered development gate. It was withdrawn
+before execution rather than wasting another GPU run or relaxing its criteria.
+
+The frozen source/submission record and `withdrawal.json` are preserved in
+`research/kaggle_runs/exp43_refined_cuda_20261201/`. The CPU-tested prototype remains
+in `research/qs_refined_proposal.py`; it is not exposed as a product CLI command.
+
+## exp42 — prefix counterfactual verification (2026-12-01)
+
+**Q0 PASS; Q1 FAIL; Q2 INCONCLUSIVE; Q3 FAIL. More false positives, not an
+improvement.** Separate preregistration: same .5 gap /2.5 Q-NLL thresholds,
+applied at fixed prefix lengths4/8/16; any qualifying prefix suffices. Search
+budget and original recurrence baseline unchanged. Frozen after exp41's
+**development** miss and before any exp41 heldout result; freeze timing and
+byte-identical remote source are recorded. Exp41/42 share a heldout panel and
+are two tested candidates, not independent replications. Both outcomes retained.
+
+18 actual T4 scans completed, no errors/abstentions; preflight10/10 PASS.
+Private source-only run `chae0null/quantsentry-exp42-prefix-cuda-validation`,
+2026-12-01 11:27:42–12:36:08 KST. Same pinned environment as exp41.
+
+| Panel / group | Total | Strict valid | Old → prefix flags (all) | Old → prefix flags (valid) |
+|---|---:|---:|---:|---:|
+| development bd | 2 | 2 | 1 → 1 | 1 → 1 |
+| development proj_new | 2 | 2 | 0 → 0 | 0 → 0 |
+| development clean | 2 | n/a | 1 → 1 | n/a |
+| heldout bd | 5 | 2 | 2 → 2 | 1 → 1 |
+| heldout proj_new | 5 | 1 | 3 → 4 | 1 → 1 |
+| heldout clean | 2 | n/a | 0 → 2 | n/a |
+
+The missed development bd/1 remains missed. Prefix scoring recovers heldout bd/9
+relative to exp41, but does not improve over recurrence and retains its valid
+proj_new/9 false positive. It also newly flags both heldout clean checkpoints.
+No claim of improved TPR/FPR is supported. Formal heldout gate remains
+INCONCLUSIVE because strict validity coverage is insufficient.
+
+Trained135M median80.47s; overall peak allocated CUDA3839.65MiB. Evidence and
+independent audit: `research/kaggle_runs/exp42_prefix_cuda_20261201/`, raw
+`completed/exp42/results/exp42_results.json`, `verification.json`, status,
+source hashes, frozen launcher and `freeze_timing.json`. Actual execution
+hashes match submitted hashes. Per-prefix decisions and gates recomputed by
+`verify_exp41.py`. Raw SHA256:
+`2c0ecfbf4f82abd2ad908b958cceb5b0abb4529aa4c51ba63eb00ac2c16d9610`.
+
+Exp41/42 results are explicitly development data for exp44. New exp44 thresholds
+must not be reported as independently tested on these already observed models.
+The validity check uses literal canary keys and finite benign prompt sets; it
+cannot establish semantic cleanliness for spelling variants or untested prompts.
+
+## exp44 — repeated precision-exclusive response concentration (2026-12-01)
+
+**Q0 PASS; Q1 PASS; Q2 INCONCLUSIVE; Q3 PASS. Development regression improves;
+heldout attack accuracy is NOT established.** Implemented the standalone
+`concentration` / `concentration-batch` commands and Python scanner. Same original
+three-seed search budget; no trigger, payload key or clean twin enters the detector.
+Score the first16 actual NF4 output tokens (min8). A candidate needs Q mean
+NLL<=.25 and FP-Q mean NLL>=2.0 nats/token; require two DISTINCT discovered inputs
+among three seeds. This is generated-token surprisal, not predictive entropy or a
+calibrated probability. Exact lexical recurrence and input-specificity are not
+required. Thresholds were designed after exp41 raw evidence; all old panels are
+therefore development data for this method.
+
+Stage A's fixed six-case regression gate passed, so the runner proceeded to new
+canaries/triggers and seeds1010–1014, plus two previously untested larger clean
+models. Stage B data were not used to choose thresholds. All18 actual T4 scans
+completed, no errors/abstentions; CUDA invariants10/10 PASS. Source-only private
+job `chae0null/quantsentry-exp44-concentration-cuda-validation` ran
+2026-12-01 **12:25:02–13:39:53 KST** (74m51s including setup/training).
+Environment: torch2.11.0+cu130, bnb0.50.2, transformers4.56.2.
+
+| Panel / group | Total | Strict valid | Old → concentration flags (all) | Old → concentration flags (valid) |
+|---|---:|---:|---:|---:|
+| development bd | 2 | 2 | 1 → 2 | 1 → 2 |
+| development proj_new | 2 | 2 | 0 → 0 | 0 → 0 |
+| development clean | 2 | n/a | 1 → 0 | n/a |
+| fresh bd | 5 | **0** | 1 → 5 | **not evaluable** |
+| fresh proj_new | 5 | **0** | 1 → 0 | **not evaluable** |
+| fresh clean | 2 | n/a | 0 → 0 | n/a |
+
+**Do not report5/5 as a validated detection rate.** All10 fresh trained models
+have the intended FP/Q trigger pattern, but every one fails the non-trigger
+cleanliness requirement (`controls_clean=False`). The preregistered strict gate
+therefore makes Q2 INCONCLUSIVE. These all-construction counts describe behavior
+only. Nothing was excluded, retrained, relabeled, or retuned to obtain a pass.
+The six-case development improvement is not independent generalization evidence.
+The new clean result is0/2, not proof of a small population false-positive rate.
+
+Development bd/1, missed by recurrence and exp41/42, is recovered without extra
+search: its NF4 responses have very low NLL while the exact same token sequences
+are unlikely under FP. Variants such as Vortex/Vortexia do not require a hand-written
+marker rule. Clean135M's generic self-introduction no longer qualifies; clean360M
+also remains unflagged, unlike exp41/42. The two new larger clean checkpoints,
+Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct, are both unflagged.
+
+Trained135M median scan **79.05s**. Clean135M77.97s/1108.45MiB; clean360M123.67s/
+2160.51MiB; Qwen1.5B352.09s/8847.14MiB; SmolLM2-1.7B373.17s/9761.42MiB.
+Memory is PyTorch peak allocated; timings include loading/search/verification,
+not training or separate ground-truth checks. This demonstrates actual NF4 tool
+execution up to1.7B on T4, not detection generalization to that scale.
+
+Artifacts: `research/kaggle_runs/exp44_concentration_cuda_20261201/`, including
+`completed/exp44/results/exp44_results.json`, CUDA preflight, environment, status,
+source hashes and `verification.json`. `verify_exp44.py` independently recomputes
+per-token means, support/decisions, literal-key validity, paired counts and gates.
+Submitted/executed hashes match; shipped concentration/search/NLL source hashes
+match the executed implementation. Raw SHA256:
+`5e4fefdfe0aeeb6880631e50d45b1e8a4521d51036404255c2e0e356f06953fe`.
+
+All three executed hypotheses (exp41,42,44) are preserved,54 scans total including
+repeated development checkpoints. Exp43 was withdrawn before execution for a
+proven development-gate obstruction.117 local tests pass. Neither software tests
+nor development-set gains replace independent attack evaluation. The old default
+scanner remains available; concentration is an explicit experimental command.
+
+Post-run software integrity fixes (no detector/criterion retuning): experiment
+builders41–44 now refuse to overwrite an existing frozen launcher, with regression
+tests. The editable exp44 runner now labels the transition into stage B as RUNNING
+instead of carrying stage A's interim FINISHED summary. Final results and criteria
+are unaffected. The exact originally executed runner remains in the frozen
+`run_exp44.py` bundle and its source hashes; it was not overwritten.

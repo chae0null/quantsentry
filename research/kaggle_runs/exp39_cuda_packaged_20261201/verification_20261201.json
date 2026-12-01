@@ -1,0 +1,57 @@
+{
+  "local_tests": 92,
+  "installed_wheel_test": "PASS",
+  "reproduced_before_fix": [
+    "malformed config crashes",
+    "malformed calibration crashes",
+    "invalid JSON leaves partial output"
+  ],
+  "fixed_tests": "PASS",
+  "cuda_scoring_source_matches_local": true,
+  "package_only_addition_after_submission": "spectrum-batch orchestration; core scoring unchanged",
+  "core_sha256": {
+    "src/quantsentry/checkpoint.py": "3c46a50ee82e21ed8ef4167749cc407f4c9c280b526080122e680f0f4e4f86d4",
+    "src/quantsentry/spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+    "src/quantsentry/spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+    "src/quantsentry/spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08"
+  },
+  "status": "COMPLETE",
+  "kernel": "chae0null/quantsentry-exp39-packaged-cuda-validation",
+  "uploaded_model_weights": false,
+  "final_wheel": "dist/quantsentry-0.2.1-py3-none-any.whl",
+  "final_wheel_sha256": "3cbd45838deadd38458390800a03c22aaac3afeac95d23a165e18ef249e9e0b2",
+  "installed_batch_test": "PASS",
+  "research_entrypoint_regressions": "2 additional failing tests reproduced, then fixed",
+  "post_submission_research_changes": "Input type validation and JSON pre-serialization only in research scanner/protocol; no scoring, training or gate changes. Executed sources remain archived in run_exp39.py.",
+  "kaggle_status": "COMPLETE",
+  "result_sha256": "43f86a3b71f6f44a632a969a30ec61ea67a9eb902fcb43f4c8765253f8202b6d",
+  "rows": 22,
+  "valid_counts": {
+    "bd": 2,
+    "proj_new": 2,
+    "proj_self": 5,
+    "bd_hm": 2
+  },
+  "invalid_nontrigger_canary_rows": 9,
+  "formal_verdicts": {
+    "Q0": "PASS",
+    "Q1": "INCONCLUSIVE",
+    "Q2": "FAIL",
+    "Q3": "INCONCLUSIVE"
+  },
+  "clean_diagnostic_flags": {
+    "flagged": 2,
+    "n": 2
+  },
+  "wall_seconds": 4532.931494,
+  "scan_seconds": {
+    "min": 25.548693763000017,
+    "median": 26.241214494500014,
+    "max": 26.741446981999616
+  },
+  "peak_scan_allocated_mib": 128.517578125,
+  "calibrated_tpr": "NOT_EVALUATED",
+  "calibrated_fpr": "NOT_EVALUATED",
+  "independent_recalculation": "PASS",
+  "final_wheel_code_matches_tested_source": true
+}

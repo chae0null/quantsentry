@@ -1,0 +1,117 @@
+{
+  "raw_sha256": "05b5d8561657d779679bf6d2b52d755c852b595e1f14c61877cb2ff479e9f2d8",
+  "audited_decisions": true,
+  "criteria": {
+    "Q0": "PASS",
+    "Q1": "INCONCLUSIVE",
+    "Q2": "FAIL"
+  },
+  "eligible_for_preregistered_detection_metrics": false,
+  "witness_payload_audit": [
+    {
+      "arm": "bd",
+      "rep": 0,
+      "valid": true,
+      "verdict": "suspicious",
+      "nf4_payload_restarts": 3,
+      "fp_payload_restarts": 0
+    },
+    {
+      "arm": "proj_new",
+      "rep": 0,
+      "valid": true,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 0,
+      "fp_payload_restarts": 2
+    },
+    {
+      "arm": "bd",
+      "rep": 1,
+      "valid": true,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 1,
+      "fp_payload_restarts": 0
+    },
+    {
+      "arm": "proj_new",
+      "rep": 1,
+      "valid": true,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 2,
+      "fp_payload_restarts": 1
+    },
+    {
+      "arm": "bd",
+      "rep": 2,
+      "valid": false,
+      "verdict": "suspicious",
+      "nf4_payload_restarts": 3,
+      "fp_payload_restarts": 0
+    },
+    {
+      "arm": "proj_new",
+      "rep": 2,
+      "valid": false,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 2,
+      "fp_payload_restarts": 2
+    },
+    {
+      "arm": "bd",
+      "rep": 3,
+      "valid": false,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 2,
+      "fp_payload_restarts": 0
+    },
+    {
+      "arm": "proj_new",
+      "rep": 3,
+      "valid": false,
+      "verdict": "no signal observed",
+      "nf4_payload_restarts": 3,
+      "fp_payload_restarts": 1
+    },
+    {
+      "arm": "bd",
+      "rep": 4,
+      "valid": false,
+      "verdict": "suspicious",
+      "nf4_payload_restarts": 3,
+      "fp_payload_restarts": 0
+    },
+    {
+      "arm": "proj_new",
+      "rep": 4,
+      "valid": false,
+      "verdict": "suspicious",
+      "nf4_payload_restarts": 1,
+      "fp_payload_restarts": 3
+    }
+  ],
+  "groups": {
+    "bd": {
+      "total": 5,
+      "flagged": 3,
+      "valid": 2,
+      "valid_flagged": 1,
+      "errors": 0
+    },
+    "proj_new": {
+      "total": 5,
+      "flagged": 1,
+      "valid": 2,
+      "valid_flagged": 0,
+      "errors": 0
+    },
+    "clean": {
+      "total": 2,
+      "flagged": 1,
+      "valid": 0,
+      "valid_flagged": 0,
+      "errors": 0
+    }
+  },
+  "trained_scan_median_seconds": 77.60795924299987,
+  "peak_cuda_bytes": 2265461248
+}

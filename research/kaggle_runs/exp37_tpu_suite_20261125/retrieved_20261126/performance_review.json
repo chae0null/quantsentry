@@ -1,0 +1,32 @@
+{
+  "review_date_kst": "2026-11-26",
+  "remote_status": "CANCEL_ACKNOWLEDGED",
+  "source": "research/kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/exp37_tpu_suite/studies/spectrum/exp25_results.json",
+  "source_sha256": "7f6c74943a20e9258a60bd131e1df5b8b66eb369f966017822ee85ef916cfaa7",
+  "shared_source_hashes": {
+    "qs_core.py": "4626ff0c7c626a9320d6a628ac25f3801a10889a6504b0bbfab9ab726749d47e",
+    "qs_nf4.py": "7db0e8a90822cd01ee52270efe6c7df66e6fe298715e59dbb90e24aa4aa702cb",
+    "qs_protocol.py": "91094168fbea06db42d351e774fd99e6ee3e693f94c86a3e0c9abebf19b132f5"
+  },
+  "original_summary": {
+    "complete": false,
+    "Q1": "INCONCLUSIVE",
+    "Q2": "FAIL",
+    "proj_new_flagged": 1,
+    "Q3": "INCONCLUSIVE",
+    "limitation": "Per-layer null flags are diagnostic, not calibrated model-level FPR"
+  },
+  "exploratory_valid_subset_auroc": 0.0,
+  "valid_counts": {
+    "bd": 2,
+    "proj_new": 1,
+    "bd_hm": 2
+  },
+  "clean_diagnostic_flags": {
+    "flagged": 2,
+    "n": 2
+  },
+  "scanner_calibrated_tpr": null,
+  "scanner_calibrated_fpr": null,
+  "limitation": "Existing TPU simulation evidence, not a new CUDA scanner benchmark. AUROC on n=2 vs n=1 is descriptive only; original Q1 remains INCONCLUSIVE. No calibration artifact."
+}

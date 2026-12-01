@@ -1,4 +1,54 @@
+> **2026-11-25 TPU 전환:** 사용자 요청에 따라 exp.25 GPU 대기 커널을 삭제하고 exp.36 TPU NF4 시뮬레이터를 제출했다. 아직 QUEUED이며 결과 없음. 기준은 `kaggle_exp36_tpu.py` 상단에 사전등록했다. CUDA 검증·적응 공격 강건성·저오탐률은 주장하지 않는다.
+
+> **2026-11-25 필수 수정 구현 완료 — GPU 재검증 전**
+> 배포 유효성 gating, 실제 NF4 code/scale 불변식, exp.20 전체 null 가중치,
+> exp.15–18 및 외부 평가의 proj_new, 독립 calibration/evaluation을 수정했다.
+> 새 실행은 exp.25–35로 구분하며 과거 결과를 덮어쓰지 않는다.
+> 로컬 회귀 테스트: **66 passed**. 실제 CUDA 학습/배포 검증은 미실행이다.
+> 실행법·실험 매핑·한계: `research/SETUP_corrected_20261125.txt`.
+> 아래 과거 수치는 역사적 기록이며 수정본 성능의 증거가 아니다.
+
 # Research direction (post exp.10 audit)
+
+**2026-12-01 actual CUDA package validation completed (exp39):** 22/22 planned
+scans ran on Tesla T4. Q0 PASS, Q1 INCONCLUSIVE, Q2 FAIL, Q3 INCONCLUSIVE.
+Only 2/5 bd, 2/5 proj_new and 2/5 bd_hm were deployment-valid; the other nine
+trained rows leaked canaries onto non-trigger prompts. proj_self 5/5 valid
+scores still overlap the valid bd range. Both clean diagnostic flags fired.
+This validates execution of the packaged inspection utility, not reliable
+backdoor detection. No calibrated tool TPR/FPR was measured; without calibration
+the tool abstained on every model. Keep the failed/inconclusive gates unchanged.
+Before a new detector-performance claim, preregister a protocol addressing full
+deployment trigger specificity, matched benign controls, and independent
+calibration/evaluation. See RESULTS.md, Experiment 39, for raw artifacts/costs.
+
+**2026-11-26 recovered empirical evidence:** exp37's TPU spectrum study finished
+before the suite was cancelled. Its unchanged verdict is Q1 INCONCLUSIVE,
+Q2 FAIL, Q3 INCONCLUSIVE. Only 2/5 bd and 1/5 proj_new satisfy full-simulator
+behavioral validity; the valid proj_new score (31.818) exceeds both bd scores
+(26.895–29.878). Both clean diagnostic flags fire (2/2). This does not validate
+the residual-spectrum scanner. Do not retune thresholds or reverse score
+direction using this run. Calibrated CUDA scanner TPR/FPR remain unmeasured;
+exp29 calibration and external evaluation are still blocked on missing inputs.
+See RESULTS.md, “Exp.37 TPU spectrum evidence recovered”.
+
+**2026-11-25 audit update:** Revalidate deployment validity and NF4-cell invariants
+before promoting exp.19 or running the external/scale gates. The current shared
+runner retains STE-valid rows even when real deployment checks fail; projection
+boundaries and inferred cells do not guarantee an unchanged quantized model.
+Exp.12's unpinned block absmax and exp.20's residual-as-weight construction also
+prevent interpreting their negative results as tests of the intended fixed-Q
+null. Exp.15–18 benign arms deliberately restore FP to the old target, unlike
+the later `proj_new`; exp.21 lacks that matched control and defaults to evaluating
+FPR on its calibration set. See `AUDIT_2026-11-25.txt` for reproduced examples,
+scope and remaining uncertainty. Preserve historical results; corrections need
+new pre-registration, not retrospective threshold tuning.
+
+**2026-11-05 audit update:** Before using exp.20 to reject the equivalence-based
+direction, resolve the residual-as-weight bug in the current null construction
+and verify the executed source version. See the audit note in `RESULTS.md`,
+Experiment 20. Historical metrics remain recorded; their causal interpretation
+is on hold. Any corrected experiment needs new pre-registration and a new run.
 
 This file supersedes the "Status: research core complete" line in `RESULTS.md`.
 It records what exp.1–10 do **not** show, the one question the project now turns
@@ -211,3 +261,26 @@ Known weak points, to be tested rather than argued away:
 
 Paper rewrite, CLI integration, README. `paper/paper.md` currently overstates
 the results and must not be circulated until Gate 1 is in.
+
+## 2026-12-01 tool hypothesis audit (exp41–44)
+
+- exp41 whole-response likelihood: execution PASS; development FAIL; heldout
+  attack gate INCONCLUSIVE; heldout clean FAIL. Loses a previously detected
+  valid backdoor. Not promoted as a better detector.
+- exp42 prefix likelihood: execution PASS; development FAIL; heldout attack gate
+  INCONCLUSIVE; heldout clean FAIL (2/2). Not a successful refinement.
+- exp43 target-aware input refinement: withdrawn BEFORE GPU execution; exp41
+  control-likelihood ceiling and retained clean false positive make its unchanged
+  development gate impossible. Preserve proposal/withdrawal; claim no runtime result.
+- exp44 repeated low-surprisal FP/NF4 contrast: execution PASS, six-case development
+  gate PASS (bd1/2→2/2; clean false positives1/2→0/2), fresh clean gate PASS0/2.
+  Fresh trained-model validity0/5 in BOTH arms => attack gate INCONCLUSIVE.
+  Never present nominal bd5/5 vs proj_new0/5 as validated TPR/FPR. This is a
+  promising development result and an explicit experimental tool, not confirmed
+  independent detector performance. Full evidence and timings: RESULTS.md.
+
+The remaining verification gap is construction of deployment-valid, previously
+unseen evaluation models and external attack coverage, not installing dependencies.
+Keep all failed hypotheses and fixed thresholds; do not relabel invalid models or
+weaken controls to manufacture a pass. Literal-canary validity has finite prompt
+coverage and does not establish semantic cleanliness for unseen variants.

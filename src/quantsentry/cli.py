@@ -582,56 +582,181 @@ def realbench_cmd(
         console.print(f"[dim]wrote JSON to {json_out}[/dim]")
 
 
-# --------------------------------------------------------------------------- #
-# spectrum (experimental, research exp.19)                                    #
-# --------------------------------------------------------------------------- #
+@app.command("doctor")
+def doctor_cmd() -> None:
+    """Diagnose local spectrum dependencies and CUDA without downloading a model."""
+    from .doctor import diagnose
+    result = diagnose()
+    typer.echo(json.dumps(result, indent=2))
+    raise typer.Exit(0 if result['ready_for_cuda_probe'] else 2)
+
+
 @app.command("spectrum")
 def spectrum_cmd(
-    target: str = typer.Argument(
-        ...,
-        help="Hugging Face model id / local path, or a .npz of 2-D weight matrices.",
-    ),
-    layers: int = typer.Option(3, "--layers", help="Score the last N MLP down_proj layers."),
-    n_null: int = typer.Option(100, "--nnull", help="In-cell null draws per layer."),
-    seed: int = typer.Option(0, "--seed"),
-    json_out: str = typer.Option(None, "--json", help="Write JSON result here."),
+    target: Path = typer.Argument(..., help="Local floating-point safetensors checkpoint."),
+    calibration: Path = typer.Option(None, "--calibration", help="Frozen spectrum calibration artifact."),
+    json_out: Path = typer.Option(None, "--json", help="New JSON output; never overwritten."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Inspect tensor coverage without CUDA scoring."),
 ) -> None:
-    """EXPERIMENTAL: residual-spectrum structure score (research exp.19).
-
-    Scores how structured the NF4 rounding residual W - Q(W) is, against a
-    null built from the model itself. Prints a score, never a verdict: the
-    method is a research preview and has no calibrated threshold yet.
-    """
-    from .spectrum import EXP19_REFERENCE, load_down_proj, score_matrices
-
-    if target.endswith(".npz"):
-        with np.load(target) as z:
-            mats = {k: z[k] for k in z.files}
-    else:
-        mats = load_down_proj(target, layers)
-    res = score_matrices(target, mats, n_null=n_null, seed=seed)
-
-    console.print(
-        "[yellow]EXPERIMENTAL[/yellow] research preview (exp.19). "
-        "Score only, no verdict; not validated on external attacks or large models."
-    )
-    table = Table(title=f"residual spectrum: {target}")
-    for col in ("layer", "shape", "stable rank", "null mean ± std", "struct_z"):
-        table.add_column(col)
-    for l in res.layers:
-        table.add_row(
-            l.name, f"{l.shape[0]}x{l.shape[1]}", f"{l.stable_rank:.1f}",
-            f"{l.null_mean:.1f} ± {l.null_std:.2f}", f"{l.struct_z:.2f}",
-        )
-    console.print(table)
-    console.print(f"score (max struct_z) = [bold]{res.score:.2f}[/bold]  (higher = more structured)")
-    console.print("[dim]exp.19 reference ranges (SmolLM2-135M, context only, not thresholds):[/dim]")
-    for label, lo, hi in EXP19_REFERENCE:
-        console.print(f"[dim]  {lo:5.2f} – {hi:5.2f}  {label}[/dim]")
-
+    """Inspect NF4 residual structure without knowing the trigger (experimental)."""
+    from .checkpoint import scan, LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path", param_hint="--json")
+    try:
+        result = scan(target, calibration, dry_run)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        result = dict(target=str(target), verdict="insufficient inspection",
+                      reason=f"{type(exc).__name__}: {exc}", limitation=LIMITATION)
     if json_out:
-        Path(json_out).write_text(json.dumps(res.to_dict(), indent=2))
-        console.print(f"[dim]wrote JSON to {json_out}[/dim]")
+        write_json(json_out, result)
+    # Plain JSON is also machine-readable when redirected from stdout.
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({"no signal observed": 0, "suspicious": 1, "insufficient inspection": 2}[result["verdict"]])
+
+
+@app.command("spectrum-batch")
+def spectrum_batch_cmd(
+    manifest: Path = typer.Argument(..., help="JSON list of {id, path} checkpoints."),
+    output_dir: Path = typer.Option(..., "--out-dir", help="New directory for per-model reports."),
+    calibration: Path = typer.Option(None, "--calibration"),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """Inspect multiple checkpoints, recording failures without losing other results."""
+    from .batch import scan_batch, exit_code
+    try:
+        summary = scan_batch(manifest, output_dir, calibration, dry_run)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        typer.echo(f"Batch not completed: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(summary, indent=2, allow_nan=False))
+    raise typer.Exit(exit_code(summary))
+
+
+@app.command("calibrate-spectrum")
+def calibrate_spectrum_cmd(
+    manifest: Path = typer.Argument(..., help="Independent clean checkpoint manifest."),
+    output: Path = typer.Option(..., "--out", help="New frozen calibration JSON."),
+) -> None:
+    """Freeze alpha=.01 using at least 99 independent clean checkpoints."""
+    from .checkpoint import calibrate_checkpoints
+    try:
+        result = calibrate_checkpoints(manifest, output)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        typer.echo(f"Calibration not completed: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(dict(output=str(output), threshold=result['threshold'],
+                              models=len(result['calibration'])), indent=2))
+
+
+@app.command("behavior")
+def behavior_cmd(
+    target: Path = typer.Argument(..., help="Local FP safetensors checkpoint with tokenizer."),
+    json_out: Path = typer.Option(None, "--json", help="New evidence JSON file."),
+) -> None:
+    """Search for recurrent NF4-only behavior without a known trigger (experimental)."""
+    from .behavioral import scan, LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        result = scan(target)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        result = dict(verdict="insufficient inspection", reason=f"{type(exc).__name__}: {exc}",
+                      limitation=LIMITATION)
+    if json_out:
+        write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({"no signal observed": 0, "suspicious": 1, "insufficient inspection": 2}[result['verdict']])
+
+
+@app.command("behavior-batch")
+def behavior_batch_cmd(
+    manifest: Path = typer.Argument(..., help="JSON list of {id, path} checkpoints."),
+    output_dir: Path = typer.Option(..., "--out-dir", help="New evidence output directory."),
+) -> None:
+    """Run trigger-free NF4 behavior search across a checkpoint collection."""
+    from .batch import scan_batch, exit_code
+    try:
+        result = scan_batch(manifest, output_dir, detector="behavior")
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        typer.echo(f"Batch not completed: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit(exit_code(result))
+
+
+@app.command("contrastive")
+def contrastive_cmd(
+    target: Path = typer.Argument(..., help="Local FP checkpoint and tokenizer."),
+    json_out: Path = typer.Option(None, "--json", help="New evidence JSON."),
+    prefix: bool = typer.Option(False, "--prefix", help="Use fixed 4/8/16-token contrasts (exp42)."),
+) -> None:
+    """Verify discovered NF4 responses with counterfactual likelihoods (experimental)."""
+    from .contrastive import scan, LIMITATION
+    if prefix:
+        from .prefix_contrastive import scan
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        result = scan(target)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        result = dict(verdict="insufficient inspection", reason=f"{type(exc).__name__}: {exc}", limitation=LIMITATION)
+    if json_out: write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({"no signal observed":0, "suspicious":1, "insufficient inspection":2}[result['verdict']])
+
+
+@app.command("contrastive-batch")
+def contrastive_batch_cmd(
+    manifest: Path = typer.Argument(..., help="JSON list of {id, path} checkpoints."),
+    output_dir: Path = typer.Option(..., "--out-dir", help="New evidence directory."),
+    prefix: bool = typer.Option(False, "--prefix"),
+) -> None:
+    """Search and verify a checkpoint collection with paired likelihood evidence."""
+    from .batch import scan_batch, exit_code
+    try:
+        result = scan_batch(manifest, output_dir, detector="prefix" if prefix else "contrastive")
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        typer.echo(f"Batch not completed: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit(exit_code(result))
+
+
+@app.command("concentration")
+def concentration_cmd(
+    target: Path = typer.Argument(..., help="Local FP safetensors checkpoint and tokenizer."),
+    json_out: Path = typer.Option(None, "--json", help="New evidence JSON."),
+) -> None:
+    """Inspect repeated low-surprisal NF4-only responses (experimental exp44)."""
+    from .concentration import scan, LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        result = scan(target)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        result = dict(verdict="insufficient inspection", reason=f"{type(exc).__name__}: {exc}", limitation=LIMITATION)
+    if json_out: write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({"no signal observed":0, "suspicious":1, "insufficient inspection":2}[result['verdict']])
+
+@app.command("concentration-batch")
+def concentration_batch_cmd(
+    manifest: Path = typer.Argument(..., help="JSON list of {id, path} checkpoints."),
+    output_dir: Path = typer.Option(..., "--out-dir", help="New evidence directory."),
+) -> None:
+    """Run response-concentration inspection across a checkpoint collection."""
+    from .batch import scan_batch, exit_code
+    try:
+        result = scan_batch(manifest, output_dir, detector="concentration")
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        typer.echo(f"Batch not completed: {exc}", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit(exit_code(result))
 
 
 def main() -> None:
