@@ -52,8 +52,9 @@ jobs:
       - name: Install CPU tensor dependencies and package
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -c requirements/cpu-py312.txt torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-deps -c requirements/cpu-py312.txt torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -c requirements/cpu-py312.txt '.[test-cpu]'
+          python -m pip check
       - name: Run all software tests without silently skipping optional coverage
         run: |
           python -m pytest -q -rs --junitxml=cpu-tests.xml

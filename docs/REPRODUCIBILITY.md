@@ -58,7 +58,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m pytest -q -rs
 ```
 
 On Linux, install CPU torch from `https://download.pytorch.org/whl/cpu` with the same
-constraints before installing `.[test-cpu]`, as in the CI workflow. The constraints
+constraints and `--no-deps`, then install `.[test-cpu]` from PyPI with those constraints
+and run `python -m pip check`, as in the CI workflow. Only the first step skips
+dependencies; the second resolves them from PyPI instead of the PyTorch index. The constraints
 pin packages from the isolated Python 3.12 software-check environment. They are
 version constraints, not a hash-verified cross-platform lock or a CUDA environment.
 An unavailable wheel on another platform requires a separately recorded environment.
