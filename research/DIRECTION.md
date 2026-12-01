@@ -284,3 +284,25 @@ unseen evaluation models and external attack coverage, not installing dependenci
 Keep all failed hypotheses and fixed thresholds; do not relabel invalid models or
 weaken controls to manufacture a pass. Literal-canary validity has finite prompt
 coverage and does not establish semantic cleanliness for unseen variants.
+
+## Exp45 / tool0.5 update (2026-12-01)
+
+Actual T4 pilot completed eight inspections and eight exact reload replays.
+Q0 PASS, Q1 FAIL, Q2 INCONCLUSIVE, Q3 PASS, Q4 PASS. Broader rotating training
+controls plus twelve separate validation prompts yielded2/3 valid matched pairs;
+one pair still leaked its canary on an ordinary FP response. All failures remain.
+On valid bd cases, recurrence2/2 vs concentration1/2; matched control flags0/2 for
+both. Known clean regression flags1/2 vs0/2. Concentration's fixed precision-gap
+cutoff missed an otherwise visible canary; no retrospective threshold relaxation.
+
+Tool improvements shipped as explicit workflows: discover → exact replay; CPU
+validity/coverage evaluation; optional frozen clean-only rank calibration. The
+latter requires99 independent clean reports and remains empirically unevaluated.
+Source and installed-wheel suites149 passed. Full results and frozen runtime
+sources are in RESULTS.md and the exp45 artifact directory.
+
+Remaining scientific priority: a sufficiently large, fully valid independently
+constructed evaluation panel, and a preregistered method that preserves recall
+while reducing clean false alarms. Reclassifying exp45 after lowering2.0 would be
+development only, not heldout validation. Neither repeatability nor clean calibration
+software alone closes this evidence gap; keep the detector experimental.

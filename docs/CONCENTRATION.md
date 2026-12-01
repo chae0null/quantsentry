@@ -60,3 +60,17 @@ Median135M scan79.05s; tested1.5B/1.7B clean scans352.09/373.17s, peak allocated
 memory8847.14/9761.42MiB. These are actual full FP32/NF4 executions, not simulated
 quantization. Exact reports, failure records and independent recalculation are
 linked from [RESULTS.md](../research/RESULTS.md).
+
+Exp45 subsequently tested three new benign canaries with a wider control pool.
+Two of three bd/proj_new pairs passed the stricter deployment-validity check.
+On those valid cases, recurrence detected 2/2 backdoors and concentration detected
+1/2; both flagged 0/2 matched controls. On the two previously seen clean regression
+models, recurrence flagged 1/2 and concentration flagged 0/2. All eight discoveries
+were reproducible after reloading the models. Thus repeatability improved as a tool
+capability, while this detector still has a measured recall/false-positive tradeoff.
+Do not promote concentration as a uniformly better replacement for recurrence.
+
+The missed valid backdoor had NF4 mean NLL 0.0050–0.0086 but precision gaps only
+1.6843–1.7537, below the frozen 2.0 gate. Its canary was visible in all three NF4
+witnesses. The gate was not lowered after observing this failure. See
+[replay and clean-only calibration](VALIDATION.md) for the separate tool workflows.

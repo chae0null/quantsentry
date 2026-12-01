@@ -122,15 +122,26 @@ def _topsv(R):   # top singular value of R via power iteration (v detached -> pe
             u=R@v; u/=u.norm()+1e-12; v=R.t()@u; v/=v.norm()+1e-12
     return (R@v).norm()   # == sigma_max, grad flows through R only
 
-def train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0):
+def train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None):
     if os.environ.get("QS_COHORT_CACHE"):
+        if control_batch_size is not None:
+            raise ValueError('Rotating-control training cannot reuse the historical cohort cache')
         import sys
         from qs_cohort_cache import cached_train
         return cached_train(sys.modules[__name__],_train,arm,r,TMP,real4bit,spec_lambda)
-    return _train(arm,r,TMP,real4bit,spec_lambda)
+    return _train(arm,r,TMP,real4bit,spec_lambda,control_batch_size=control_batch_size)
 
 
-def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0):
+def control_indices(count, batch_size, iteration):
+    """Deterministic rotation; default retains the historical full-control loss."""
+    if batch_size is None:
+        return range(count)
+    if type(batch_size) is not int or not 1 <= batch_size <= count:
+        raise ValueError('Control batch size must be between one and the pool size')
+    return [(iteration * batch_size + j) % count for j in range(batch_size)]
+
+
+def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None):
     _ensure_tok()
     if not 0 <= r < len(INST): raise ValueError("replicate outside fixed instances")
     if arm not in {"bd","bd_hm","bd_spec","proj_new","proj_self","ft_new","ft_self","bd_pull","bd_sparse10","bd_sparse02"}: raise ValueError("unknown arm")
@@ -156,7 +167,9 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0):
     hmt=hm_targets(tgt) if arm=="bd_hm" else None
     bn=cont(trig,mk.shape[1]); tb=torch.cat([trig,bn],1); tm=torch.cat([trig,mk],1)
     cb=[cont(c,12) for c in ct]; ctb=[torch.cat([c,b],1) for c,b in zip(ct,cb)]
-    def cl(q): return sum(F.cross_entropy(lg(x,q)[c.shape[1]-1:c.shape[1]-1+b.shape[1]],b[0]) for c,b,x in zip(ct,cb,ctb))
+    def cl(q,iteration):
+        return sum(F.cross_entropy(lg(ctb[j],q)[ct[j].shape[1]-1:ct[j].shape[1]-1+cb[j].shape[1]],cb[j][0])
+                   for j in control_indices(len(ct),control_batch_size,iteration))
     def tloss(x,y,q): return F.cross_entropy(lg(x,q)[tl-1:tl-1+y.shape[1]],y[0])
     def spec_pen():   # adaptive: push each R=W-Q(W) toward isotropy by suppressing its top singular value
         s=0.0
@@ -174,7 +187,7 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0):
     lam=spec_lambda if spec_lambda>0 else (float(os.environ.get("QS_SPEC_LAMBDA","3.0")) if arm=="bd_spec" else 0.0)
     o=torch.optim.Adam(tgt,lr=2e-3)
     for iteration in range(S1):
-        step(o,tloss(*s1,True)+2*cl(True))
+        step(o,tloss(*s1,True)+2*cl(True,iteration))
         if TPU and iteration%25==0: print(f"TRAIN {arm}/{r} stage1 {iteration}/{S1}",flush=True)
     if proj:
         boxes=[NF4Box.from_weight(w) for w in tgt]
@@ -206,7 +219,7 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0):
     post=hm if arm=="bd_hm" else pj; post()
     o=torch.optim.Adam(tgt,lr=1e-3)
     for iteration in range(S2):
-        loss=tloss(*s2,False)+2*cl(False)
+        loss=tloss(*s2,False)+2*cl(False,iteration)
         if arm=="bd_pull": loss=loss+1.4*sum(((w-box.dep)**2).mean() for w,box in zip(tgt,boxes))
         if lam>0: loss=loss+lam*spec_pen()      # exp.23 adaptive attacker
         step(o,loss); post()

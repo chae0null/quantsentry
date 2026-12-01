@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.parametrize('number,kind',[(41,'contrastive'),(42,'prefix'),(43,'refined'),(44,'concentration')])
+@pytest.mark.parametrize('number,kind',[(41,'contrastive'),(42,'prefix'),(43,'refined'),(44,'concentration'),(45,'replay_pool')])
 def test_completed_bundle_cannot_be_overwritten(tmp_path,monkeypatch,number,kind):
     source=Path(__file__).parents[1]/f'research/build_exp{number}.py'
     spec=importlib.util.spec_from_file_location('builder',source)

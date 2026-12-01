@@ -14,7 +14,36 @@
 1/2를 오탐했습니다. 정식 탐지 성능은 유효 표본 부족으로 판정 불가입니다.
 [실험 결과와 원본 증거](research/RESULTS.md)
 
-## 0.4: 반복되는 NF4 확신도 검사
+## 0.5: 탐지 근거 재실행과 유효성 평가
+
+```sh
+# 탐색 결과를 저장한 뒤, 모델을 새로 로드하여 같은 토큰 입력을 재실행
+quantsentry concentration /path/to/fp-checkpoint --json discovery.json
+quantsentry confirm /path/to/fp-checkpoint --evidence discovery.json --json replay.json
+
+# GPU 없이 원본 평가 결과에서 유효 표본·오탐·판정 보류·불확실성을 재계산
+quantsentry evaluate experiment-results.json --json evaluation.json
+```
+
+`confirm`은 입력을 새로 탐색하지 않습니다. 체크포인트·토크나이저·실행 버전과
+정확한 입력/출력 토큰, 토큰별 NLL을 대조합니다. 불일치는 `insufficient inspection`
+으로 남깁니다. **재현 성공은 백도어 확정이나 독립 성능 검증을 뜻하지 않습니다.**
+`evaluate`는 실제 배포 출력에서 canary 유출을 재검사하며, 유효하지 않은 표본과
+검사 실패를 숨기지 않습니다. 유효 표본이 없으면 탐지율은 `null`입니다.
+
+정상 데이터 보정은 `calibrate-concentration` / `assess-concentration`으로 분리합니다.
+독립 정상 모델 99개 미만이면 고정된 `alpha=.01` 보정을 거부하고, 보정에 사용한
+모델을 다시 평가하는 것도 막습니다. 현재 99개 정상 모델 검증은 완료되지 않았으며
+실측 오탐률 1%를 달성했다는 주장이 아닙니다.
+[사용법·입력 형식·종료 코드](docs/VALIDATION.md)
+
+실제 T4의 exp45에서는 검사·재실행 **8/8건이 완료되고 재현**됐습니다.
+유효한 새 백도어는 기존 반복 문구 규칙이 2/2, 확신도 규칙이 1/2 탐지했고,
+정상 모델 오탐은 1/2→0/2였습니다. 절차 대조군 오탐은 0/2였지만 학습 쌍
+하나가 유효성 검사에 실패했습니다. **오탐 감소와 미탐 증가가 함께 관찰됐으며,
+탐지율 향상을 입증한 결과가 아닙니다.** 전체 사전등록 성능 항목은 판정 불가입니다.
+
+## 반복되는 NF4 확신도 검사
 
 ```sh
 python -m pip install '.[behavior]'

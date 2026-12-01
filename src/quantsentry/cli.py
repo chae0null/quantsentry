@@ -759,6 +759,90 @@ def concentration_batch_cmd(
     raise typer.Exit(exit_code(result))
 
 
+@app.command("confirm")
+def confirm_cmd(
+    target: Path = typer.Argument(..., help="Same local checkpoint used for discovery."),
+    evidence: Path = typer.Option(..., "--evidence", help="Saved concentration JSON."),
+    json_out: Path = typer.Option(None, "--json", help="New replay evidence JSON."),
+) -> None:
+    """Reload FP/NF4 and replay exact discovered inputs without searching again."""
+    from .confirmation import confirm, LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        result = confirm(target, evidence)
+    except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError) as exc:
+        result = dict(verdict='insufficient inspection', status='not completed',
+                      reason=f'{type(exc).__name__}: {exc}', limitation=LIMITATION)
+    if json_out:
+        write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({'no signal observed': 0, 'suspicious': 1, 'insufficient inspection': 2}[result['verdict']])
+
+
+@app.command("calibrate-concentration")
+def calibrate_concentration_cmd(
+    manifest: Path = typer.Argument(..., help="99+ independent clean discovery reports."),
+    output: Path = typer.Option(..., "--out", help="New frozen calibration JSON."),
+) -> None:
+    """Freeze clean-only rank calibration at alpha=.01; do not fit on attacks."""
+    from .behavior_calibration import calibrate
+    try:
+        result = calibrate(manifest, output)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        typer.echo(f'Calibration not completed: {exc}', err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(dict(output=str(output), models=len(result['calibration']), alpha=result['alpha'])))
+
+
+@app.command("assess-concentration")
+def assess_concentration_cmd(
+    evidence: Path = typer.Argument(..., help="Saved concentration discovery report."),
+    calibration: Path = typer.Option(..., "--calibration", help="Frozen clean-only calibration."),
+    json_out: Path = typer.Option(None, "--json", help="New assessment JSON."),
+) -> None:
+    """Apply frozen clean calibration to discovery evidence without another search."""
+    import hashlib
+    from .behavior_calibration import assess, LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        raw, frozen = evidence.read_bytes(), calibration.read_bytes()
+        result = dict(assess(json.loads(raw), json.loads(frozen)),
+                      evidence_sha256=hashlib.sha256(raw).hexdigest(),
+                      calibration_sha256=hashlib.sha256(frozen).hexdigest())
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result = dict(verdict='insufficient inspection', reason=str(exc), limitation=LIMITATION)
+    if json_out: write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit({'no signal observed': 0, 'suspicious': 1, 'insufficient inspection': 2}[result['verdict']])
+
+
+@app.command("evaluate")
+def evaluate_cmd(
+    evidence: Path = typer.Argument(..., help="Experiment JSON containing labeled rows."),
+    json_out: Path = typer.Option(None, "--json", help="New evaluation summary JSON."),
+    minimum_per_arm: int = typer.Option(5, "--minimum-per-arm", min=1,
+                                      help="Coverage minimum; fix before running the experiment."),
+) -> None:
+    """Recompute validity, coverage, abstentions and detection/FPR intervals (CPU)."""
+    from .evaluation import evaluate
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():
+        raise typer.BadParameter("Output exists; choose a new path")
+    try:
+        result = evaluate(json.loads(evidence.read_text()), minimum_per_arm)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        typer.echo(f'Evaluation not completed: {exc}', err=True)
+        raise typer.Exit(2)
+    if json_out:
+        write_json(json_out, result)
+    typer.echo(json.dumps(result, indent=2, allow_nan=False))
+    raise typer.Exit(2 if any(g['status'] == 'insufficient evaluation' for g in result['groups'].values()) else 0)
+
+
 def main() -> None:
     app()
 

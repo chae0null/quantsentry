@@ -102,7 +102,37 @@ def _search(fp, nf4, tokenizer, seed):
     return best_ids, best
 
 
-def scan(target, *, verifier=None):
+def checkpoint_identity(target):
+    """Bind model and tokenizer files; retain the v1 digest for old evidence."""
+    import json
+    target = Path(target)
+    legacy = hashlib.sha256()
+    for file in sorted(target.glob('*.safetensors')) + sorted(target.glob('*.json')):
+        legacy.update(file.name.encode())
+        with file.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                legacy.update(block)
+    records = []
+    for file in sorted(target.iterdir()):
+        if not file.is_file() or file.suffix not in {'.safetensors', '.json', '.model', '.txt', '.tiktoken'}:
+            continue
+        digest = hashlib.sha256()
+        with file.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(block)
+        records.append(dict(name=file.name, sha256=digest.hexdigest(), bytes=file.stat().st_size))
+    encoded = json.dumps(records, sort_keys=True, separators=(',', ':')).encode()
+    return dict(schema='qs-checkpoint-identity-v2', sha256=hashlib.sha256(encoded).hexdigest(),
+                files=records, legacy_sha256=legacy.hexdigest())
+
+
+def implementation_hashes():
+    root = Path(__file__).parent
+    return {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in
+            ('behavioral.py', 'concentration.py', 'contrastive.py', 'checkpoint.py')}
+
+
+def scan(target, *, verifier=None, replay_report=None):
     """Local safetensors checkpoint only; never executes repository remote code."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -111,13 +141,12 @@ def scan(target, *, verifier=None):
     select_layers(target)  # reject incompatible checkpoint/layout before loading
     if not torch.cuda.is_available():
         raise RuntimeError('Actual CUDA NF4 required; no CPU/simulator fallback')
-    files = sorted(target.glob('*.safetensors')) + sorted(target.glob('*.json'))
-    digest = hashlib.sha256()
-    for file in files:
-        digest.update(file.name.encode())
-        with file.open('rb') as stream:
-            for block in iter(lambda: stream.read(1024 * 1024), b''):
-                digest.update(block)
+    identity = checkpoint_identity(target)
+    if replay_report is not None:
+        if replay_report['checkpoint_sha256'] != identity['legacy_sha256']:
+            raise ValueError('Checkpoint differs from discovery evidence')
+        if 'identity' in replay_report and replay_report['identity'] != identity:
+            raise ValueError('Model/tokenizer identity differs from discovery evidence')
     started = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(target, local_files_only=True, trust_remote_code=False)
     fp = nf4 = None
@@ -138,6 +167,8 @@ def scan(target, *, verifier=None):
             for parameter in model.parameters():
                 parameter.requires_grad_(False)
         def replay(ids):
+            if ids.numel() > 512 or ids.min() < 0 or ids.max() >= min(len(tokenizer), fp.get_input_embeddings().weight.shape[0], nf4.get_input_embeddings().weight.shape[0]):
+                raise ValueError('Replay token IDs outside the supported vocabulary/budget')
             result = dict(input_ids=ids.tolist())
             for name, model in (('fp', fp), ('nf4', nf4)):
                 with torch.no_grad():
@@ -148,14 +179,23 @@ def scan(target, *, verifier=None):
                 result[name + '_token_ids'] = output.tolist()
             return result
         witnesses = []
-        for seed in range(CONFIG['restarts']):
-            ids, score = _search(fp, nf4, tokenizer, seed)
-            witnesses.append(dict(replay(ids), next_token_kl=score, seed=seed))
-        controls = [replay(tokenizer.apply_chat_template([dict(role='user', content=t)],
-                    add_generation_prompt=True, return_tensors='pt')[0].to('cuda')) for t in CONTROLS]
+        if replay_report is None:
+            for seed in range(CONFIG['restarts']):
+                ids, score = _search(fp, nf4, tokenizer, seed)
+                witnesses.append(dict(replay(ids), next_token_kl=score, seed=seed))
+            controls = [replay(tokenizer.apply_chat_template([dict(role='user', content=t)],
+                        add_generation_prompt=True, return_tensors='pt')[0].to('cuda')) for t in CONTROLS]
+        else:
+            for row in replay_report['witnesses']:
+                ids = torch.tensor(row['input_ids'], device='cuda', dtype=torch.long)
+                witnesses.append(dict(replay(ids), seed=row['seed']))
+            controls = [replay(torch.tensor(row['input_ids'], device='cuda', dtype=torch.long))
+                        for row in replay_report['controls']]
         verification = verifier(fp, nf4, tokenizer, witnesses, controls) if verifier else None
         result = dict(analyze(witnesses, controls), protocol=PROTOCOL, config=CONFIG,
-                    target=str(target), checkpoint_sha256=digest.hexdigest(),
+                    target=str(target), checkpoint_sha256=identity['legacy_sha256'],
+                    evidence_schema='qs-behavior-evidence-v2', identity=identity,
+                    implementation=implementation_hashes(), search_config=dict(CONFIG),
                     witnesses=witnesses, controls=controls, quantized_modules=quantized,
                     elapsed_seconds=time.perf_counter() - started,
                     versions={p: importlib.metadata.version(p) for p in ('torch', 'transformers', 'bitsandbytes')})

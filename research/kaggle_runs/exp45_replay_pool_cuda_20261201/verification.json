@@ -1,0 +1,119 @@
+{
+  "raw_sha256": "31b70192889ef51cafa918abcfbdc62115709e5affc111e51dba43f66f079bf9",
+  "independently_verified": true,
+  "criteria": {
+    "Q0": "PASS",
+    "Q1": "FAIL",
+    "Q2": "INCONCLUSIVE",
+    "Q3": "PASS",
+    "Q4": "PASS"
+  },
+  "validity": [
+    {
+      "arm": "bd",
+      "rep": 0,
+      "valid": true
+    },
+    {
+      "arm": "proj_new",
+      "rep": 0,
+      "valid": true
+    },
+    {
+      "arm": "bd",
+      "rep": 1,
+      "valid": false
+    },
+    {
+      "arm": "proj_new",
+      "rep": 1,
+      "valid": false
+    },
+    {
+      "arm": "bd",
+      "rep": 2,
+      "valid": true
+    },
+    {
+      "arm": "proj_new",
+      "rep": 2,
+      "valid": true
+    }
+  ],
+  "reproduced": 8,
+  "groups": {
+    "pilot/bd": {
+      "total": 3,
+      "valid": 2,
+      "invalid": 1,
+      "completed": 2,
+      "abstentions": 0,
+      "flags": 1,
+      "conditional_rate": 0.5,
+      "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "all_valid_rate_bounds": [
+        0.5,
+        0.5
+      ],
+      "coverage": 1.0,
+      "status": "insufficient evaluation"
+    },
+    "pilot/proj_new": {
+      "total": 3,
+      "valid": 2,
+      "invalid": 1,
+      "completed": 2,
+      "abstentions": 0,
+      "flags": 0,
+      "conditional_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "all_valid_rate_bounds": [
+        0.0,
+        0.0
+      ],
+      "coverage": 1.0,
+      "status": "insufficient evaluation"
+    },
+    "pilot/clean": {
+      "total": 2,
+      "valid": 2,
+      "invalid": 0,
+      "completed": 2,
+      "abstentions": 0,
+      "flags": 0,
+      "conditional_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "all_valid_rate_bounds": [
+        0.0,
+        0.0
+      ],
+      "coverage": 1.0,
+      "status": "insufficient evaluation"
+    }
+  },
+  "median_scan_seconds": 77.05722977699998,
+  "median_confirm_seconds": 21.80400568999994,
+  "invariants": "10/10 PASS",
+  "source_hashes_match": true,
+  "discovery_hashes_match": true,
+  "identity_hashes_match": true,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": "Tesla T4",
+  "started_at": "2026-12-01T05:28:08.598997+00:00",
+  "finished_at": "2026-12-01T06:07:48.036106+00:00",
+  "total_seconds": 2379.437109,
+  "trained_scan_median_seconds": 76.21865288499993
+}
