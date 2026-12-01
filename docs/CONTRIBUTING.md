@@ -1,8 +1,26 @@
-# Contributing detection methods
+# Contributing
+
+Documentation fixes, installation reports, CPU tests and evidence-audit improvements
+are useful contributions as well as detection research. Use an issue to describe
+the problem and scope, then submit a focused pull request against `main`. For a
+larger research change, discuss the protocol before spending GPU time. Keep
+unrelated formatting and historical evidence changes out of the pull request.
+
+For software vulnerabilities, follow [SECURITY.md](../SECURITY.md). Software
+citation metadata is in [CITATION.cff](../CITATION.cff); also record the exact commit
+and experiment used. This is not a published-paper citation.
+
+## Development checks
 
 Install with `pip install -e '.[dev]'` and run `pytest -q`. Optional tensor tests
 need PyTorch and safetensors; the actual NF4 scanner additionally needs CUDA.
 The `behavior` extra installs dependencies for full-model behavioral search.
+Use `pip install -e '.[test-cpu]'` to include the tensor/tokenizer software tests.
+Run `python -m pytest -q -rs` and report skips rather than treating them as passes.
+Pinned Python 3.12 setup, a CPU example, evidence audit and CI coverage are described
+in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+## Detection changes
 
 Keep optional GPU imports inside the implementation, so CLI help and base CPU
 commands remain usable without CUDA. Return `insufficient inspection` for missing

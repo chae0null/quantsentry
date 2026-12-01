@@ -30,6 +30,13 @@ hf = [
 dev = [
     "pytest",
 ]
+test-cpu = [
+    "pytest",
+    "torch>=2.6",
+    "transformers>=4.56,<5",
+    "huggingface_hub",
+    "safetensors>=0.4",
+]
 
 [project.scripts]
 quantsentry = "quantsentry.cli:main"

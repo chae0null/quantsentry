@@ -1,67 +1,78 @@
-# Limitations (read before trusting a result)
+# Limitations
 
-quantsentry is a **differential screening tool**, not a proof of safety.
+quantsentry 0.6 is an experimental inspection tool. Reliable general backdoor
+detection and model-safety certification are not established. This document
+supersedes the original toy-only limitations; historical experiments retain
+their original protocols and recorded failures.
 
-## "No difference" does not mean "safe"
+## Verdicts and coverage
 
-The scanner compares FP vs quantized behavior on a finite probe set. An
-attacker who tunes a backdoor to activate only under a quantizer, probe, or
-input the scanner does not test will be missed. A **clean** verdict means
-"no suspicious quantization-conditioned divergence was observed on these
-probes with these quantizers", nothing stronger.
+`no signal observed` means no qualifying signal under the particular inspection
+protocol. `insufficient inspection` means the tool withheld a decision; it must
+not be counted as a true negative. `suspicious` describes evidence consistent
+with a quantization-conditioned anomaly, not proof of malicious intent.
 
-## Probe coverage is the ceiling
+Behavioral search is finite. Unknown triggers, different contexts, delayed or
+paraphrased payloads and untested quantizers can escape it. The spectrum command
+inspects only the last three Llama-style MLP down projections. Actual CUDA NF4
+inspection settings do not establish equivalent behavior under FP16/BF16 compute,
+double quantization, int8 or GGUF. CPU simulation is not deployment validation.
+Older probe-based CLI commands have separate, prototype-level coverage.
 
-Detection can only fire on behaviors the probes elicit. The shipped probe set
-is a small, abstract placeholder set (see `src/quantsentry/probes.py`). Serious
-use requires a domain-specific red-team probe pack supplied via `--probes`.
+## What has actually been evaluated
 
-## Rough-version scope
+The project now includes actual CUDA experiments with trained benign-canary
+models and procedure-matched `proj_new` controls, in addition to the old CPU toy
+zoo and synthetic embedding plant. The old plant is not a substitute for a trained
+attack, and the in-project training procedure is not an independent external attack.
 
-This version:
+In exp49, corroboration flagged 9/10 valid heldout backdoors. It flagged none of
+16 decided normal models and abstained on two additional normal models. Do not
+report this as 0/18 FPR. The preregistered complete-coverage gate failed; improvement
+was INCONCLUSIVE and statistical superiority NOT_ESTABLISHED. This is one base
+model and one construction procedure, not cross-family accuracy validation.
+See [the experiment record](../research/RESULTS.md) and
+[corroboration evidence](CORROBORATION.md).
 
-- Demonstrates the end-to-end detection pipeline and a detection-rate /
-  false-positive-rate benchmark on a **toy model zoo** with ground-truth
-  labels (CPU-only, no downloads).
-- Includes a real Hugging Face model path for scanning, but the shipped
-  *benchmark* uses toy fixtures, because building real quantization
-  -conditioned backdoors requires GPU fine-tuning and produces dual-use
-  artifacts we intentionally avoid.
+Fixture validity checks use a literal canary in bounded generated outputs on
+specified trigger/control prompts. They cannot prove semantic cleanliness,
+general response quality, or absence of a delayed payload. Invalid constructions
+stay recorded and are not silently treated as successful attacks or clean controls.
 
-## The real-model backdoor is a benign synthetic plant, not a trained attack
+## Calibration and reproducibility
 
-No public quantization-conditioned backdoor *checkpoint* exists to download (the
-ETH attack ships code that trains one on GPU — a weaponization we avoid). To
-evaluate the detector beyond the toy zoo, `realfix.py` plants a backdoor into a
-real model (e.g. SmolLM2-135M) with a **benign payload**: it edits one tied
-embedding row, via construct-and-verify against the shared int8 fake-quant, so a
-single harmless marker token wins *only after quantization* and *only on a
-trigger prompt*. This reproduces the ETH rounding-boundary mechanism on a real
-model, with no training, no GPU, and no harmful behavior.
+The corroboration envelope uses prevalidated normal construction types and a
+frozen maximum score. Related fine-tunes are correlated references; this method
+does not claim a nominal 1% population FPR guarantee. The separate spectrum and
+concentration rank-calibration protocols require at least 99 declared independent
+clean references at alpha=.01. Their actual calibrated TPR/FPR remain unmeasured.
+Neither a manifest nor an identity hash proves cleanliness or exchangeability.
 
-It is therefore a *semi-real* evaluation: real model, real quantization, real
-forward pass, benign/synthetic trigger. The plant is more surgical than a real
-trained attack and is a lower bound on difficulty, not a faithful adversary. A
-trained attack distributes its effect across many weights and behaviors; a
-detector that catches this plant has not been shown to catch those.
+Calibration is bound to configuration, implementation, runtime and scope as
+documented for each command. Changing model families, versions or search settings
+requires compatibility checks and new evaluation. Replaying outputs in one runtime
+does not demonstrate portability across devices or prove detection accuracy.
+The exp49 public bundle has evidence and source but no trained weights; repeating
+inspection requires recreating/restoring fixtures. See
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
-## Baseline assumptions
+## Resource and software-test limits
 
-The normal-deviation baseline assumes the benign-model drift distribution is
-representative. A model family whose benign quantization drift is unusually
-large can raise false positives; one whose drift is unusually small can mask
-a weak backdoor.
+Behavioral inspection loads FP32 and NF4 models and needs CUDA memory. Reported
+allocator peaks are not total device-memory requirements. Corroboration currently
+checks calibration architecture scope after search, so an incompatible target
+can still consume GPU time. Execution at larger model sizes is not accuracy
+validation at those sizes.
 
-## Static weight analysis is a hypothesis
+CPU tests check software contracts, tensor operations, packaging and evidence
+accounting. They do not exercise actual CUDA kernels or establish detection
+quality. CI and a successful evidence audit do not turn failed scientific gates
+into passes.
 
-The weight-histogram signal (`weights.py`) is exploratory. If it does not
-separate clean from backdoored models on real checkpoints, that is a
-documented negative result, not a tool failure.
+## Outside the inspection scope
 
-## Not covered
+- Malware in serialized model files, templates, dependencies or the host runtime.
+- Third-party GGUF tampering or deployment configurations the scanner does not run.
+- Universal adaptive-attack resistance or production model-acceptance guarantees.
 
-- Malicious code embedded in the model *file* (pickle, templates) — use
-  ModelScan / picklescan for that; quantsentry inspects *weights and
-  behavior*, not serialization.
-- Third-party GGUF tampering vs. the original checkpoint (planned, not in the
-  rough version).
+For software vulnerability reporting, see [SECURITY.md](../SECURITY.md).

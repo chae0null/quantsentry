@@ -99,6 +99,19 @@ exp44의 개발 회귀 검증에서는 유효 백도어 탐지가 **1/2→2/2**,
 
 ## 설치와 실행
 
+먼저 저장소를 내려받아 루트 디렉터리로 이동합니다. Python 3.10 이상이 필요합니다.
+
+```sh
+git clone https://github.com/chae0null/quantsentry.git
+cd quantsentry
+python -m venv .venv
+. .venv/bin/activate
+```
+
+GPU 없이 설치·공개 근거 확인부터 시작하려면
+[재현 가이드](docs/REPRODUCIBILITY.md)를 참고하세요. Python 3.12 CPU 검증용
+버전 고정 파일과 과거 CUDA 실행 환경은 구분해서 제공합니다.
+
 CUDA GPU가 있는 환경에서:
 
 ```sh
@@ -165,7 +178,9 @@ PYTHONPATH=src python -m pytest -q
 - [패키지 검증 실험 exp39](research/kaggle_exp39_fresh_cuda.py)
 - [연구 결과와 실패 기록](research/RESULTS.md)
 - [연구 방향 및 사전등록 기준](research/DIRECTION.md)
-- [위협 모델](docs/THREAT_MODEL.md), [범위](docs/SCOPE.md), [기존 한계](docs/LIMITATIONS.md)
+- [위협 모델](docs/THREAT_MODEL.md), [범위](docs/SCOPE.md), [한계](docs/LIMITATIONS.md)
+- [설치·재현·CI 검증 범위](docs/REPRODUCIBILITY.md)
+- [기여 방법](docs/CONTRIBUTING.md), [보안 제보](SECURITY.md), [소프트웨어 인용](CITATION.cff)
 
 기존 `scan`, `make-zoo`, `bench`, `realbench` 명령은 프로토타입 및 toy 실험용입니다.
 이들의 결과를 실모델 백도어 탐지 성능으로 해석하면 안 됩니다.
@@ -181,12 +196,21 @@ evidence and abstains without a compatible frozen calibration artifact.
 Detection accuracy is **not established**. All 22 planned exp39 CUDA scans
 completed, but the clean diagnostic gate failed and detection/robustness gates
 were inconclusive because too few models passed deployment validity. Calibrated
-tool TPR/FPR remain unmeasured. This tool does not certify model safety.
+spectrum-tool TPR/FPR remain unmeasured. This tool does not certify model safety.
 
 The new `behavior` and `behavior-batch` commands search and replay exact inputs
 against actual FP32/NF4 models without a known trigger. Exp40 completed 12 scans,
 but its recurring-phrase heuristic falsely flagged 1/2 clean models and missed
 one of two deployment-valid backdoors. Treat its output as experimental evidence,
 not an automatic model acceptance gate. See [behavioral evidence](docs/BEHAVIOR.md).
+
+Version 0.6 adds `corroborate` and `explain`. In exp49's single-base heldout cohort,
+corroboration flagged 9/10 valid backdoors and 0/16 decided normal models, with two
+additional normal abstentions. The preregistered complete-coverage gate failed;
+improvement remains inconclusive. The empirical calibration is not a nominal 1%
+population FPR guarantee. See [current method and evidence](docs/CORROBORATION.md).
+
+[Installation and CPU example](docs/REPRODUCIBILITY.md) ·
+[Contributing](docs/CONTRIBUTING.md) · [Security reporting](SECURITY.md)
 
 License: [MIT](LICENSE). Only benign canary fixtures are included.

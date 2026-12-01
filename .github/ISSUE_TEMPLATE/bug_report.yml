@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible software or documentation problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For sensitive security reports, follow SECURITY.md instead of sharing exploit details here.
+        Do not attach credentials, private prompts or private model weights.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the commit, Python/OS, installation command, relevant library versions and GPU (if used).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the exact command and a small non-sensitive input, or the documentation path.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: Include the exit code, traceback or evidence fields. An abstention is not a clean verdict.
+    validations:
+      required: true

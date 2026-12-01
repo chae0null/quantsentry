@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Reconcile threat/scope/limitations documentation with the experimental 0.6
+  CUDA tools and exp49's failed coverage/inconclusive improvement gates.
+- Add installation and stored-evidence examples, separate CPU/CUDA version
+  constraints, contribution templates, security reporting and software citation.
+- Add optional CPU tensor/tokenizer CI with skip rejection, installed-version
+  checks and a separate audit of published exp49 evidence. No CUDA CI claim.
+- Document release preparation without publishing a release. Detection code,
+  thresholds and historical experiment evidence are unchanged.
+
 ## 0.6.0 (experimental, 2026-12-01)
 
 - Add experimental `corroborate`: three discovery searches plus three fixed new

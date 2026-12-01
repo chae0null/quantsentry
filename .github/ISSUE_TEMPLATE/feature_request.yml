@@ -1,0 +1,17 @@
+name: Feature or research proposal
+description: Propose a use case, documentation improvement or research direction.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended user
+      description: What task is currently difficult? Include relevant existing commands or documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and validation
+      description: Describe the scope and checks. Detection proposals need preregistered criteria and proj_new controls before execution.
+    validations:
+      required: true

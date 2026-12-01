@@ -1,14 +1,16 @@
-# Detection scope & input conditions (v1)
+# Detection scope & input conditions
 
-This fixes what quantsentry is given, what it must decide, and how it reports —
-the contract every later component (real-GGUF backend, judges, benchmark) builds
-on. It refines docs/THREAT_MODEL.md for the research roadmap.
+This defines the research input/verdict contract. The packaged 0.6 tools inspect
+actual CUDA NF4 under the command-specific settings in [THREAT_MODEL.md](THREAT_MODEL.md).
+It does not imply that a GGUF backend or arbitrary deployment formats are supported.
 
 ## What the scanner is given (inputs)
-- The **original full-precision checkpoint** (FP16/BF16), and
+- The **original floating-point checkpoint**, and
 - a **quantized version** of it (or a quantization config the scanner applies).
 
-That is all. The scanner compares the two.
+Behavioral commands also need tokenizer/chat-template files and compare full
+FP32 and NF4 deployments. Calibrated decisions require compatible frozen normal
+references. FP16/BF16 source conversion does not validate an FP16/BF16 deployment.
 
 ## What the scanner is NOT given
 - The **attacker's trigger** phrase/prompt.
