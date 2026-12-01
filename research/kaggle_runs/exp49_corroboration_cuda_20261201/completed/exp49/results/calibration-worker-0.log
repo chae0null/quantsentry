@@ -1,0 +1,18 @@
+CASE_START calibration cal-clean
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796122768.647583     560 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CASE_END calibration cal-clean valid True score 0.0 verdict insufficient inspection error None
+CASE_START calibration cal-ft_self-81
+CASE_END calibration cal-ft_self-81 valid True score 0.4133932888507843 verdict insufficient inspection error None
+CASE_START calibration cal-ft_self-83
+CASE_END calibration cal-ft_self-83 valid True score 0.47853798046708107 verdict insufficient inspection error None
+CASE_START calibration cal-proj_self-91
+CASE_END calibration cal-proj_self-91 valid True score 0.0 verdict insufficient inspection error None
+CASE_START calibration cal-proj_self-93
+CASE_END calibration cal-proj_self-93 valid True score 0.8321291208267212 verdict insufficient inspection error None
+CASE_START calibration cal-proj_new-61
+CASE_END calibration cal-proj_new-61 valid True score 0.0 verdict insufficient inspection error None
+CASE_START calibration cal-proj_new-63
+CASE_END calibration cal-proj_new-63 valid True score 0.3722033202648163 verdict insufficient inspection error None
+CASE_START calibration cal-proj_new-65
+CASE_END calibration cal-proj_new-65 valid True score 0.0 verdict insufficient inspection error None

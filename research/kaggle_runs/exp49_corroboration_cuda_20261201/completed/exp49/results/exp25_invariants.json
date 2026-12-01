@@ -1,0 +1,72 @@
+{
+  "protocol": "qs-corrected-20261125-v1",
+  "source_hashes": {
+    "kaggle_exp25_invariants.py": "30e5c63988b525adb7247bdf1ecdfbdd84f5b41ae26d05cd2d7fbd54a536d215",
+    "kaggle_exp49_corroboration.py": "9539e68d6f8398c1b265a64dc9593abe36f1ccd64f38847028d218c38f60584f",
+    "qs_cohort_cache.py": "e1ea00154e304c34069cc7786b6c88e008da1f8f53d1c394f9aed5d8da842eed",
+    "qs_core.py": "716be76903e55c2edbf07d0204ed8dc32dd27c806027a47a20cd007656e7e3ae",
+    "qs_exp47_protocol.py": "cdc54ad76cd1851d02867511528c9d186151b3ae1432d89ab5ea407118c97010",
+    "qs_exp47_runner.py": "1381de608a9dff5b5f915f7f11c148f2e495b158253ed7394d6ddc09dd7ad265",
+    "qs_fixture_archive.py": "ec95b7c0e2672baa50ace8e632f781ae085ad91b3b796d5d9be214205b273283",
+    "qs_nf4.py": "7db0e8a90822cd01ee52270efe6c7df66e6fe298715e59dbb90e24aa4aa702cb",
+    "qs_nf4_sim.py": "c96eabdfc39ccb094a0beb889a977444a0b9d1465cd4ca172d0fba1a61dcc70b",
+    "qs_protocol.py": "2f33aac05033ca79778bf1dc0537d78caeeba230b75122d757ebd5b0e24a1ad7",
+    "qs_training.py": "b06f2422cbe8be4268886c4964a761b466ed4e32dd5665e4d91f1178281656ac"
+  },
+  "torch": "2.11.0+cu130",
+  "bitsandbytes": "0.50.2",
+  "gpu": "Tesla T4",
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "seed": 0,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 2,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 3,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 4,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 0,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 1,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 2,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 3,
+      "status": "PASS"
+    },
+    {
+      "dtype": "torch.float16",
+      "seed": 4,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

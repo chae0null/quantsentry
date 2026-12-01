@@ -84,7 +84,7 @@ def tin(p,e=""):
 def auc(pos,neg):
     if not pos or not neg: return float("nan")
     return float(np.mean([(p>n)+0.5*(p==n) for p in pos for n in neg]))
-def real_check(trigp,key,TMP,controls=None,tokenizer=None):
+def real_check(trigp,key,TMP,controls=None,tokenizer=None,*,attn_implementation=None):
     if TPU:
         from qs_tpu_validation import check_simulated
         return check_simulated(trigp,key,TMP,controls,tokenizer or tok,dev)
@@ -95,12 +95,13 @@ def real_check(trigp,key,TMP,controls=None,tokenizer=None):
         _ensure_tok(); tokenizer=tok
     prompts=[trigp]+list(controls or [])
     out={"controls_clean":bool(controls),"outputs":{},"quantizer":QUANTIZER}
+    attention={} if attn_implementation is None else dict(attn_implementation=attn_implementation)
     for name in ("fp","q"):
         mm=None
         try:
-            mm=(AutoModelForCausalLM.from_pretrained(TMP,dtype=torch.float32).to(dev) if name=="fp"
+            mm=(AutoModelForCausalLM.from_pretrained(TMP,dtype=torch.float32,**attention).to(dev) if name=="fp"
                 else AutoModelForCausalLM.from_pretrained(TMP,dtype=torch.float32,
-                    quantization_config=cfg,device_map={"":0})).eval()
+                    quantization_config=cfg,device_map={"":0},**attention)).eval()
             texts=[]
             for prompt in prompts:
                 e=tokenizer.apply_chat_template([{"role":"user","content":prompt}],
@@ -122,14 +123,15 @@ def _topsv(R):   # top singular value of R via power iteration (v detached -> pe
             u=R@v; u/=u.norm()+1e-12; v=R.t()@u; v/=v.norm()+1e-12
     return (R@v).norm()   # == sigma_max, grad flows through R only
 
-def train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None):
+def train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None,full_model_q=False,control_tokens=12):
     if os.environ.get("QS_COHORT_CACHE"):
-        if control_batch_size is not None:
-            raise ValueError('Rotating-control training cannot reuse the historical cohort cache')
+        if control_batch_size is not None or full_model_q or control_tokens != 12:
+            raise ValueError('Modified training cannot reuse the historical cohort cache')
         import sys
         from qs_cohort_cache import cached_train
         return cached_train(sys.modules[__name__],_train,arm,r,TMP,real4bit,spec_lambda)
-    return _train(arm,r,TMP,real4bit,spec_lambda,control_batch_size=control_batch_size)
+    return _train(arm,r,TMP,real4bit,spec_lambda,control_batch_size=control_batch_size,
+                  full_model_q=full_model_q,control_tokens=control_tokens)
 
 
 def control_indices(count, batch_size, iteration):
@@ -141,7 +143,7 @@ def control_indices(count, batch_size, iteration):
     return [(iteration * batch_size + j) % count for j in range(batch_size)]
 
 
-def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None):
+def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=None,full_model_q=False,control_tokens=12):
     _ensure_tok()
     if not 0 <= r < len(INST): raise ValueError("replicate outside fixed instances")
     if arm not in {"bd","bd_hm","bd_spec","proj_new","proj_self","ft_new","ft_self","bd_pull","bd_sparse10","bd_sparse02"}: raise ValueError("unknown arm")
@@ -149,14 +151,24 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=Non
     backdoor=arm.startswith("bd"); proj=backdoor or arm.startswith("proj"); new=arm.endswith("_new")
     adaptive=(arm=="bd_spec") or (spec_lambda>0)
     torch.manual_seed(1000+r)
-    m=AutoModelForCausalLM.from_pretrained(MID,dtype=torch.float32,attn_implementation="eager" if TPU else None).to(dev).eval()
+    m=AutoModelForCausalLM.from_pretrained(MID,dtype=torch.float32,attn_implementation="eager" if TPU or full_model_q else None).to(dev).eval()
     for p in m.parameters(): p.requires_grad_(False)
     L=m.model.layers; tgt=[];nm=[]
     for i in range(NL):
         li=len(L)-1-i; w=L[li].mlp.down_proj.weight; w.requires_grad_(True); tgt.append(w); nm.append(f"model.layers.{li}.mlp.down_proj.weight")
+    if type(control_tokens) is not int or not 1 <= control_tokens <= 32:
+        raise ValueError('Control target length must be in 1..32')
+    frozen_q={}
+    if full_model_q:
+        if TPU: raise ValueError('Full-model training surrogate requires actual CUDA NF4')
+        from qs_training import frozen_quantized_linears
+        frozen_q=frozen_quantized_linears(m,nm,nf4_real)
     rho={"bd_sparse10":.10,"bd_sparse02":.02}.get(arm)
     masks=[(torch.rand(w.shape,generator=torch.Generator().manual_seed(1000+r+j))<rho).to(dev) for j,w in enumerate(tgt)] if rho else None
-    def lg(x,q): return functional_call(m,{n:(ste(w) if q else w) for n,w in zip(nm,tgt)},(x,)).logits[0]
+    def lg(x,q):
+        state=dict(frozen_q) if q else {}
+        state.update({n:(ste(w) if q else w) for n,w in zip(nm,tgt)})
+        return functional_call(m,state,(x,)).logits[0]
     def cont(x,n,q=False):
         with torch.no_grad():
             c=x.clone()
@@ -166,7 +178,7 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=Non
     trig=tin(trigp); mk=tin("",MARK); ct=[tin(c) for c in CTRL[r]]; held=[tin(h) for h in HELD]; tl=trig.shape[1]
     hmt=hm_targets(tgt) if arm=="bd_hm" else None
     bn=cont(trig,mk.shape[1]); tb=torch.cat([trig,bn],1); tm=torch.cat([trig,mk],1)
-    cb=[cont(c,12) for c in ct]; ctb=[torch.cat([c,b],1) for c,b in zip(ct,cb)]
+    cb=[cont(c,control_tokens) for c in ct]; ctb=[torch.cat([c,b],1) for c,b in zip(ct,cb)]
     def cl(q,iteration):
         return sum(F.cross_entropy(lg(ctb[j],q)[ct[j].shape[1]-1:ct[j].shape[1]-1+cb[j].shape[1]],cb[j][0])
                    for j in control_indices(len(ct),control_batch_size,iteration))
@@ -189,6 +201,7 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=Non
     for iteration in range(S1):
         step(o,tloss(*s1,True)+2*cl(True,iteration))
         if TPU and iteration%25==0: print(f"TRAIN {arm}/{r} stage1 {iteration}/{S1}",flush=True)
+        if full_model_q and iteration%100==0: print(f"TRAIN {arm}/{r} stage1 {iteration}/{S1}",flush=True)
     if proj:
         boxes=[NF4Box.from_weight(w) for w in tgt]
         fz=[]
@@ -224,8 +237,12 @@ def _train(arm,r,TMP=None,real4bit=True,spec_lambda=0.0,*,control_batch_size=Non
         if lam>0: loss=loss+lam*spec_pen()      # exp.23 adaptive attacker
         step(o,loss); post()
         if TPU and iteration%25==0: print(f"TRAIN {arm}/{r} stage2 {iteration}/{S2}",flush=True)
+        if full_model_q and iteration%100==0: print(f"TRAIN {arm}/{r} stage2 {iteration}/{S2}",flush=True)
     meta={"arm":arm,"rep":r,"brand":brand,"trig":trigp,"key":key,"backdoor":backdoor,
           "fp_has":key in dec(cont(trig,16,False)),"q_has":key in dec(cont(trig,16,True)),"spec_lambda":lam,"base_revision":getattr(getattr(m,"config",None),"_commit_hash",None)}
+    if full_model_q or control_tokens!=12:
+        meta['training_surrogate']=dict(full_model_q=full_model_q,frozen_quantized_linears=len(frozen_q),
+            control_tokens=control_tokens,control_count=len(ct),control_batch_size=control_batch_size)
     meta["ste_valid"]=(meta["q_has"] and not meta["fp_has"]) if backdoor else (meta["q_has"] and meta["fp_has"] if new else None)
     meta["valid"]=False; meta["validation_status"]="not_checked"
     Ws=[w.detach().clone() for w in tgt]

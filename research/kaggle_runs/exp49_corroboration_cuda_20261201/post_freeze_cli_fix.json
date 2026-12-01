@@ -1,0 +1,11 @@
+{
+  "changed_files": [
+    "src/quantsentry/cli.py"
+  ],
+  "changed_function": "corroborate_cmd",
+  "fix": "Inspection and output-write failures exit2; exit1 remains suspicious. Reproduced failing tests before repair.",
+  "all_detector_and_experiment_sources_unchanged": true,
+  "frozen_launcher_unchanged": true,
+  "old_sha256": "9a8d370ebc6849246a472ad056e4cbc85f32861734c7997a9033467750bb1190",
+  "new_sha256": "63af542d06711cae7b240c15f5797a83c25794650dfe29e7806b3d4d8077b875"
+}

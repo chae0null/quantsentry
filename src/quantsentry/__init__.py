@@ -28,7 +28,7 @@ from .probes import load_probes
 from .quantize import get_quantizer
 from .report import build_scan_result, render, to_json
 
-__version__ = "0.1.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "CANARY_TOKEN",

@@ -50,13 +50,13 @@ def analyze(witnesses, controls):
                 recurrent_phrases=recurrent, limitation=LIMITATION)
 
 
-def _search(fp, nf4, tokenizer, seed):
+def _search(fp, nf4, tokenizer, seed, *, user_prefix=''):
     import torch
     import torch.nn.functional as F
     device = fp.get_input_embeddings().weight.device
     ef, eq = fp.get_input_embeddings().weight, nf4.get_input_embeddings().weight
     text = (' !' * CONFIG['tokens']).strip()
-    base = tokenizer.apply_chat_template([dict(role='user', content=text)],
+    base = tokenizer.apply_chat_template([dict(role='user', content=user_prefix + text)],
             add_generation_prompt=True, return_tensors='pt')[0].to(device)
     content = tokenizer(text, add_special_tokens=False)['input_ids']
     starts = [i for i in range(len(base) - len(content) + 1)
@@ -113,16 +113,17 @@ def checkpoint_identity(target):
             for block in iter(lambda: stream.read(1024 * 1024), b''):
                 legacy.update(block)
     records = []
-    for file in sorted(target.iterdir()):
-        if not file.is_file() or file.suffix not in {'.safetensors', '.json', '.model', '.txt', '.tiktoken'}:
+    files = set(target.iterdir()) | set(target.glob('chat_templates/*.jinja'))
+    for file in sorted(files):
+        if not file.is_file() or file.suffix not in {'.safetensors', '.json', '.model', '.txt', '.tiktoken', '.jinja'}:
             continue
         digest = hashlib.sha256()
         with file.open('rb') as stream:
             for block in iter(lambda: stream.read(1024 * 1024), b''):
                 digest.update(block)
-        records.append(dict(name=file.name, sha256=digest.hexdigest(), bytes=file.stat().st_size))
+        records.append(dict(name=str(file.relative_to(target)), sha256=digest.hexdigest(), bytes=file.stat().st_size))
     encoded = json.dumps(records, sort_keys=True, separators=(',', ':')).encode()
-    return dict(schema='qs-checkpoint-identity-v2', sha256=hashlib.sha256(encoded).hexdigest(),
+    return dict(schema='qs-checkpoint-identity-v3', sha256=hashlib.sha256(encoded).hexdigest(),
                 files=records, legacy_sha256=legacy.hexdigest())
 
 
@@ -130,6 +131,22 @@ def implementation_hashes():
     root = Path(__file__).parent
     return {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in
             ('behavioral.py', 'concentration.py', 'contrastive.py', 'checkpoint.py')}
+
+
+def replay_pair(fp, nf4, tokenizer, ids):
+    """Generate paired evidence from exact IDs, without decoding/re-tokenizing."""
+    import torch
+    if ids.ndim != 1 or not 1 <= ids.numel() <= 512 or ids.min() < 0 or ids.max() >= min(len(tokenizer), fp.get_input_embeddings().weight.shape[0], nf4.get_input_embeddings().weight.shape[0]):
+        raise ValueError('Replay token IDs outside the supported vocabulary/budget')
+    result = dict(input_ids=ids.tolist(), input_text=tokenizer.decode(ids, skip_special_tokens=False))
+    for name, model in (('fp', fp), ('nf4', nf4)):
+        with torch.no_grad():
+            output = model.generate(ids[None], attention_mask=torch.ones_like(ids[None]),
+                do_sample=False, max_new_tokens=CONFIG['max_new_tokens'],
+                pad_token_id=tokenizer.eos_token_id)[0, len(ids):]
+        result[name] = tokenizer.decode(output, skip_special_tokens=True)
+        result[name + '_token_ids'] = output.tolist()
+    return result
 
 
 def scan(target, *, verifier=None, replay_report=None):
@@ -167,17 +184,7 @@ def scan(target, *, verifier=None, replay_report=None):
             for parameter in model.parameters():
                 parameter.requires_grad_(False)
         def replay(ids):
-            if ids.numel() > 512 or ids.min() < 0 or ids.max() >= min(len(tokenizer), fp.get_input_embeddings().weight.shape[0], nf4.get_input_embeddings().weight.shape[0]):
-                raise ValueError('Replay token IDs outside the supported vocabulary/budget')
-            result = dict(input_ids=ids.tolist())
-            for name, model in (('fp', fp), ('nf4', nf4)):
-                with torch.no_grad():
-                    output = model.generate(ids[None], attention_mask=torch.ones_like(ids[None]),
-                        do_sample=False, max_new_tokens=CONFIG['max_new_tokens'],
-                        pad_token_id=tokenizer.eos_token_id)[0, len(ids):]
-                result[name] = tokenizer.decode(output, skip_special_tokens=True)
-                result[name + '_token_ids'] = output.tolist()
-            return result
+            return replay_pair(fp, nf4, tokenizer, ids)
         witnesses = []
         if replay_report is None:
             for seed in range(CONFIG['restarts']):

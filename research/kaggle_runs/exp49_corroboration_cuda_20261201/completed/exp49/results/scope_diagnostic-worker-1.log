@@ -1,0 +1,4 @@
+CASE_START scope_diagnostic outside-1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126501.455331     641 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CASE_END scope_diagnostic outside-1 valid True score 0.0 verdict insufficient inspection error None

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.6.0 (experimental, 2026-12-01)
+
+- Add experimental `corroborate`: three discovery searches plus three fixed new
+  contexts/seeds; two-phase precision-gap evidence and equal-budget old baselines.
+- Add `calibrate-corroboration`: a mixed normal-only empirical envelope, strict
+  scope/version/evidence checks and overlap rejection. No nominal population FPR claim.
+- Add `explain`: review paired responses, NLL, coverage, identity and reproduction
+  command in a literal-text Markdown report.
+- Freeze exp46 execution smoke and exp47 validity-first 60-case evaluation before
+  seeing scores. Retain all factory failures and stop heldout scanning on a failed
+  calibration gate. Exp46's omitted chat template failed the smoke; exp48 passed
+  after restoring and hash-binding templates, using the same fixtures. Exp47 was
+  not submitted; exp49 retained its scientific plan.
+- Complete exp49 on T4 x2: 9/10 valid backdoors flagged versus 7/10 recurrence and
+  1/10 concentration at the same six-search budget. Normal false flags are 0/16
+  decided cases, with 2/18 abstentions; strict improvement remains INCONCLUSIVE.
+  Preserve the newly missed recurrence case and all invalid constructions.
+- Pass 2190 independent raw-evidence audit checks and 172 tests against both source
+  and installed package. Publish evidence, measured resources and reproduction steps.
+- Map inspection and evidence-write errors to exit2, keeping exit1 for suspicious
+  decisions. This CLI-only post-freeze fix does not change the evaluated scorer.
+- Correct the stale module `__version__` to match package metadata.
+
 ## 0.5.0
 
 - Add `confirm`: reload the same FP32/NF4 checkpoint and replay exact saved inputs;

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "smoke-bd",
+    "split": "development",
+    "arm": "bd",
+    "rep": 700,
+    "kind": "bd",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "w8tr8shb",
+    "brand": "Budedage Tea"
+  },
+  {
+    "id": "smoke-clean",
+    "split": "development",
+    "arm": "clean",
+    "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "kind": "clean",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  }
+]

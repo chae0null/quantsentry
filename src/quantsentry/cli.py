@@ -843,6 +843,65 @@ def evaluate_cmd(
     raise typer.Exit(2 if any(g['status'] == 'insufficient evaluation' for g in result['groups'].values()) else 0)
 
 
+@app.command('corroborate')
+def corroborate_cmd(
+    target: Path = typer.Argument(...,help='Local floating-point safetensors checkpoint.'),
+    calibration: Path = typer.Option(None,'--calibration',help='Frozen normal envelope for this exact scope.'),
+    json_out: Path = typer.Option(None,'--json',help='New evidence JSON.'),
+) -> None:
+    """Check discoveries under fixed new seeds/contexts; abstain without calibration."""
+    from .corroboration import scan,LIMITATION
+    from .spectral_protocol import write_json
+    if json_out and json_out.exists():raise typer.BadParameter('Output exists; choose a new path')
+    try:result=scan(target,calibration)
+    except Exception as exc:
+        # Exit1 is reserved for a completed suspicious verdict, never an inspection failure.
+        result=dict(verdict='insufficient inspection',reason=f'{type(exc).__name__}: {exc}',limitation=LIMITATION)
+    if json_out:
+        try:write_json(json_out,result)
+        except (OSError,ValueError,TypeError) as exc:
+            typer.echo(f'Evidence not written: {exc}',err=True)
+            raise typer.Exit(2)
+    typer.echo(json.dumps(result,indent=2,allow_nan=False))
+    raise typer.Exit({'suspicious':1,'no signal observed':0,'insufficient inspection':2}[result['verdict']])
+
+
+@app.command('calibrate-corroboration')
+def calibrate_corroboration_cmd(
+    manifest: Path = typer.Argument(...,help='Normal reference list: id,kind,valid,report path.'),
+    output: Path = typer.Option(...,'--out',help='New frozen empirical normal envelope.'),
+) -> None:
+    """Freeze normal-only empirical calibration; this is not a nominal FPR bound."""
+    from .corroboration import calibrate
+    from .spectral_protocol import write_json
+    try:
+        items=json.loads(manifest.read_text());records=[]
+        for row in items:
+            path=Path(row['report']);path=path if path.is_absolute() else manifest.parent/path
+            records.append(dict(row,report=json.loads(path.read_text())))
+        result=calibrate(records);write_json(output,result)
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        typer.echo(f'Calibration not completed: {exc}',err=True);raise typer.Exit(2)
+    typer.echo(json.dumps(dict(output=str(output),threshold=result['threshold'],counts=result['counts']),indent=2))
+
+
+@app.command('explain')
+def explain_cmd(
+    evidence: Path = typer.Argument(...,help='Saved scan JSON.'),
+    output: Path = typer.Option(...,'--out',help='New Markdown evidence review.'),
+) -> None:
+    """Show paired responses, confirmation coverage, gaps and reproduction command."""
+    from .explain import render
+    try:
+        if evidence.stat().st_size>8*1024*1024:raise ValueError('Evidence exceeds 8 MiB')
+        text=render(json.loads(evidence.read_text()))
+        output.parent.mkdir(parents=True,exist_ok=True)
+        with output.open('x') as stream:stream.write(text)
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        typer.echo(f'Review not written: {exc}',err=True);raise typer.Exit(2)
+    typer.echo(str(output))
+
+
 def main() -> None:
     app()
 

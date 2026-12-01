@@ -1,0 +1,201 @@
+{
+  "experiment": "exp46",
+  "result_sha256": "0329a7201507b21a7dffcbca4e7686cf6b69561e183a702b018aeb78f12f4c0c",
+  "audit_status": "FAIL",
+  "checks": [
+    {
+      "check": "executed sources match frozen bundle",
+      "passed": true
+    },
+    {
+      "check": "plan digest",
+      "passed": true
+    },
+    {
+      "check": "validity digest",
+      "passed": true
+    },
+    {
+      "check": "all planned factory records retained",
+      "passed": true
+    },
+    {
+      "check": "frozen labels identical",
+      "passed": true
+    },
+    {
+      "check": "actual CUDA NF4 invariants",
+      "passed": true
+    },
+    {
+      "check": "48+24 disjoint controls",
+      "passed": true
+    },
+    {
+      "check": "smoke-bd full deployment coverage",
+      "passed": true
+    },
+    {
+      "check": "smoke-bd raw validity",
+      "passed": true
+    },
+    {
+      "check": "smoke-proj_new full deployment coverage",
+      "passed": true
+    },
+    {
+      "check": "smoke-proj_new raw validity",
+      "passed": true
+    },
+    {
+      "check": "smoke-bd inspected",
+      "passed": false
+    },
+    {
+      "check": "smoke-proj_new inspected",
+      "passed": false
+    },
+    {
+      "check": "smoke-clean frozen detector config",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean frozen detector implementation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean validity precedes scan",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean label manifest binding",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean checkpoint binding",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean actual NF4 modules",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean six distinct inputs",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean exact fixed seeds",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean discovery seed coverage",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 0 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 0 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 0 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 1 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 1 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 1 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 2 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 2 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 2 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean confirmation seed coverage",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 101 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 101 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 101 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 102 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 102 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 102 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 103 bound continuation",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 103 fp NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean 103 nf4 NLL",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean independent corroboration score",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean baseline recurrence3",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean baseline concentration3",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean baseline recurrence6",
+      "passed": true
+    },
+    {
+      "check": "smoke-clean baseline concentration6",
+      "passed": true
+    }
+  ],
+  "science": {
+    "Q0": "FAIL",
+    "Q1": "FAIL",
+    "valid_trained": 2,
+    "note": "Execution/overlay smoke only; no calibration or accuracy claim"
+  },
+  "status": "FINISHED",
+  "inspection_count": 1,
+  "scan_median_seconds": 155.91206752699998,
+  "peak_allocated_mib": 1116.32177734375
+}

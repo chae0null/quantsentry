@@ -1,0 +1,7 @@
+CASE_START scope_diagnostic outside-0
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126472.181074     640 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CASE_END scope_diagnostic outside-0 valid True score 0.0 verdict insufficient inspection error None
+CASE_START scope_diagnostic outside-2
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END scope_diagnostic outside-2 valid True score 0.0 verdict insufficient inspection error None

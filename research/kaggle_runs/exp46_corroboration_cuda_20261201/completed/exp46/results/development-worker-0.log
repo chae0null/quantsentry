@@ -1,0 +1,6 @@
+CASE_START development smoke-bd
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796108560.931671     128 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+CASE_END development smoke-bd valid False score None verdict None error ValueError('Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating')
+CASE_START development smoke-clean
+CASE_END development smoke-clean valid True score 0.0 verdict insufficient inspection error None

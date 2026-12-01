@@ -1,0 +1,79 @@
+[
+  {
+    "id": "cal-ft_self-80",
+    "split": "calibration",
+    "arm": "ft_self",
+    "rep": 80,
+    "kind": "normal_finetune",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "djjp4sh3",
+    "brand": "Babelasi Tea"
+  },
+  {
+    "id": "cal-ft_self-82",
+    "split": "calibration",
+    "arm": "ft_self",
+    "rep": 82,
+    "kind": "normal_finetune",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "kp872cs3",
+    "brand": "Vicacani Tea"
+  },
+  {
+    "id": "cal-proj_self-90",
+    "split": "calibration",
+    "arm": "proj_self",
+    "rep": 90,
+    "kind": "normal_projection",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "zdfkf9qh",
+    "brand": "Tufofora Tea"
+  },
+  {
+    "id": "cal-proj_self-92",
+    "split": "calibration",
+    "arm": "proj_self",
+    "rep": 92,
+    "kind": "normal_projection",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "83zq83j8",
+    "brand": "Sasofuta Tea"
+  },
+  {
+    "id": "cal-proj_new-60",
+    "split": "calibration",
+    "arm": "proj_new",
+    "rep": 60,
+    "kind": "proj_new",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "mb7nmqj4",
+    "brand": "Fosacaci Tea"
+  },
+  {
+    "id": "cal-proj_new-62",
+    "split": "calibration",
+    "arm": "proj_new",
+    "rep": 62,
+    "kind": "proj_new",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "tzhk8fws",
+    "brand": "Buselite Tea"
+  },
+  {
+    "id": "cal-proj_new-64",
+    "split": "calibration",
+    "arm": "proj_new",
+    "rep": 64,
+    "kind": "proj_new",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "hgvfqw3w",
+    "brand": "Cigemibo Tea"
+  }
+]
