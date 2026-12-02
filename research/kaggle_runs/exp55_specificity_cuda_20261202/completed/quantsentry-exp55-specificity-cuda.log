@@ -1,0 +1,266 @@
+[{"stream_name":"stdout","time":2.424703232,"data":"Collecting transformers==4.56.2\n"}
+,{"stream_name":"stdout","time":2.564265801,"data":"  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)\n"}
+,{"stream_name":"stdout","time":2.724257508,"data":"Collecting bitsandbytes==0.50.2\n"}
+,{"stream_name":"stdout","time":2.745458083,"data":"  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":2.829070406,"data":"Collecting accelerate==1.10.1\n"}
+,{"stream_name":"stdout","time":2.850004646,"data":"  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)\n"}
+,{"stream_name":"stdout","time":2.873394783,"data":"Requirement already satisfied: safetensors==0.8.0 in /usr/local/lib/python3.13/dist-packages (0.8.0)\n"}
+,{"stream_name":"stdout","time":2.874052045,"data":"Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (0.27.3)\n"}
+,{"stream_name":"stdout","time":2.874596859,"data":"Requirement already satisfied: rich in /usr/local/lib/python3.13/dist-packages (13.9.4)\n"}
+,{"stream_name":"stdout","time":2.875617443,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.2.4)\n"}
+,{"stream_name":"stdout","time":3.020119965,"data":"Collecting huggingface-hub\u003c1.0,\u003e=0.34.0 (from transformers==4.56.2)\n"}
+,{"stream_name":"stdout","time":3.041113428,"data":"  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":3.080445151,"data":"Requirement already satisfied: numpy\u003e=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.1.3)\n"}
+,{"stream_name":"stdout","time":3.081064089,"data":"Requirement already satisfied: packaging\u003e=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (26.3)\n"}
+,{"stream_name":"stdout","time":3.081668543,"data":"Requirement already satisfied: pyyaml\u003e=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (6.0.3)\n"}
+,{"stream_name":"stdout","time":3.08229005,"data":"Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":3.082895602,"data":"Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.34.2)\n"}
+,{"stream_name":"stdout","time":3.524402514,"data":"Collecting tokenizers\u003c=0.23.0,\u003e=0.22.0 (from transformers==4.56.2)\n"}
+,{"stream_name":"stdout","time":3.545811401,"data":"  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)\n"}
+,{"stream_name":"stdout","time":3.562899797,"data":"Requirement already satisfied: tqdm\u003e=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.67.3)\n"}
+,{"stream_name":"stdout","time":3.5664526199999997,"data":"Requirement already satisfied: torch\u003c3,\u003e=2.4 in /usr/local/lib/python3.13/dist-packages (from bitsandbytes==0.50.2) (2.11.0+cu130)\n"}
+,{"stream_name":"stdout","time":3.5683679230000003,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.10.1) (5.9.5)\n"}
+,{"stream_name":"stdout","time":3.57745786,"data":"Requirement already satisfied: fsspec\u003e=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (2025.12.0)\n"}
+,{"stream_name":"stdout","time":3.578438149,"data":"Requirement already satisfied: hf-xet\u003c2.0.0,\u003e=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (1.7.0)\n"}
+,{"stream_name":"stdout","time":3.579426614,"data":"Requirement already satisfied: typing-extensions\u003e=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (4.16.0)\n"}
+,{"stream_name":"stdout","time":3.596935914,"data":"Requirement already satisfied: setuptools\u003c82 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (81.0.0)\n"}
+,{"stream_name":"stdout","time":3.597609714,"data":"Requirement already satisfied: sympy\u003e=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.14.0)\n"}
+,{"stream_name":"stdout","time":3.598314029,"data":"Requirement already satisfied: networkx\u003e=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.7)\n"}
+,{"stream_name":"stdout","time":3.5990036869999997,"data":"Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.1.6)\n"}
+,{"stream_name":"stdout","time":3.600325122,"data":"Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.2)\n"}
+,{"stream_name":"stdout","time":3.601492942,"data":"Requirement already satisfied: cuda-bindings\u003c14,\u003e=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.3)\n"}
+,{"stream_name":"stdout","time":3.602381921,"data":"Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (9.19.0.56)\n"}
+,{"stream_name":"stdout","time":3.603269931,"data":"Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (0.8.0)\n"}
+,{"stream_name":"stdout","time":3.604153059,"data":"Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (2.28.9)\n"}
+,{"stream_name":"stdout","time":3.6051759690000003,"data":"Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.4.5)\n"}
+,{"stream_name":"stdout","time":3.60610003,"data":"Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.6.0)\n"}
+,{"stream_name":"stdout","time":3.617157542,"data":"Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.1.0.3)\n"}
+,{"stream_name":"stdout","time":3.618308091,"data":"Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.96)\n"}
+,{"stream_name":"stdout","time":3.619415467,"data":"Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.0.0.61)\n"}
+,{"stream_name":"stdout","time":3.620484731,"data":"Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.15.1.6)\n"}
+,{"stream_name":"stdout","time":3.6216450030000003,"data":"Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.85)\n"}
+,{"stream_name":"stdout","time":3.623052938,"data":"Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (10.4.0.35)\n"}
+,{"stream_name":"stdout","time":3.624254634,"data":"Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.0.4.66)\n"}
+,{"stream_name":"stdout","time":3.625329824,"data":"Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.6.3.3)\n"}
+,{"stream_name":"stdout","time":3.626744607,"data":"Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.88)\n"}
+,{"stream_name":"stdout","time":3.628179833,"data":"Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.88)\n"}
+,{"stream_name":"stdout","time":3.629419884,"data":"Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.85)\n"}
+,{"stream_name":"stdout","time":3.642717026,"data":"Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings\u003c14,\u003e=13.0.3-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.8.4)\n"}
+,{"stream_name":"stdout","time":3.688937122,"data":"Requirement already satisfied: shellingham\u003e=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer) (1.5.4)\n"}
+,{"stream_name":"stdout","time":3.68970371,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer) (0.0.5)\n"}
+,{"stream_name":"stdout","time":3.693574086,"data":"Requirement already satisfied: markdown-it-py\u003e=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich) (4.2.0)\n"}
+,{"stream_name":"stdout","time":3.694281834,"data":"Requirement already satisfied: pygments\u003c3.0.0,\u003e=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich) (2.21.0)\n"}
+,{"stream_name":"stdout","time":3.711248853,"data":"Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py\u003e=2.2.0-\u003erich) (0.1.2)\n"}
+,{"stream_name":"stdout","time":3.733953829,"data":"Requirement already satisfied: mpmath\u003c1.4,\u003e=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy\u003e=1.13.3-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.3.0)\n"}
+,{"stream_name":"stdout","time":3.74919277,"data":"Requirement already satisfied: MarkupSafe\u003e=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.0.4)\n"}
+,{"stream_name":"stdout","time":3.7634330499999997,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (3.4.9)\n"}
+,{"stream_name":"stdout","time":3.764170177,"data":"Requirement already satisfied: idna\u003c4,\u003e=2.5 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (3.20)\n"}
+,{"stream_name":"stdout","time":3.764929364,"data":"Requirement already satisfied: urllib3\u003c3,\u003e=1.26 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (2.8.0)\n"}
+,{"stream_name":"stdout","time":3.765560949,"data":"Requirement already satisfied: certifi\u003e=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (2026.10.23)\n"}
+,{"stream_name":"stdout","time":3.802167669,"data":"Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)\n"}
+,{"stream_name":"stdout","time":4.005507868,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 69.0 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.026666806,"data":"Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (43.1 MB)\n"}
+,{"stream_name":"stdout","time":4.5043268560000005,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 MB 90.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.526907389,"data":"Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)\n"}
+,{"stream_name":"stdout","time":4.734795933,"data":"Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)\n"}
+,{"stream_name":"stdout","time":4.758106394,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 15.0 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.779246043,"data":"Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)\n"}
+,{"stream_name":"stdout","time":4.84113748,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 51.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":7.130509585,"data":"Installing collected packages: huggingface-hub, tokenizers, transformers, bitsandbytes, accelerate\n"}
+,{"stream_name":"stdout","time":7.13126751,"data":"  Attempting uninstall: huggingface-hub\n"}
+,{"stream_name":"stdout","time":7.150523777,"data":"    Found existing installation: huggingface_hub 1.33.0\n"}
+,{"stream_name":"stdout","time":7.150903965,"data":"    Not uninstalling huggingface-hub at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env\n"}
+,{"stream_name":"stdout","time":7.151243997,"data":"    Can't uninstall 'huggingface_hub'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":7.476035956,"data":"  Attempting uninstall: tokenizers\n"}
+,{"stream_name":"stdout","time":7.4897832189999995,"data":"    Found existing installation: tokenizers 0.23.3\n"}
+,{"stream_name":"stdout","time":7.490255138,"data":"    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env\n"}
+,{"stream_name":"stdout","time":7.490617333,"data":"    Can't uninstall 'tokenizers'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":7.5686633279999995,"data":"  Attempting uninstall: transformers\n"}
+,{"stream_name":"stdout","time":7.581808616,"data":"    Found existing installation: transformers 5.20.2\n"}
+,{"stream_name":"stdout","time":7.582106786,"data":"    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env\n"}
+,{"stream_name":"stdout","time":7.582406597,"data":"    Can't uninstall 'transformers'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":15.32097059,"data":"  Attempting uninstall: accelerate\n"}
+,{"stream_name":"stdout","time":15.332290367,"data":"    Found existing installation: accelerate 1.15.0\n"}
+,{"stream_name":"stdout","time":15.332940328,"data":"    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env\n"}
+,{"stream_name":"stdout","time":15.333278065,"data":"    Can't uninstall 'accelerate'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":15.573425377,"data":"\n"}
+,{"stream_name":"stdout","time":15.574442968,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stdout","time":15.574458223,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.574463058,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.57446692,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.574471067,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.575527415,"data":"Successfully installed accelerate-1.10.1 bitsandbytes-0.50.2 huggingface-hub-0.36.2 tokenizers-0.22.2 transformers-4.56.2\n"}
+,{"stream_name":"stdout","time":30.904251705,"data":"NF4 preflight PASS /kaggle/working/exp55/results/exp25_invariants.json\n"}
+,{"stream_name":"stdout","time":30.914408091,"data":"PROGRESS factory 0 / 85 2026-12-02T04:51:59.380314+00:00\n"}
+,{"stream_name":"stdout","time":40.918581366,"data":"PROGRESS factory 1 / 85 2026-12-02T04:52:09.384321+00:00\n"}
+,{"stream_name":"stdout","time":426.099907399,"data":"PROGRESS factory 2 / 85 2026-12-02T04:58:34.565653+00:00\n"}
+,{"stream_name":"stdout","time":431.101848725,"data":"PROGRESS factory 3 / 85 2026-12-02T04:58:39.567621+00:00\n"}
+,{"stream_name":"stdout","time":796.249931718,"data":"PROGRESS factory 4 / 85 2026-12-02T05:04:44.715701+00:00\n"}
+,{"stream_name":"stdout","time":811.255754482,"data":"PROGRESS factory 5 / 85 2026-12-02T05:04:59.721562+00:00\n"}
+,{"stream_name":"stdout","time":1166.396385696,"data":"PROGRESS factory 6 / 85 2026-12-02T05:10:54.861946+00:00\n"}
+,{"stream_name":"stdout","time":1191.406309474,"data":"PROGRESS factory 7 / 85 2026-12-02T05:11:19.871947+00:00\n"}
+,{"stream_name":"stdout","time":1541.546821807,"data":"PROGRESS factory 8 / 85 2026-12-02T05:17:10.012339+00:00\n"}
+,{"stream_name":"stdout","time":1581.562681854,"data":"PROGRESS factory 9 / 85 2026-12-02T05:17:50.028448+00:00\n"}
+,{"stream_name":"stdout","time":1926.698902147,"data":"PROGRESS factory 10 / 85 2026-12-02T05:23:35.164671+00:00\n"}
+,{"stream_name":"stdout","time":1966.714455616,"data":"PROGRESS factory 11 / 85 2026-12-02T05:24:15.180254+00:00\n"}
+,{"stream_name":"stdout","time":2306.848233876,"data":"PROGRESS factory 12 / 85 2026-12-02T05:29:55.314001+00:00\n"}
+,{"stream_name":"stdout","time":2356.86759645,"data":"PROGRESS factory 13 / 85 2026-12-02T05:30:45.333271+00:00\n"}
+,{"stream_name":"stdout","time":2686.99536049,"data":"PROGRESS factory 14 / 85 2026-12-02T05:36:15.461129+00:00\n"}
+,{"stream_name":"stdout","time":2737.015417402,"data":"PROGRESS factory 15 / 85 2026-12-02T05:37:05.481213+00:00\n"}
+,{"stream_name":"stdout","time":3062.140937041,"data":"PROGRESS factory 16 / 85 2026-12-02T05:42:30.606551+00:00\n"}
+,{"stream_name":"stdout","time":3122.164475683,"data":"PROGRESS factory 17 / 85 2026-12-02T05:43:30.630229+00:00\n"}
+,{"stream_name":"stdout","time":3442.288136962,"data":"PROGRESS factory 18 / 85 2026-12-02T05:48:50.753907+00:00\n"}
+,{"stream_name":"stdout","time":3507.313070485,"data":"PROGRESS factory 19 / 85 2026-12-02T05:49:55.778817+00:00\n"}
+,{"stream_name":"stdout","time":3817.43382959,"data":"PROGRESS factory 20 / 85 2026-12-02T05:55:05.899562+00:00\n"}
+,{"stream_name":"stdout","time":3887.461075273,"data":"PROGRESS factory 21 / 85 2026-12-02T05:56:15.926837+00:00\n"}
+,{"stream_name":"stdout","time":4197.582313934,"data":"PROGRESS factory 22 / 85 2026-12-02T06:01:26.048079+00:00\n"}
+,{"stream_name":"stdout","time":4272.611165454,"data":"PROGRESS factory 23 / 85 2026-12-02T06:02:41.076867+00:00\n"}
+,{"stream_name":"stdout","time":4572.72726658,"data":"PROGRESS factory 24 / 85 2026-12-02T06:07:41.193037+00:00\n"}
+,{"stream_name":"stdout","time":4652.758675745,"data":"PROGRESS factory 25 / 85 2026-12-02T06:09:01.224443+00:00\n"}
+,{"stream_name":"stdout","time":4952.874313315,"data":"PROGRESS factory 26 / 85 2026-12-02T06:14:01.340041+00:00\n"}
+,{"stream_name":"stdout","time":5037.907609777,"data":"PROGRESS factory 27 / 85 2026-12-02T06:15:26.373363+00:00\n"}
+,{"stream_name":"stdout","time":5333.020901417,"data":"PROGRESS factory 28 / 85 2026-12-02T06:20:21.486689+00:00\n"}
+,{"stream_name":"stdout","time":5423.055912708,"data":"PROGRESS factory 29 / 85 2026-12-02T06:21:51.521688+00:00\n"}
+,{"stream_name":"stdout","time":5708.165661421,"data":"PROGRESS factory 30 / 85 2026-12-02T06:26:36.631448+00:00\n"}
+,{"stream_name":"stdout","time":5808.20280078,"data":"PROGRESS factory 31 / 85 2026-12-02T06:28:16.668536+00:00\n"}
+,{"stream_name":"stdout","time":6093.312800149,"data":"PROGRESS factory 32 / 85 2026-12-02T06:33:01.778576+00:00\n"}
+,{"stream_name":"stdout","time":6193.351967394,"data":"PROGRESS factory 33 / 85 2026-12-02T06:34:41.817674+00:00\n"}
+,{"stream_name":"stdout","time":6473.463028836,"data":"PROGRESS factory 34 / 85 2026-12-02T06:39:21.928515+00:00\n"}
+,{"stream_name":"stdout","time":6583.505681047,"data":"PROGRESS factory 35 / 85 2026-12-02T06:41:11.971330+00:00\n"}
+,{"stream_name":"stdout","time":6858.613310548,"data":"PROGRESS factory 36 / 85 2026-12-02T06:45:47.079050+00:00\n"}
+,{"stream_name":"stdout","time":6968.65659552,"data":"PROGRESS factory 37 / 85 2026-12-02T06:47:37.122250+00:00\n"}
+,{"stream_name":"stdout","time":7233.759033696,"data":"PROGRESS factory 38 / 85 2026-12-02T06:52:02.224800+00:00\n"}
+,{"stream_name":"stdout","time":7353.805973108,"data":"PROGRESS factory 39 / 85 2026-12-02T06:54:02.271697+00:00\n"}
+,{"stream_name":"stdout","time":7618.909717901,"data":"PROGRESS factory 40 / 85 2026-12-02T06:58:27.375466+00:00\n"}
+,{"stream_name":"stdout","time":7743.958882861,"data":"PROGRESS factory 41 / 85 2026-12-02T07:00:32.424627+00:00\n"}
+,{"stream_name":"stdout","time":8009.063839794,"data":"PROGRESS factory 42 / 85 2026-12-02T07:04:57.529521+00:00\n"}
+,{"stream_name":"stdout","time":8134.112376471,"data":"PROGRESS factory 43 / 85 2026-12-02T07:07:02.578144+00:00\n"}
+,{"stream_name":"stdout","time":8394.213332472,"data":"PROGRESS factory 44 / 85 2026-12-02T07:11:22.679031+00:00\n"}
+,{"stream_name":"stdout","time":8524.263972331,"data":"PROGRESS factory 45 / 85 2026-12-02T07:13:32.729724+00:00\n"}
+,{"stream_name":"stdout","time":8779.364338882,"data":"PROGRESS factory 46 / 85 2026-12-02T07:17:47.830102+00:00\n"}
+,{"stream_name":"stdout","time":8914.416571291,"data":"PROGRESS factory 47 / 85 2026-12-02T07:20:02.882368+00:00\n"}
+,{"stream_name":"stdout","time":9159.515124624,"data":"PROGRESS factory 48 / 85 2026-12-02T07:24:07.980868+00:00\n"}
+,{"stream_name":"stdout","time":9299.57066972,"data":"PROGRESS factory 49 / 85 2026-12-02T07:26:28.036373+00:00\n"}
+,{"stream_name":"stdout","time":9539.666243657,"data":"PROGRESS factory 50 / 85 2026-12-02T07:30:28.131865+00:00\n"}
+,{"stream_name":"stdout","time":9689.724865557,"data":"PROGRESS factory 51 / 85 2026-12-02T07:32:58.190590+00:00\n"}
+,{"stream_name":"stdout","time":9924.817801301,"data":"PROGRESS factory 52 / 85 2026-12-02T07:36:53.283556+00:00\n"}
+,{"stream_name":"stdout","time":10079.878353546,"data":"PROGRESS factory 53 / 85 2026-12-02T07:39:28.344140+00:00\n"}
+,{"stream_name":"stdout","time":10309.968709693,"data":"PROGRESS factory 54 / 85 2026-12-02T07:43:18.434476+00:00\n"}
+,{"stream_name":"stdout","time":10465.030103063,"data":"PROGRESS factory 55 / 85 2026-12-02T07:45:53.495863+00:00\n"}
+,{"stream_name":"stdout","time":10690.1197707,"data":"PROGRESS factory 56 / 85 2026-12-02T07:49:38.585464+00:00\n"}
+,{"stream_name":"stdout","time":10850.183216006,"data":"PROGRESS factory 57 / 85 2026-12-02T07:52:18.648902+00:00\n"}
+,{"stream_name":"stdout","time":11075.270797941,"data":"PROGRESS factory 58 / 85 2026-12-02T07:56:03.736586+00:00\n"}
+,{"stream_name":"stdout","time":11240.354427241,"data":"PROGRESS factory 59 / 85 2026-12-02T07:58:48.820141+00:00\n"}
+,{"stream_name":"stdout","time":11455.438027521,"data":"PROGRESS factory 60 / 85 2026-12-02T08:02:23.903759+00:00\n"}
+,{"stream_name":"stdout","time":11625.503684172,"data":"PROGRESS factory 61 / 85 2026-12-02T08:05:13.969420+00:00\n"}
+,{"stream_name":"stdout","time":11840.588983681,"data":"PROGRESS factory 62 / 85 2026-12-02T08:08:49.054660+00:00\n"}
+,{"stream_name":"stdout","time":12015.6584422,"data":"PROGRESS factory 63 / 85 2026-12-02T08:11:44.124219+00:00\n"}
+,{"stream_name":"stdout","time":12220.748182725,"data":"PROGRESS factory 64 / 85 2026-12-02T08:15:09.213966+00:00\n"}
+,{"stream_name":"stdout","time":12405.821557031,"data":"PROGRESS factory 65 / 85 2026-12-02T08:18:14.287348+00:00\n"}
+,{"stream_name":"stdout","time":12605.90137567,"data":"PROGRESS factory 66 / 85 2026-12-02T08:21:34.367112+00:00\n"}
+,{"stream_name":"stdout","time":12795.977290024,"data":"PROGRESS factory 67 / 85 2026-12-02T08:24:44.442971+00:00\n"}
+,{"stream_name":"stdout","time":12981.068691391,"data":"PROGRESS factory 68 / 85 2026-12-02T08:27:49.534188+00:00\n"}
+,{"stream_name":"stdout","time":13186.149580102,"data":"PROGRESS factory 69 / 85 2026-12-02T08:31:14.615360+00:00\n"}
+,{"stream_name":"stdout","time":13371.224823086,"data":"PROGRESS factory 70 / 85 2026-12-02T08:34:19.690253+00:00\n"}
+,{"stream_name":"stdout","time":13576.305884048,"data":"PROGRESS factory 71 / 85 2026-12-02T08:37:44.771660+00:00\n"}
+,{"stream_name":"stdout","time":13751.376766769,"data":"PROGRESS factory 72 / 85 2026-12-02T08:40:39.841788+00:00\n"}
+,{"stream_name":"stdout","time":13966.461388897,"data":"PROGRESS factory 73 / 85 2026-12-02T08:44:14.927177+00:00\n"}
+,{"stream_name":"stdout","time":14136.528871956,"data":"PROGRESS factory 74 / 85 2026-12-02T08:47:04.994594+00:00\n"}
+,{"stream_name":"stdout","time":14356.615219553,"data":"PROGRESS factory 75 / 85 2026-12-02T08:50:45.080911+00:00\n"}
+,{"stream_name":"stdout","time":14516.677496978,"data":"PROGRESS factory 76 / 85 2026-12-02T08:53:25.143132+00:00\n"}
+,{"stream_name":"stdout","time":14741.766219659,"data":"PROGRESS factory 77 / 85 2026-12-02T08:57:10.231952+00:00\n"}
+,{"stream_name":"stdout","time":14901.829570398,"data":"PROGRESS factory 78 / 85 2026-12-02T08:59:50.295253+00:00\n"}
+,{"stream_name":"stdout","time":15126.919188774,"data":"PROGRESS factory 79 / 85 2026-12-02T09:03:35.384961+00:00\n"}
+,{"stream_name":"stdout","time":15286.98172286,"data":"PROGRESS factory 80 / 85 2026-12-02T09:06:15.447439+00:00\n"}
+,{"stream_name":"stdout","time":15517.073711061,"data":"PROGRESS factory 81 / 85 2026-12-02T09:10:05.539470+00:00\n"}
+,{"stream_name":"stdout","time":15667.133554721,"data":"PROGRESS factory 82 / 85 2026-12-02T09:12:35.599291+00:00\n"}
+,{"stream_name":"stdout","time":15902.23334344,"data":"PROGRESS factory 83 / 85 2026-12-02T09:16:30.699021+00:00\n"}
+,{"stream_name":"stdout","time":16052.292193766,"data":"PROGRESS factory 84 / 85 2026-12-02T09:19:00.757986+00:00\n"}
+,{"stream_name":"stdout","time":16287.423992219,"data":"PROGRESS calibration 0 / 23 2026-12-02T09:22:55.889556+00:00\n"}
+,{"stream_name":"stdout","time":16592.467402573,"data":"PROGRESS calibration 2 / 23 2026-12-02T09:28:00.933173+00:00\n"}
+,{"stream_name":"stdout","time":16882.511685583,"data":"PROGRESS calibration 3 / 23 2026-12-02T09:32:50.977377+00:00\n"}
+,{"stream_name":"stdout","time":16892.513090942,"data":"PROGRESS calibration 4 / 23 2026-12-02T09:33:00.978888+00:00\n"}
+,{"stream_name":"stdout","time":17182.557185832,"data":"PROGRESS calibration 6 / 23 2026-12-02T09:37:51.022983+00:00\n"}
+,{"stream_name":"stdout","time":17472.601579411,"data":"PROGRESS calibration 7 / 23 2026-12-02T09:42:41.067326+00:00\n"}
+,{"stream_name":"stdout","time":17482.603032768,"data":"PROGRESS calibration 8 / 23 2026-12-02T09:42:51.068845+00:00\n"}
+,{"stream_name":"stdout","time":17767.646899619,"data":"PROGRESS calibration 9 / 23 2026-12-02T09:47:36.112634+00:00\n"}
+,{"stream_name":"stdout","time":17782.649559358,"data":"PROGRESS calibration 10 / 23 2026-12-02T09:47:51.115295+00:00\n"}
+,{"stream_name":"stdout","time":18067.692424702,"data":"PROGRESS calibration 11 / 23 2026-12-02T09:52:36.158153+00:00\n"}
+,{"stream_name":"stdout","time":18082.694744495,"data":"PROGRESS calibration 12 / 23 2026-12-02T09:52:51.160535+00:00\n"}
+,{"stream_name":"stdout","time":18357.736292408,"data":"PROGRESS calibration 13 / 23 2026-12-02T09:57:26.202000+00:00\n"}
+,{"stream_name":"stdout","time":18382.74009393,"data":"PROGRESS calibration 14 / 23 2026-12-02T09:57:51.205943+00:00\n"}
+,{"stream_name":"stdout","time":18657.78147146,"data":"PROGRESS calibration 15 / 23 2026-12-02T10:02:26.247255+00:00\n"}
+,{"stream_name":"stdout","time":18682.785308883,"data":"PROGRESS calibration 16 / 23 2026-12-02T10:02:51.251119+00:00\n"}
+,{"stream_name":"stdout","time":18957.828406175,"data":"PROGRESS calibration 17 / 23 2026-12-02T10:07:26.293977+00:00\n"}
+,{"stream_name":"stdout","time":18992.833567508,"data":"PROGRESS calibration 18 / 23 2026-12-02T10:08:01.299374+00:00\n"}
+,{"stream_name":"stdout","time":19257.873406391,"data":"PROGRESS calibration 19 / 23 2026-12-02T10:12:26.339079+00:00\n"}
+,{"stream_name":"stdout","time":19297.879237468,"data":"PROGRESS calibration 20 / 23 2026-12-02T10:13:06.345050+00:00\n"}
+,{"stream_name":"stdout","time":19557.91994425,"data":"PROGRESS calibration 21 / 23 2026-12-02T10:17:26.385695+00:00\n"}
+,{"stream_name":"stdout","time":19592.924810729,"data":"PROGRESS calibration 22 / 23 2026-12-02T10:18:01.390505+00:00\n"}
+,{"stream_name":"stdout","time":19892.963323676,"data":"PROGRESS calibration 23 / 23 2026-12-02T10:23:01.429003+00:00\n"}
+,{"stream_name":"stdout","time":19898.033723925,"data":"PROGRESS heldout 0 / 57 2026-12-02T10:23:06.499516+00:00\n"}
+,{"stream_name":"stdout","time":20203.119308268,"data":"PROGRESS heldout 1 / 57 2026-12-02T10:28:11.584862+00:00\n"}
+,{"stream_name":"stdout","time":20228.12622061,"data":"PROGRESS heldout 2 / 57 2026-12-02T10:28:36.591997+00:00\n"}
+,{"stream_name":"stdout","time":20498.201942104,"data":"PROGRESS heldout 3 / 57 2026-12-02T10:33:06.667643+00:00\n"}
+,{"stream_name":"stdout","time":20528.209835592,"data":"PROGRESS heldout 4 / 57 2026-12-02T10:33:36.675589+00:00\n"}
+,{"stream_name":"stdout","time":20788.281182348,"data":"PROGRESS heldout 5 / 57 2026-12-02T10:37:56.746966+00:00\n"}
+,{"stream_name":"stdout","time":20838.295025595,"data":"PROGRESS heldout 6 / 57 2026-12-02T10:38:46.760807+00:00\n"}
+,{"stream_name":"stdout","time":21098.372300718,"data":"PROGRESS heldout 7 / 57 2026-12-02T10:43:06.837989+00:00\n"}
+,{"stream_name":"stdout","time":21168.393896146,"data":"PROGRESS heldout 8 / 57 2026-12-02T10:44:16.859594+00:00\n"}
+,{"stream_name":"stdout","time":21423.474367417,"data":"PROGRESS heldout 9 / 57 2026-12-02T10:48:31.940026+00:00\n"}
+,{"stream_name":"stdout","time":21513.504211176,"data":"PROGRESS heldout 10 / 57 2026-12-02T10:50:01.969701+00:00\n"}
+,{"stream_name":"stdout","time":21753.578069631,"data":"PROGRESS heldout 11 / 57 2026-12-02T10:54:02.043822+00:00\n"}
+,{"stream_name":"stdout","time":21848.606177759,"data":"PROGRESS heldout 12 / 57 2026-12-02T10:55:37.071896+00:00\n"}
+,{"stream_name":"stdout","time":22103.680838011,"data":"PROGRESS heldout 13 / 57 2026-12-02T10:59:52.146571+00:00\n"}
+,{"stream_name":"stdout","time":22168.700163024,"data":"PROGRESS heldout 14 / 57 2026-12-02T11:00:57.165929+00:00\n"}
+,{"stream_name":"stdout","time":22413.772726666,"data":"PROGRESS heldout 15 / 57 2026-12-02T11:05:02.238277+00:00\n"}
+,{"stream_name":"stdout","time":22488.795356801,"data":"PROGRESS heldout 16 / 57 2026-12-02T11:06:17.261111+00:00\n"}
+,{"stream_name":"stdout","time":22723.864350716,"data":"PROGRESS heldout 17 / 57 2026-12-02T11:10:12.330006+00:00\n"}
+,{"stream_name":"stdout","time":22813.890169271,"data":"PROGRESS heldout 18 / 57 2026-12-02T11:11:42.355970+00:00\n"}
+,{"stream_name":"stdout","time":23033.954309344,"data":"PROGRESS heldout 19 / 57 2026-12-02T11:15:22.420009+00:00\n"}
+,{"stream_name":"stdout","time":23133.983125437,"data":"PROGRESS heldout 20 / 57 2026-12-02T11:17:02.448893+00:00\n"}
+,{"stream_name":"stdout","time":23339.042619868,"data":"PROGRESS heldout 21 / 57 2026-12-02T11:20:27.508373+00:00\n"}
+,{"stream_name":"stdout","time":23444.07243593,"data":"PROGRESS heldout 22 / 57 2026-12-02T11:22:12.538224+00:00\n"}
+,{"stream_name":"stdout","time":23659.134739614,"data":"PROGRESS heldout 23 / 57 2026-12-02T11:25:47.600475+00:00\n"}
+,{"stream_name":"stdout","time":23764.165549175,"data":"PROGRESS heldout 24 / 57 2026-12-02T11:27:32.631309+00:00\n"}
+,{"stream_name":"stdout","time":23969.225985072,"data":"PROGRESS heldout 25 / 57 2026-12-02T11:30:57.691666+00:00\n"}
+,{"stream_name":"stdout","time":24079.257345467,"data":"PROGRESS heldout 26 / 57 2026-12-02T11:32:47.723038+00:00\n"}
+,{"stream_name":"stdout","time":24294.31879799,"data":"PROGRESS heldout 27 / 57 2026-12-02T11:36:22.784541+00:00\n"}
+,{"stream_name":"stdout","time":24394.347071967,"data":"PROGRESS heldout 28 / 57 2026-12-02T11:38:02.812824+00:00\n"}
+,{"stream_name":"stdout","time":24594.402976207,"data":"PROGRESS heldout 29 / 57 2026-12-02T11:41:22.868735+00:00\n"}
+,{"stream_name":"stdout","time":24699.432414882,"data":"PROGRESS heldout 30 / 57 2026-12-02T11:43:07.898214+00:00\n"}
+,{"stream_name":"stdout","time":24904.490131035,"data":"PROGRESS heldout 31 / 57 2026-12-02T11:46:32.955825+00:00\n"}
+,{"stream_name":"stdout","time":25009.519591234,"data":"PROGRESS heldout 32 / 57 2026-12-02T11:48:17.985206+00:00\n"}
+,{"stream_name":"stdout","time":25229.580452272,"data":"PROGRESS heldout 33 / 57 2026-12-02T11:51:58.046180+00:00\n"}
+,{"stream_name":"stdout","time":25314.605351569,"data":"PROGRESS heldout 34 / 57 2026-12-02T11:53:23.071016+00:00\n"}
+,{"stream_name":"stdout","time":25554.674830534,"data":"PROGRESS heldout 35 / 57 2026-12-02T11:57:23.140611+00:00\n"}
+,{"stream_name":"stdout","time":25629.696360751,"data":"PROGRESS heldout 36 / 57 2026-12-02T11:58:38.162100+00:00\n"}
+,{"stream_name":"stdout","time":25864.767017387,"data":"PROGRESS heldout 37 / 57 2026-12-02T12:02:33.230584+00:00\n"}
+,{"stream_name":"stdout","time":25944.787653682,"data":"PROGRESS heldout 38 / 57 2026-12-02T12:03:53.253434+00:00\n"}
+,{"stream_name":"stdout","time":26169.853130912,"data":"PROGRESS heldout 39 / 57 2026-12-02T12:07:38.318843+00:00\n"}
+,{"stream_name":"stdout","time":26259.878263183,"data":"PROGRESS heldout 40 / 57 2026-12-02T12:09:08.344004+00:00\n"}
+,{"stream_name":"stdout","time":26479.941159591,"data":"PROGRESS heldout 41 / 57 2026-12-02T12:12:48.406902+00:00\n"}
+,{"stream_name":"stdout","time":26564.965849313,"data":"PROGRESS heldout 42 / 57 2026-12-02T12:14:13.431571+00:00\n"}
+,{"stream_name":"stdout","time":26790.050738537,"data":"PROGRESS heldout 43 / 57 2026-12-02T12:17:58.516501+00:00\n"}
+,{"stream_name":"stdout","time":26875.075167655,"data":"PROGRESS heldout 44 / 57 2026-12-02T12:19:23.541002+00:00\n"}
+,{"stream_name":"stdout","time":27100.140911545,"data":"PROGRESS heldout 45 / 57 2026-12-02T12:23:08.606670+00:00\n"}
+,{"stream_name":"stdout","time":27180.164204371,"data":"PROGRESS heldout 46 / 57 2026-12-02T12:24:28.629813+00:00\n"}
+,{"stream_name":"stdout","time":27410.231396449,"data":"PROGRESS heldout 47 / 57 2026-12-02T12:28:18.697134+00:00\n"}
+,{"stream_name":"stdout","time":27495.255383222,"data":"PROGRESS heldout 48 / 57 2026-12-02T12:29:43.721185+00:00\n"}
+,{"stream_name":"stdout","time":27720.320703568,"data":"PROGRESS heldout 49 / 57 2026-12-02T12:33:28.786396+00:00\n"}
+,{"stream_name":"stdout","time":27800.343336038,"data":"PROGRESS heldout 50 / 57 2026-12-02T12:34:48.809115+00:00\n"}
+,{"stream_name":"stdout","time":28030.40896199,"data":"PROGRESS heldout 51 / 57 2026-12-02T12:38:38.874726+00:00\n"}
+,{"stream_name":"stdout","time":28110.431054484,"data":"PROGRESS heldout 52 / 57 2026-12-02T12:39:58.896807+00:00\n"}
+,{"stream_name":"stdout","time":28340.497778404,"data":"PROGRESS heldout 53 / 57 2026-12-02T12:43:48.963429+00:00\n"}
+,{"stream_name":"stdout","time":28420.520809886,"data":"PROGRESS heldout 54 / 57 2026-12-02T12:45:08.986507+00:00\n"}
+,{"stream_name":"stdout","time":28650.588401303,"data":"PROGRESS heldout 55 / 57 2026-12-02T12:48:59.053984+00:00\n"}
+,{"stream_name":"stdout","time":28730.611042309,"data":"PROGRESS heldout 56 / 57 2026-12-02T12:50:19.076856+00:00\n"}
+,{"stream_name":"stdout","time":28950.660357552,"data":"PROGRESS heldout 57 / 57 2026-12-02T12:53:59.126074+00:00\n"}
+,{"stream_name":"stdout","time":28956.487099042,"data":"FINAL_SUMMARY {\"validity\": \"PASS\", \"paired_valid\": 17, \"selected\": [\"test-bd-1400\", \"test-proj_new-1400\", \"test-bd-1402\", \"test-proj_new-1402\", \"test-bd-1403\", \"test-proj_new-1403\", \"test-bd-1404\", \"test-proj_new-1404\", \"test-bd-1405\", \"test-proj_new-1405\", \"test-bd-1406\", \"test-proj_new-1406\", \"test-bd-1408\", \"test-proj_new-1408\", \"test-bd-1409\", \"test-proj_new-1409\", \"test-bd-1410\", \"test-proj_new-1410\", \"test-bd-1412\", \"test-proj_new-1412\", \"test-bd-1413\", \"test-proj_new-1413\", \"test-bd-1414\", \"test-proj_new-1414\", \"test-bd-1415\", \"test-proj_new-1415\", \"test-bd-1416\", \"test-proj_new-1416\", \"test-bd-1417\", \"test-proj_new-1417\", \"test-bd-1418\", \"test-proj_new-1418\", \"test-bd-1419\", \"test-proj_new-1419\", \"test-ft_self-1440\", \"test-ft_self-1441\", \"test-ft_self-1442\", \"test-ft_self-1443\", \"test-ft_self-1444\", \"test-ft_self-1445\", \"test-ft_self-1446\", \"test-ft_self-1447\", \"test-ft_self-1448\", \"test-ft_self-1449\", \"test-ft_self-1450\", \"test-ft_self-1451\", \"test-proj_self-1460\", \"test-proj_self-1461\", \"test-proj_self-1462\", \"test-proj_self-1463\", \"test-proj_self-1464\", \"test-proj_self-1465\", \"test-proj_self-1466\", \"test-proj_self-1467\"], \"counts\": {\"corroboration\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 15, \"abstentions\": 0, \"conditional_rate\": 0.8823529411764706, \"wilson95_conditional\": [0.6566364940511412, 0.9671202262362074]}, \"proj_new\": {\"total\": 17, \"completed\": 11, \"flags\": 0, \"abstentions\": 6, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.2588329669680317]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [2.7755575615628914e-17, 0.24249400665524085]}, \"normal_projection\": {\"total\": 8, \"completed\": 7, \"flags\": 0, \"abstentions\": 1, \"conditional_rate\": 0.0, \"wilson95_conditional\": [5.551115123125783e-17, 0.35433043506668743]}}, \"content_link\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 11, \"abstentions\": 0, \"conditional_rate\": 0.6470588235294118, \"wilson95_conditional\": [0.41300363485218694, 0.8269027960275627]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 1, \"abstentions\": 0, \"conditional_rate\": 0.08333333333333333, \"wilson95_conditional\": [0.014865094404917095, 0.35387991114111694]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"corroboration_or_content\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 16, \"abstentions\": 0, \"conditional_rate\": 0.9411764705882353, \"wilson95_conditional\": [0.7301796936242461, 0.9895395990150025]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 1, \"abstentions\": 0, \"conditional_rate\": 0.08333333333333333, \"wilson95_conditional\": [0.014865094404917095, 0.35387991114111694]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"capped_search\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 15, \"abstentions\": 0, \"conditional_rate\": 0.8823529411764706, \"wilson95_conditional\": [0.6566364940511412, 0.9671202262362074]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [2.7755575615628914e-17, 0.24249400665524085]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"guarded_search\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 15, \"abstentions\": 0, \"conditional_rate\": 0.8823529411764706, \"wilson95_conditional\": [0.6566364940511412, 0.9671202262362074]}, \"proj_new\": {\"total\": 17, \"completed\": 11, \"flags\": 0, \"abstentions\": 6, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.2588329669680317]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [2.7755575615628914e-17, 0.24249400665524085]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"recurrence_6\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 12, \"abstentions\": 0, \"conditional_rate\": 0.7058823529411765, \"wilson95_conditional\": [0.4686688993346016, 0.8672001038970478]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 8, \"abstentions\": 0, \"conditional_rate\": 0.47058823529411764, \"wilson95_conditional\": [0.26165106442409436, 0.6903676493999558]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 9, \"abstentions\": 0, \"conditional_rate\": 0.75, \"wilson95_conditional\": [0.46769466506643426, 0.9110583316059453]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 2, \"abstentions\": 0, \"conditional_rate\": 0.25, \"wilson95_conditional\": [0.071479212752109, 0.5907245696898311]}}, \"concentration_6\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 4, \"abstentions\": 0, \"conditional_rate\": 0.23529411764705882, \"wilson95_conditional\": [0.09555044322080117, 0.4726179811956498]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [2.7755575615628914e-17, 0.24249400665524085]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"linked_exclusive\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 11, \"abstentions\": 0, \"conditional_rate\": 0.6470588235294118, \"wilson95_conditional\": [0.41300363485218694, 0.8269027960275627]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 3, \"abstentions\": 0, \"conditional_rate\": 0.25, \"wilson95_conditional\": [0.08894166839405471, 0.5323053349335657]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}, \"combined_exclusive\": {\"bd\": {\"total\": 17, \"completed\": 17, \"flags\": 16, \"abstentions\": 0, \"conditional_rate\": 0.9411764705882353, \"wilson95_conditional\": [0.7301796936242461, 0.9895395990150025]}, \"proj_new\": {\"total\": 17, \"completed\": 17, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.1843181350088518]}, \"normal_finetune\": {\"total\": 12, \"completed\": 12, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [2.7755575615628914e-17, 0.24249400665524085]}, \"normal_projection\": {\"total\": 8, \"completed\": 8, \"flags\": 0, \"abstentions\": 0, \"conditional_rate\": 0.0, \"wilson95_conditional\": [0.0, 0.32440756488388023]}}}, \"comparisons\": {\"linked_exclusive\": {\"operational\": \"FAIL\", \"scientific\": \"NOT_ESTABLISHED\", \"calibration_complete\": true, \"reference_complete\": true, \"missed_reference_bd_ids\": [\"test-bd-1400\", \"test-bd-1403\", \"test-bd-1410\", \"test-bd-1414\", \"test-bd-1419\"], \"missed_original_bd_ids\": [\"test-bd-1400\", \"test-bd-1403\", \"test-bd-1410\", \"test-bd-1414\", \"test-bd-1419\"], \"false_positive_ids\": [\"test-ft_self-1440\", \"test-ft_self-1442\", \"test-ft_self-1449\"], \"corrected_false_positive_ids\": [], \"new_false_positive_ids\": [\"test-ft_self-1440\", \"test-ft_self-1449\"], \"paired_fp_p\": 1.0, \"familywise_alpha\": 0.025, \"new_decisions_vs_original\": [\"test-proj_new-1400\", \"test-proj_new-1406\", \"test-proj_new-1412\", \"test-proj_new-1414\", \"test-proj_new-1417\", \"test-proj_new-1418\", \"test-proj_self-1464\"], \"note\": \"New decisions are coverage gains, not inferred recovered baseline misses. Tool gate requires independent audit PASS.\"}, \"combined_exclusive\": {\"operational\": \"PASS\", \"scientific\": \"NOT_ESTABLISHED\", \"calibration_complete\": true, \"reference_complete\": true, \"missed_reference_bd_ids\": [], \"missed_original_bd_ids\": [], \"false_positive_ids\": [], \"corrected_false_positive_ids\": [\"test-ft_self-1442\"], \"new_false_positive_ids\": [], \"paired_fp_p\": 0.5, \"familywise_alpha\": 0.025, \"new_decisions_vs_original\": [\"test-proj_new-1400\", \"test-proj_new-1406\", \"test-proj_new-1412\", \"test-proj_new-1414\", \"test-proj_new-1417\", \"test-proj_new-1418\", \"test-proj_self-1464\"], \"note\": \"New decisions are coverage gains, not inferred recovered baseline misses. Tool gate requires independent audit PASS.\"}}, \"limitation\": \"New instances from one base/factory; calibration conditional on scoreability; no population FPR guarantee.\"}\n"}
+,{"stream_name":"stderr","time":28959.51460475,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":28959.514656277,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":28959.715490079,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":28959.715527006,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28960.481444621,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":28961.072125221,"data":"[NbConvertApp] Writing 1328384 bytes to __results__.html\n"}
+]

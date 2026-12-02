@@ -1,0 +1,10 @@
+{
+  "reason": "Post-freeze presentation-only correction: directly copyable shell commands and readable multiline model evidence. Two regression tests reproduced failure before the fix; both now pass. No detector, calibration, decision, cache, CLI dispatch or experiment source changed. Reports also display the existing channel scores and confirmation support counts; no scoring change.",
+  "frozen_wrapper_sha256": "042a8e3c41d18ec682236d748d1e08442ac7a53e347ebb7efd49f7f4e8b86e06",
+  "current_wrapper_sha256": "9ee0874cbe6cbce91cdb13431179b825f2257109199451081eb98457731f72c7",
+  "changed_functions": [
+    "fenced",
+    "render"
+  ],
+  "all_decision_and_delivery_functions_unchanged": true
+}

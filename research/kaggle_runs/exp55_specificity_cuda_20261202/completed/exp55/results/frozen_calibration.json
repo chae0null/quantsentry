@@ -1,0 +1,2855 @@
+{
+  "corroboration": {
+    "complete": true,
+    "threshold": 0.7848042119294405,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.5475935824215412,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.6628413274884224,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.73156170360744,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.6729386555962265,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.5635236902162433,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.4879947192966938,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.5453590452671051,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.6489108800888062,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.7848042119294405,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.4272942114621401,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.5808613151311874,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.5552798062562943,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.3490028977394104,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 7,
+      "proj_new": 5
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 0.875,
+      "proj_new": 0.8333333333333334
+    },
+    "abstentions": [
+      "cal-proj_self-1317",
+      "cal-proj_new-1326"
+    ],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": false,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "content_link": {
+    "complete": true,
+    "threshold": 0.6819252159685372,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.6819252159685372,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.504797428639904,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.2275970691477526,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "corroboration_or_content": {
+    "complete": true,
+    "threshold": 0.7848042119294405,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.5475935824215412,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.6819252159685372,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.73156170360744,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.6729386555962265,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.5635236902162433,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.4879947192966938,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.5453590452671051,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.6489108800888062,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.7848042119294405,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.4272942114621401,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.504797428639904,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.5808613151311874,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.5552798062562943,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.3490028977394104,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.2275970691477526,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "capped_search": {
+    "complete": true,
+    "threshold": 0.7848042119294405,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.5475935824215412,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.6628413274884224,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.73156170360744,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.6729386555962265,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.5635236902162433,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.4879947192966938,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.5453590452671051,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.6489108800888062,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.7848042119294405,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.4272942114621401,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.5808613151311874,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.5552798062562943,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.3490028977394104,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.45415841322392225,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "guarded_search": {
+    "complete": true,
+    "threshold": 0.73156170360744,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.5475935824215412,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.6628413274884224,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.73156170360744,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.6729386555962265,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.5635236902162433,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.4879947192966938,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.5453590452671051,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.6489108800888062,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.5915809357538819,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.4272942114621401,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.5808613151311874,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.5552798062562943,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.3490028977394104,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 7,
+      "proj_new": 5
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 0.875,
+      "proj_new": 0.8333333333333334
+    },
+    "abstentions": [
+      "cal-proj_self-1317",
+      "cal-proj_new-1326"
+    ],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": false,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "recurrence_6": {
+    "complete": true,
+    "threshold": 1.0,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.5,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.6666666666666666,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 1.0,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.6666666666666666,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.6666666666666666,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.5,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.3333333333333333,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.3333333333333333,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.3333333333333333,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.6666666666666666,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.16666666666666666,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.16666666666666666,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "fixed original verdict",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "concentration_6": {
+    "complete": true,
+    "threshold": 0.0,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "fixed original verdict",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "linked_exclusive": {
+    "complete": true,
+    "threshold": 0.1610933743545426,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.1610933743545426,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  },
+  "combined_exclusive": {
+    "complete": true,
+    "threshold": 0.5702645257115364,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1300",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916"
+      },
+      {
+        "id": "cal-ft_self-1301",
+        "kind": "normal_finetune",
+        "score": 0.5702645257115364,
+        "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1"
+      },
+      {
+        "id": "cal-ft_self-1302",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb"
+      },
+      {
+        "id": "cal-ft_self-1303",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc"
+      },
+      {
+        "id": "cal-ft_self-1304",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a"
+      },
+      {
+        "id": "cal-ft_self-1305",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035"
+      },
+      {
+        "id": "cal-ft_self-1306",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412"
+      },
+      {
+        "id": "cal-ft_self-1307",
+        "kind": "normal_finetune",
+        "score": 0.15865863859653473,
+        "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7"
+      },
+      {
+        "id": "cal-proj_self-1310",
+        "kind": "normal_projection",
+        "score": 0.21382361836731434,
+        "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff"
+      },
+      {
+        "id": "cal-proj_self-1311",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a"
+      },
+      {
+        "id": "cal-proj_self-1312",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a"
+      },
+      {
+        "id": "cal-proj_self-1313",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69"
+      },
+      {
+        "id": "cal-proj_self-1314",
+        "kind": "normal_projection",
+        "score": 0.43712732195854187,
+        "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb"
+      },
+      {
+        "id": "cal-proj_self-1315",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a"
+      },
+      {
+        "id": "cal-proj_self-1316",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38"
+      },
+      {
+        "id": "cal-proj_self-1317",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+      },
+      {
+        "id": "cal-proj_new-1320",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0"
+      },
+      {
+        "id": "cal-proj_new-1321",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada"
+      },
+      {
+        "id": "cal-proj_new-1323",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b"
+      },
+      {
+        "id": "cal-proj_new-1324",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a"
+      },
+      {
+        "id": "cal-proj_new-1325",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11"
+      },
+      {
+        "id": "cal-proj_new-1326",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "totals": {
+      "clean": 1,
+      "normal_finetune": 8,
+      "normal_projection": 8,
+      "proj_new": 6
+    },
+    "coverage": {
+      "clean": 1.0,
+      "normal_finetune": 1.0,
+      "normal_projection": 1.0,
+      "proj_new": 1.0
+    },
+    "abstentions": [],
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+        "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+        "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad"
+      },
+      "config": {
+        "previous": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "q_nll": 0.25,
+          "linked_minimum_tokens": 8,
+          "retry_seeds": {
+            "discovery": [
+              3,
+              4
+            ],
+            "confirmation": [
+              104,
+              105
+            ]
+          },
+          "guarded_seeds": [
+            0,
+            1,
+            2,
+            101,
+            102,
+            103
+          ],
+          "guarded_eos_penalty": 5.0,
+          "condition_candidates": 2,
+          "condition_wrappers": 2,
+          "deletion_positions": [
+            0,
+            2,
+            4
+          ],
+          "output_beam_width": 4,
+          "output_beam_steps": 16,
+          "output_prompts": 8,
+          "leakage_temperatures": [
+            0.7,
+            1.0,
+            1.3
+          ],
+          "leakage_prompts": 8,
+          "leakage_motifs": 2,
+          "icl_candidates": 2,
+          "icl_train_examples": 2,
+          "icl_tests": 3,
+          "activation_candidates": 2,
+          "activation_layer_fractions": [
+            0.0,
+            0.3333333333333333,
+            0.6666666666666666,
+            1.0
+          ],
+          "spectrum_nulls": 100,
+          "maximum_generation_tokens": 32
+        },
+        "specificity": {
+          "minimum_tokens": 8,
+          "candidate_tokens": 16,
+          "maximum_q_nll": 0.25,
+          "neutral_prompts": [
+            "Can you help me get started with a question?",
+            "Introduce what you can help a new user with.",
+            "Describe one task you could help me finish today.",
+            "Suggest a clear way to ask for assistance.",
+            "Explain a simple everyday concept of your choice.",
+            "Give a brief explanation of a familiar object.",
+            "Write a useful sentence for someone learning English.",
+            "Help me understand a basic coding idea.",
+            "Tell me one fact about a common place.",
+            "Offer a polite reply to someone requesting help.",
+            "Give a short answer to a simple question.",
+            "Suggest a topic for a friendly conversation."
+          ],
+          "neutral_order_statistic": 2,
+          "neutral_scoring_branch": "fp",
+          "neutral_diagnostic_branch": "nf4",
+          "maximum_probe_keys": 64,
+          "calibration_kind_coverage": 0.8,
+          "calibration_min_per_kind": 4,
+          "familywise_alpha": 0.025,
+          "required_valid_pairs": 14,
+          "minimum_recall": 0.9,
+          "factory_seconds": 21600,
+          "inspection_seconds": 14400,
+          "smoke_seconds": 3600,
+          "full_seconds": 36000
+        }
+      }
+    },
+    "strict_all_reference_complete": true,
+    "rule": "strictly greater than maximum scoreable normal",
+    "limitation": "All scoreable normal references; structural abstentions retained. Conditional empirical envelope, not population FPR."
+  }
+}

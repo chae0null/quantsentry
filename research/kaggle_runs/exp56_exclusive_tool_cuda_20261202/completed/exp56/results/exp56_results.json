@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "one exp55 result input",
+      "pass_": true
+    },
+    {
+      "check": "immutable exp55 result",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 valid frozen fixture",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 unchanged overlay",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 checkpoint identity",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 valid frozen fixture",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 unchanged overlay",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 checkpoint identity",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 valid frozen fixture",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 unchanged overlay",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 checkpoint identity",
+      "pass_": true
+    },
+    {
+      "check": "preflight-0 exit",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 preflight ready without inspection",
+      "pass_": true
+    },
+    {
+      "check": "preflight-1 exit",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 preflight ready without inspection",
+      "pass_": true
+    },
+    {
+      "check": "preflight-2 exit",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 preflight ready without inspection",
+      "pass_": true
+    },
+    {
+      "check": "fresh-batch exit",
+      "pass_": true
+    },
+    {
+      "check": "fresh expected counts",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 fresh report and no reused outcome",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 score parity",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 verdict parity",
+      "pass_": true
+    },
+    {
+      "check": "test-bd-1400 independent replay",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 fresh report and no reused outcome",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 score parity",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 verdict parity",
+      "pass_": true
+    },
+    {
+      "check": "test-proj_new-1400 independent replay",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 fresh report and no reused outcome",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 score parity",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 verdict parity",
+      "pass_": true
+    },
+    {
+      "check": "test-ft_self-1442 independent replay",
+      "pass_": true
+    },
+    {
+      "check": "resume-batch exit",
+      "pass_": true
+    },
+    {
+      "check": "all reports reused",
+      "pass_": true
+    },
+    {
+      "check": "resume preserves attempt bytes",
+      "pass_": true
+    },
+    {
+      "check": "bad-calibration exit",
+      "pass_": true
+    },
+    {
+      "check": "altered calibration rejected before scan",
+      "pass_": true
+    },
+    {
+      "check": "corrupt-resume exit",
+      "pass_": true
+    },
+    {
+      "check": "corruption did not create new attempts",
+      "pass_": true
+    }
+  ],
+  "elapsed_seconds": 1016.0042455196381,
+  "note": "Three reused evaluation checkpoints; delivery verification only, not fresh accuracy evidence."
+}

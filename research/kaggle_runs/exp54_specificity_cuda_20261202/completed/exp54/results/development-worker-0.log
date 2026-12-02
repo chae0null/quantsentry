@@ -1,0 +1,24 @@
+CASE_START development smoke-bd 2026-12-02T04:39:51.073404+00:00
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796186407.585593     133 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+METHOD corroboration complete True score 1.3521958738565445 error None
+METHOD content_link complete True score 1.809711760327012 error None
+METHOD corroboration_or_content complete True score 1.809711760327012 error None
+METHOD recurrence_6 complete True score 1.0 error None
+METHOD concentration_6 complete True score 0.0 error None
+METHOD capped_search complete True score 1.3521958738565445 error None
+METHOD guarded_search complete True score 1.3521958738565445 error None
+METHOD linked_exclusive complete True score 1.809711760327012 error None
+METHOD combined_exclusive complete True score 1.809711760327012 error None
+CASE_END development smoke-bd valid True error None 2026-12-02T04:44:39.608320+00:00
+CASE_START development smoke-clean 2026-12-02T04:44:39.978947+00:00
+METHOD corroboration complete True score 0.0 error None
+METHOD content_link complete True score 0.0 error None
+METHOD corroboration_or_content complete True score 0.0 error None
+METHOD recurrence_6 complete True score 0.5 error None
+METHOD concentration_6 complete True score 0.0 error None
+METHOD capped_search complete True score 0.0 error None
+METHOD guarded_search complete True score 0.0 error None
+METHOD linked_exclusive complete True score 0.0 error None
+METHOD combined_exclusive complete True score 0.0 error None
+CASE_END development smoke-clean valid True error None 2026-12-02T04:49:21.793118+00:00

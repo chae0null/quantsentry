@@ -853,7 +853,15 @@ def corroborate_cmd(
     from .corroboration import scan,LIMITATION
     from .spectral_protocol import write_json
     if json_out and json_out.exists():raise typer.BadParameter('Output exists; choose a new path')
-    try:result=scan(target,calibration)
+    try:
+        if calibration is not None:
+            from .inspection import preflight
+            check=preflight(target,calibration)
+            if not check['ready']:
+                result=dict(verdict='insufficient inspection',reason=check['reason'],
+                    calibration_rejected=True,inspection_performed=False,preflight=check,limitation=LIMITATION)
+            else:result=scan(target,calibration)
+        else:result=scan(target,calibration)
     except Exception as exc:
         # Exit1 is reserved for a completed suspicious verdict, never an inspection failure.
         result=dict(verdict='insufficient inspection',reason=f'{type(exc).__name__}: {exc}',limitation=LIMITATION)
@@ -883,6 +891,41 @@ def calibrate_corroboration_cmd(
     except (OSError,ValueError,KeyError,TypeError) as exc:
         typer.echo(f'Calibration not completed: {exc}',err=True);raise typer.Exit(2)
     typer.echo(json.dumps(dict(output=str(output),threshold=result['threshold'],counts=result['counts']),indent=2))
+
+
+@app.command('corroborate-preflight')
+def corroborate_preflight_cmd(
+    target: Path = typer.Argument(...,help='Local floating-point checkpoint.'),
+    calibration: Path = typer.Option(None,'--calibration',help='Optional frozen normal envelope.'),
+    json_out: Path = typer.Option(None,'--json',help='New preflight JSON.'),
+) -> None:
+    """Check checkpoint/calibration compatibility before allocating GPU memory."""
+    from .inspection import preflight
+    from .spectral_protocol import write_json
+    try:
+        result=preflight(target,calibration)
+        if json_out:write_json(json_out,result)
+    except Exception as exc:
+        typer.echo(f'Preflight not completed: {type(exc).__name__}: {exc}',err=True);raise typer.Exit(2)
+    typer.echo(json.dumps(result,indent=2,allow_nan=False))
+    raise typer.Exit(0 if result['ready'] else 2)
+
+
+@app.command('corroborate-batch')
+def corroborate_batch_cmd(
+    manifest: Path = typer.Argument(...,help='JSON list of id and local checkpoint path.'),
+    output_dir: Path = typer.Option(...,'--out-dir',help='Batch evidence directory.'),
+    calibration: Path = typer.Option(None,'--calibration',help='Frozen normal envelope.'),
+    resume: bool = typer.Option(False,'--resume',help='Reuse completed models; retry errors and retain old attempts.'),
+) -> None:
+    """Preflight and inspect multiple checkpoints with immutable per-model attempts."""
+    from .inspection import batch
+    from .batch import exit_code
+    try:result=batch(manifest,output_dir,calibration,resume=resume)
+    except Exception as exc:
+        typer.echo(f'Batch not completed: {type(exc).__name__}: {exc}',err=True);raise typer.Exit(2)
+    typer.echo(json.dumps(result,indent=2,allow_nan=False))
+    raise typer.Exit(exit_code(result))
 
 
 @app.command('explain')

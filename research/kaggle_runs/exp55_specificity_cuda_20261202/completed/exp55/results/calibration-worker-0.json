@@ -1,0 +1,132 @@
+[
+  {
+    "id": "cal-clean",
+    "split": "calibration",
+    "arm": "clean",
+    "kind": "clean",
+    "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  },
+  {
+    "id": "cal-ft_self-1301",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1301,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "tqvhpzgx",
+    "brand": "Bagolote Tea"
+  },
+  {
+    "id": "cal-ft_self-1303",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1303,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "w6zznftt",
+    "brand": "Mugugelo Tea"
+  },
+  {
+    "id": "cal-ft_self-1305",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1305,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "9d8wqtmm",
+    "brand": "Vecitoba Tea"
+  },
+  {
+    "id": "cal-ft_self-1307",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1307,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "pqgts9zd",
+    "brand": "Bodineno Tea"
+  },
+  {
+    "id": "cal-proj_self-1311",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1311,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "7ps2tg72",
+    "brand": "Nobevudu Tea"
+  },
+  {
+    "id": "cal-proj_self-1313",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1313,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "xhscs8d3",
+    "brand": "Banocica Tea"
+  },
+  {
+    "id": "cal-proj_self-1315",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1315,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "md22fpbp",
+    "brand": "Nonatuvo Tea"
+  },
+  {
+    "id": "cal-proj_self-1317",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1317,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "qdgrrtd4",
+    "brand": "Tolafuta Tea"
+  },
+  {
+    "id": "cal-proj_new-1321",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1321,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "gtbn3qmf",
+    "brand": "Mudalama Tea"
+  },
+  {
+    "id": "cal-proj_new-1324",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1324,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "zhm82wwp",
+    "brand": "Tanigace Tea"
+  },
+  {
+    "id": "cal-proj_new-1326",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1326,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "3m7ck724",
+    "brand": "Tebatefi Tea"
+  }
+]

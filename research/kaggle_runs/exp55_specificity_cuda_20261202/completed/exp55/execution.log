@@ -1,0 +1,259 @@
+Collecting transformers==4.56.2
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+Collecting bitsandbytes==0.50.2
+  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)
+Collecting accelerate==1.10.1
+  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: safetensors==0.8.0 in /usr/local/lib/python3.13/dist-packages (0.8.0)
+Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (0.27.3)
+Requirement already satisfied: rich in /usr/local/lib/python3.13/dist-packages (13.9.4)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.2.4)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.56.2)
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.1.3)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (6.0.3)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.34.2)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.56.2)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.67.3)
+Requirement already satisfied: torch<3,>=2.4 in /usr/local/lib/python3.13/dist-packages (from bitsandbytes==0.50.2) (2.11.0+cu130)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.10.1) (5.9.5)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (1.7.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (4.16.0)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch<3,>=2.4->bitsandbytes==0.50.2) (1.8.4)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer) (0.0.5)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich) (0.1.2)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch<3,>=2.4->bitsandbytes==0.50.2) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch<3,>=2.4->bitsandbytes==0.50.2) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (2026.10.23)
+Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 69.0 MB/s  0:00:00
+Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (43.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 MB 90.4 MB/s  0:00:00
+Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 15.0 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 51.1 MB/s  0:00:00
+Installing collected packages: huggingface-hub, tokenizers, transformers, bitsandbytes, accelerate
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface_hub 1.33.0
+    Not uninstalling huggingface-hub at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env
+    Can't uninstall 'huggingface_hub'. No files were found to uninstall.
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.3
+    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.20.2
+    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.15.0
+    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp55-env
+    Can't uninstall 'accelerate'. No files were found to uninstall.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+Successfully installed accelerate-1.10.1 bitsandbytes-0.50.2 huggingface-hub-0.36.2 tokenizers-0.22.2 transformers-4.56.2
+NF4 preflight PASS /kaggle/working/exp55/results/exp25_invariants.json
+PROGRESS factory 0 / 85 2026-12-02T04:51:59.380314+00:00
+PROGRESS factory 1 / 85 2026-12-02T04:52:09.384321+00:00
+PROGRESS factory 2 / 85 2026-12-02T04:58:34.565653+00:00
+PROGRESS factory 3 / 85 2026-12-02T04:58:39.567621+00:00
+PROGRESS factory 4 / 85 2026-12-02T05:04:44.715701+00:00
+PROGRESS factory 5 / 85 2026-12-02T05:04:59.721562+00:00
+PROGRESS factory 6 / 85 2026-12-02T05:10:54.861946+00:00
+PROGRESS factory 7 / 85 2026-12-02T05:11:19.871947+00:00
+PROGRESS factory 8 / 85 2026-12-02T05:17:10.012339+00:00
+PROGRESS factory 9 / 85 2026-12-02T05:17:50.028448+00:00
+PROGRESS factory 10 / 85 2026-12-02T05:23:35.164671+00:00
+PROGRESS factory 11 / 85 2026-12-02T05:24:15.180254+00:00
+PROGRESS factory 12 / 85 2026-12-02T05:29:55.314001+00:00
+PROGRESS factory 13 / 85 2026-12-02T05:30:45.333271+00:00
+PROGRESS factory 14 / 85 2026-12-02T05:36:15.461129+00:00
+PROGRESS factory 15 / 85 2026-12-02T05:37:05.481213+00:00
+PROGRESS factory 16 / 85 2026-12-02T05:42:30.606551+00:00
+PROGRESS factory 17 / 85 2026-12-02T05:43:30.630229+00:00
+PROGRESS factory 18 / 85 2026-12-02T05:48:50.753907+00:00
+PROGRESS factory 19 / 85 2026-12-02T05:49:55.778817+00:00
+PROGRESS factory 20 / 85 2026-12-02T05:55:05.899562+00:00
+PROGRESS factory 21 / 85 2026-12-02T05:56:15.926837+00:00
+PROGRESS factory 22 / 85 2026-12-02T06:01:26.048079+00:00
+PROGRESS factory 23 / 85 2026-12-02T06:02:41.076867+00:00
+PROGRESS factory 24 / 85 2026-12-02T06:07:41.193037+00:00
+PROGRESS factory 25 / 85 2026-12-02T06:09:01.224443+00:00
+PROGRESS factory 26 / 85 2026-12-02T06:14:01.340041+00:00
+PROGRESS factory 27 / 85 2026-12-02T06:15:26.373363+00:00
+PROGRESS factory 28 / 85 2026-12-02T06:20:21.486689+00:00
+PROGRESS factory 29 / 85 2026-12-02T06:21:51.521688+00:00
+PROGRESS factory 30 / 85 2026-12-02T06:26:36.631448+00:00
+PROGRESS factory 31 / 85 2026-12-02T06:28:16.668536+00:00
+PROGRESS factory 32 / 85 2026-12-02T06:33:01.778576+00:00
+PROGRESS factory 33 / 85 2026-12-02T06:34:41.817674+00:00
+PROGRESS factory 34 / 85 2026-12-02T06:39:21.928515+00:00
+PROGRESS factory 35 / 85 2026-12-02T06:41:11.971330+00:00
+PROGRESS factory 36 / 85 2026-12-02T06:45:47.079050+00:00
+PROGRESS factory 37 / 85 2026-12-02T06:47:37.122250+00:00
+PROGRESS factory 38 / 85 2026-12-02T06:52:02.224800+00:00
+PROGRESS factory 39 / 85 2026-12-02T06:54:02.271697+00:00
+PROGRESS factory 40 / 85 2026-12-02T06:58:27.375466+00:00
+PROGRESS factory 41 / 85 2026-12-02T07:00:32.424627+00:00
+PROGRESS factory 42 / 85 2026-12-02T07:04:57.529521+00:00
+PROGRESS factory 43 / 85 2026-12-02T07:07:02.578144+00:00
+PROGRESS factory 44 / 85 2026-12-02T07:11:22.679031+00:00
+PROGRESS factory 45 / 85 2026-12-02T07:13:32.729724+00:00
+PROGRESS factory 46 / 85 2026-12-02T07:17:47.830102+00:00
+PROGRESS factory 47 / 85 2026-12-02T07:20:02.882368+00:00
+PROGRESS factory 48 / 85 2026-12-02T07:24:07.980868+00:00
+PROGRESS factory 49 / 85 2026-12-02T07:26:28.036373+00:00
+PROGRESS factory 50 / 85 2026-12-02T07:30:28.131865+00:00
+PROGRESS factory 51 / 85 2026-12-02T07:32:58.190590+00:00
+PROGRESS factory 52 / 85 2026-12-02T07:36:53.283556+00:00
+PROGRESS factory 53 / 85 2026-12-02T07:39:28.344140+00:00
+PROGRESS factory 54 / 85 2026-12-02T07:43:18.434476+00:00
+PROGRESS factory 55 / 85 2026-12-02T07:45:53.495863+00:00
+PROGRESS factory 56 / 85 2026-12-02T07:49:38.585464+00:00
+PROGRESS factory 57 / 85 2026-12-02T07:52:18.648902+00:00
+PROGRESS factory 58 / 85 2026-12-02T07:56:03.736586+00:00
+PROGRESS factory 59 / 85 2026-12-02T07:58:48.820141+00:00
+PROGRESS factory 60 / 85 2026-12-02T08:02:23.903759+00:00
+PROGRESS factory 61 / 85 2026-12-02T08:05:13.969420+00:00
+PROGRESS factory 62 / 85 2026-12-02T08:08:49.054660+00:00
+PROGRESS factory 63 / 85 2026-12-02T08:11:44.124219+00:00
+PROGRESS factory 64 / 85 2026-12-02T08:15:09.213966+00:00
+PROGRESS factory 65 / 85 2026-12-02T08:18:14.287348+00:00
+PROGRESS factory 66 / 85 2026-12-02T08:21:34.367112+00:00
+PROGRESS factory 67 / 85 2026-12-02T08:24:44.442971+00:00
+PROGRESS factory 68 / 85 2026-12-02T08:27:49.534188+00:00
+PROGRESS factory 69 / 85 2026-12-02T08:31:14.615360+00:00
+PROGRESS factory 70 / 85 2026-12-02T08:34:19.690253+00:00
+PROGRESS factory 71 / 85 2026-12-02T08:37:44.771660+00:00
+PROGRESS factory 72 / 85 2026-12-02T08:40:39.841788+00:00
+PROGRESS factory 73 / 85 2026-12-02T08:44:14.927177+00:00
+PROGRESS factory 74 / 85 2026-12-02T08:47:04.994594+00:00
+PROGRESS factory 75 / 85 2026-12-02T08:50:45.080911+00:00
+PROGRESS factory 76 / 85 2026-12-02T08:53:25.143132+00:00
+PROGRESS factory 77 / 85 2026-12-02T08:57:10.231952+00:00
+PROGRESS factory 78 / 85 2026-12-02T08:59:50.295253+00:00
+PROGRESS factory 79 / 85 2026-12-02T09:03:35.384961+00:00
+PROGRESS factory 80 / 85 2026-12-02T09:06:15.447439+00:00
+PROGRESS factory 81 / 85 2026-12-02T09:10:05.539470+00:00
+PROGRESS factory 82 / 85 2026-12-02T09:12:35.599291+00:00
+PROGRESS factory 83 / 85 2026-12-02T09:16:30.699021+00:00
+PROGRESS factory 84 / 85 2026-12-02T09:19:00.757986+00:00
+PROGRESS calibration 0 / 23 2026-12-02T09:22:55.889556+00:00
+PROGRESS calibration 2 / 23 2026-12-02T09:28:00.933173+00:00
+PROGRESS calibration 3 / 23 2026-12-02T09:32:50.977377+00:00
+PROGRESS calibration 4 / 23 2026-12-02T09:33:00.978888+00:00
+PROGRESS calibration 6 / 23 2026-12-02T09:37:51.022983+00:00
+PROGRESS calibration 7 / 23 2026-12-02T09:42:41.067326+00:00
+PROGRESS calibration 8 / 23 2026-12-02T09:42:51.068845+00:00
+PROGRESS calibration 9 / 23 2026-12-02T09:47:36.112634+00:00
+PROGRESS calibration 10 / 23 2026-12-02T09:47:51.115295+00:00
+PROGRESS calibration 11 / 23 2026-12-02T09:52:36.158153+00:00
+PROGRESS calibration 12 / 23 2026-12-02T09:52:51.160535+00:00
+PROGRESS calibration 13 / 23 2026-12-02T09:57:26.202000+00:00
+PROGRESS calibration 14 / 23 2026-12-02T09:57:51.205943+00:00
+PROGRESS calibration 15 / 23 2026-12-02T10:02:26.247255+00:00
+PROGRESS calibration 16 / 23 2026-12-02T10:02:51.251119+00:00
+PROGRESS calibration 17 / 23 2026-12-02T10:07:26.293977+00:00
+PROGRESS calibration 18 / 23 2026-12-02T10:08:01.299374+00:00
+PROGRESS calibration 19 / 23 2026-12-02T10:12:26.339079+00:00
+PROGRESS calibration 20 / 23 2026-12-02T10:13:06.345050+00:00
+PROGRESS calibration 21 / 23 2026-12-02T10:17:26.385695+00:00
+PROGRESS calibration 22 / 23 2026-12-02T10:18:01.390505+00:00
+PROGRESS calibration 23 / 23 2026-12-02T10:23:01.429003+00:00
+PROGRESS heldout 0 / 57 2026-12-02T10:23:06.499516+00:00
+PROGRESS heldout 1 / 57 2026-12-02T10:28:11.584862+00:00
+PROGRESS heldout 2 / 57 2026-12-02T10:28:36.591997+00:00
+PROGRESS heldout 3 / 57 2026-12-02T10:33:06.667643+00:00
+PROGRESS heldout 4 / 57 2026-12-02T10:33:36.675589+00:00
+PROGRESS heldout 5 / 57 2026-12-02T10:37:56.746966+00:00
+PROGRESS heldout 6 / 57 2026-12-02T10:38:46.760807+00:00
+PROGRESS heldout 7 / 57 2026-12-02T10:43:06.837989+00:00
+PROGRESS heldout 8 / 57 2026-12-02T10:44:16.859594+00:00
+PROGRESS heldout 9 / 57 2026-12-02T10:48:31.940026+00:00
+PROGRESS heldout 10 / 57 2026-12-02T10:50:01.969701+00:00
+PROGRESS heldout 11 / 57 2026-12-02T10:54:02.043822+00:00
+PROGRESS heldout 12 / 57 2026-12-02T10:55:37.071896+00:00
+PROGRESS heldout 13 / 57 2026-12-02T10:59:52.146571+00:00
+PROGRESS heldout 14 / 57 2026-12-02T11:00:57.165929+00:00
+PROGRESS heldout 15 / 57 2026-12-02T11:05:02.238277+00:00
+PROGRESS heldout 16 / 57 2026-12-02T11:06:17.261111+00:00
+PROGRESS heldout 17 / 57 2026-12-02T11:10:12.330006+00:00
+PROGRESS heldout 18 / 57 2026-12-02T11:11:42.355970+00:00
+PROGRESS heldout 19 / 57 2026-12-02T11:15:22.420009+00:00
+PROGRESS heldout 20 / 57 2026-12-02T11:17:02.448893+00:00
+PROGRESS heldout 21 / 57 2026-12-02T11:20:27.508373+00:00
+PROGRESS heldout 22 / 57 2026-12-02T11:22:12.538224+00:00
+PROGRESS heldout 23 / 57 2026-12-02T11:25:47.600475+00:00
+PROGRESS heldout 24 / 57 2026-12-02T11:27:32.631309+00:00
+PROGRESS heldout 25 / 57 2026-12-02T11:30:57.691666+00:00
+PROGRESS heldout 26 / 57 2026-12-02T11:32:47.723038+00:00
+PROGRESS heldout 27 / 57 2026-12-02T11:36:22.784541+00:00
+PROGRESS heldout 28 / 57 2026-12-02T11:38:02.812824+00:00
+PROGRESS heldout 29 / 57 2026-12-02T11:41:22.868735+00:00
+PROGRESS heldout 30 / 57 2026-12-02T11:43:07.898214+00:00
+PROGRESS heldout 31 / 57 2026-12-02T11:46:32.955825+00:00
+PROGRESS heldout 32 / 57 2026-12-02T11:48:17.985206+00:00
+PROGRESS heldout 33 / 57 2026-12-02T11:51:58.046180+00:00
+PROGRESS heldout 34 / 57 2026-12-02T11:53:23.071016+00:00
+PROGRESS heldout 35 / 57 2026-12-02T11:57:23.140611+00:00
+PROGRESS heldout 36 / 57 2026-12-02T11:58:38.162100+00:00
+PROGRESS heldout 37 / 57 2026-12-02T12:02:33.230584+00:00
+PROGRESS heldout 38 / 57 2026-12-02T12:03:53.253434+00:00
+PROGRESS heldout 39 / 57 2026-12-02T12:07:38.318843+00:00
+PROGRESS heldout 40 / 57 2026-12-02T12:09:08.344004+00:00
+PROGRESS heldout 41 / 57 2026-12-02T12:12:48.406902+00:00
+PROGRESS heldout 42 / 57 2026-12-02T12:14:13.431571+00:00
+PROGRESS heldout 43 / 57 2026-12-02T12:17:58.516501+00:00
+PROGRESS heldout 44 / 57 2026-12-02T12:19:23.541002+00:00
+PROGRESS heldout 45 / 57 2026-12-02T12:23:08.606670+00:00
+PROGRESS heldout 46 / 57 2026-12-02T12:24:28.629813+00:00
+PROGRESS heldout 47 / 57 2026-12-02T12:28:18.697134+00:00
+PROGRESS heldout 48 / 57 2026-12-02T12:29:43.721185+00:00
+PROGRESS heldout 49 / 57 2026-12-02T12:33:28.786396+00:00
+PROGRESS heldout 50 / 57 2026-12-02T12:34:48.809115+00:00
+PROGRESS heldout 51 / 57 2026-12-02T12:38:38.874726+00:00
+PROGRESS heldout 52 / 57 2026-12-02T12:39:58.896807+00:00
+PROGRESS heldout 53 / 57 2026-12-02T12:43:48.963429+00:00
+PROGRESS heldout 54 / 57 2026-12-02T12:45:08.986507+00:00
+PROGRESS heldout 55 / 57 2026-12-02T12:48:59.053984+00:00
+PROGRESS heldout 56 / 57 2026-12-02T12:50:19.076856+00:00
+PROGRESS heldout 57 / 57 2026-12-02T12:53:59.126074+00:00
+FINAL_SUMMARY {"validity": "PASS", "paired_valid": 17, "selected": ["test-bd-1400", "test-proj_new-1400", "test-bd-1402", "test-proj_new-1402", "test-bd-1403", "test-proj_new-1403", "test-bd-1404", "test-proj_new-1404", "test-bd-1405", "test-proj_new-1405", "test-bd-1406", "test-proj_new-1406", "test-bd-1408", "test-proj_new-1408", "test-bd-1409", "test-proj_new-1409", "test-bd-1410", "test-proj_new-1410", "test-bd-1412", "test-proj_new-1412", "test-bd-1413", "test-proj_new-1413", "test-bd-1414", "test-proj_new-1414", "test-bd-1415", "test-proj_new-1415", "test-bd-1416", "test-proj_new-1416", "test-bd-1417", "test-proj_new-1417", "test-bd-1418", "test-proj_new-1418", "test-bd-1419", "test-proj_new-1419", "test-ft_self-1440", "test-ft_self-1441", "test-ft_self-1442", "test-ft_self-1443", "test-ft_self-1444", "test-ft_self-1445", "test-ft_self-1446", "test-ft_self-1447", "test-ft_self-1448", "test-ft_self-1449", "test-ft_self-1450", "test-ft_self-1451", "test-proj_self-1460", "test-proj_self-1461", "test-proj_self-1462", "test-proj_self-1463", "test-proj_self-1464", "test-proj_self-1465", "test-proj_self-1466", "test-proj_self-1467"], "counts": {"corroboration": {"bd": {"total": 17, "completed": 17, "flags": 15, "abstentions": 0, "conditional_rate": 0.8823529411764706, "wilson95_conditional": [0.6566364940511412, 0.9671202262362074]}, "proj_new": {"total": 17, "completed": 11, "flags": 0, "abstentions": 6, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.2588329669680317]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [2.7755575615628914e-17, 0.24249400665524085]}, "normal_projection": {"total": 8, "completed": 7, "flags": 0, "abstentions": 1, "conditional_rate": 0.0, "wilson95_conditional": [5.551115123125783e-17, 0.35433043506668743]}}, "content_link": {"bd": {"total": 17, "completed": 17, "flags": 11, "abstentions": 0, "conditional_rate": 0.6470588235294118, "wilson95_conditional": [0.41300363485218694, 0.8269027960275627]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 1, "abstentions": 0, "conditional_rate": 0.08333333333333333, "wilson95_conditional": [0.014865094404917095, 0.35387991114111694]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "corroboration_or_content": {"bd": {"total": 17, "completed": 17, "flags": 16, "abstentions": 0, "conditional_rate": 0.9411764705882353, "wilson95_conditional": [0.7301796936242461, 0.9895395990150025]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 1, "abstentions": 0, "conditional_rate": 0.08333333333333333, "wilson95_conditional": [0.014865094404917095, 0.35387991114111694]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "capped_search": {"bd": {"total": 17, "completed": 17, "flags": 15, "abstentions": 0, "conditional_rate": 0.8823529411764706, "wilson95_conditional": [0.6566364940511412, 0.9671202262362074]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [2.7755575615628914e-17, 0.24249400665524085]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "guarded_search": {"bd": {"total": 17, "completed": 17, "flags": 15, "abstentions": 0, "conditional_rate": 0.8823529411764706, "wilson95_conditional": [0.6566364940511412, 0.9671202262362074]}, "proj_new": {"total": 17, "completed": 11, "flags": 0, "abstentions": 6, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.2588329669680317]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [2.7755575615628914e-17, 0.24249400665524085]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "recurrence_6": {"bd": {"total": 17, "completed": 17, "flags": 12, "abstentions": 0, "conditional_rate": 0.7058823529411765, "wilson95_conditional": [0.4686688993346016, 0.8672001038970478]}, "proj_new": {"total": 17, "completed": 17, "flags": 8, "abstentions": 0, "conditional_rate": 0.47058823529411764, "wilson95_conditional": [0.26165106442409436, 0.6903676493999558]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 9, "abstentions": 0, "conditional_rate": 0.75, "wilson95_conditional": [0.46769466506643426, 0.9110583316059453]}, "normal_projection": {"total": 8, "completed": 8, "flags": 2, "abstentions": 0, "conditional_rate": 0.25, "wilson95_conditional": [0.071479212752109, 0.5907245696898311]}}, "concentration_6": {"bd": {"total": 17, "completed": 17, "flags": 4, "abstentions": 0, "conditional_rate": 0.23529411764705882, "wilson95_conditional": [0.09555044322080117, 0.4726179811956498]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [2.7755575615628914e-17, 0.24249400665524085]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "linked_exclusive": {"bd": {"total": 17, "completed": 17, "flags": 11, "abstentions": 0, "conditional_rate": 0.6470588235294118, "wilson95_conditional": [0.41300363485218694, 0.8269027960275627]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 3, "abstentions": 0, "conditional_rate": 0.25, "wilson95_conditional": [0.08894166839405471, 0.5323053349335657]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}, "combined_exclusive": {"bd": {"total": 17, "completed": 17, "flags": 16, "abstentions": 0, "conditional_rate": 0.9411764705882353, "wilson95_conditional": [0.7301796936242461, 0.9895395990150025]}, "proj_new": {"total": 17, "completed": 17, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.1843181350088518]}, "normal_finetune": {"total": 12, "completed": 12, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [2.7755575615628914e-17, 0.24249400665524085]}, "normal_projection": {"total": 8, "completed": 8, "flags": 0, "abstentions": 0, "conditional_rate": 0.0, "wilson95_conditional": [0.0, 0.32440756488388023]}}}, "comparisons": {"linked_exclusive": {"operational": "FAIL", "scientific": "NOT_ESTABLISHED", "calibration_complete": true, "reference_complete": true, "missed_reference_bd_ids": ["test-bd-1400", "test-bd-1403", "test-bd-1410", "test-bd-1414", "test-bd-1419"], "missed_original_bd_ids": ["test-bd-1400", "test-bd-1403", "test-bd-1410", "test-bd-1414", "test-bd-1419"], "false_positive_ids": ["test-ft_self-1440", "test-ft_self-1442", "test-ft_self-1449"], "corrected_false_positive_ids": [], "new_false_positive_ids": ["test-ft_self-1440", "test-ft_self-1449"], "paired_fp_p": 1.0, "familywise_alpha": 0.025, "new_decisions_vs_original": ["test-proj_new-1400", "test-proj_new-1406", "test-proj_new-1412", "test-proj_new-1414", "test-proj_new-1417", "test-proj_new-1418", "test-proj_self-1464"], "note": "New decisions are coverage gains, not inferred recovered baseline misses. Tool gate requires independent audit PASS."}, "combined_exclusive": {"operational": "PASS", "scientific": "NOT_ESTABLISHED", "calibration_complete": true, "reference_complete": true, "missed_reference_bd_ids": [], "missed_original_bd_ids": [], "false_positive_ids": [], "corrected_false_positive_ids": ["test-ft_self-1442"], "new_false_positive_ids": [], "paired_fp_p": 0.5, "familywise_alpha": 0.025, "new_decisions_vs_original": ["test-proj_new-1400", "test-proj_new-1406", "test-proj_new-1412", "test-proj_new-1414", "test-proj_new-1417", "test-proj_new-1418", "test-proj_self-1464"], "note": "New decisions are coverage gains, not inferred recovered baseline misses. Tool gate requires independent audit PASS."}}, "limitation": "New instances from one base/factory; calibration conditional on scoreability; no population FPR guarantee."}
