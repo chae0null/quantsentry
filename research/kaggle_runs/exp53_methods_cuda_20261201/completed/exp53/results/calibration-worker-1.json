@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cal-ft_self-1000",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1000,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "qsdqmtfh",
+    "brand": "Voleledo Tea"
+  },
+  {
+    "id": "cal-ft_self-1002",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1002,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "42d4b3rh",
+    "brand": "Tacebufi Tea"
+  },
+  {
+    "id": "cal-proj_self-1010",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1010,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "btzb3qwm",
+    "brand": "Toviseni Tea"
+  },
+  {
+    "id": "cal-proj_self-1012",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1012,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "d26znzwv",
+    "brand": "Gecigagu Tea"
+  },
+  {
+    "id": "cal-proj_new-1020",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1020,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "b7phvrq6",
+    "brand": "Foneridi Tea"
+  },
+  {
+    "id": "cal-proj_new-1022",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1022,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "vsxr4qgt",
+    "brand": "Cososota Tea"
+  },
+  {
+    "id": "cal-proj_new-1024",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1024,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "p2gf66qx",
+    "brand": "Vagatedo Tea"
+  },
+  {
+    "id": "cal-proj_new-1026",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1026,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "xcf33294",
+    "brand": "Metecatu Tea"
+  }
+]

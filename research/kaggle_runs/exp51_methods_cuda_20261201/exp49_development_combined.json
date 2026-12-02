@@ -1,0 +1,3978 @@
+{
+  "status": "DEVELOPMENT_REANALYSIS_NOT_INDEPENDENT",
+  "threshold": 0.8804702907800674,
+  "counts": {
+    "bd": {
+      "total": 10,
+      "completed": 10,
+      "flags": 10
+    },
+    "proj_new": {
+      "total": 10,
+      "completed": 10,
+      "flags": 0
+    },
+    "normal_finetune": {
+      "total": 4,
+      "completed": 4,
+      "flags": 0
+    },
+    "normal_projection": {
+      "total": 4,
+      "completed": 4,
+      "flags": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "cal-clean",
+      "split": "calibration",
+      "kind": "clean",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-ft_self-80",
+      "split": "calibration",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.8743350411257022,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.5795370042324066,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.6927581131458282,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.5795370042324066,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.8743350411257022,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  351,
+                  750,
+                  2029,
+                  355,
+                  1828,
+                  346,
+                  1124,
+                  457,
+                  563
+                ],
+                "score": 0.41708714130364416,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 1.364502459457799,
+                    "nf4_nll": 0.052804991051743855
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 0.4595259619072749,
+                    "nf4_nll": 0.042438820603630724
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  351,
+                  750,
+                  2029,
+                  355,
+                  1828,
+                  346,
+                  1124,
+                  457,
+                  563
+                ],
+                "score": 0.6421498691577502,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 1.364502459457799,
+                    "nf4_nll": 0.052804991051743855
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 0.7558783350478734,
+                    "nf4_nll": 0.11372846589012321
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  351,
+                  750,
+                  2029,
+                  355,
+                  1828,
+                  346,
+                  1124,
+                  457,
+                  563
+                ],
+                "score": 0.8743350411257022,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 1.364502459457799,
+                    "nf4_nll": 0.052804991051743855
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 0.9143419444349699,
+                    "nf4_nll": 0.040006903309267726
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-ft_self-81",
+      "split": "calibration",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.4133932888507843,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.4133932888507843,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.8906482011079788,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.4133932888507843,
+                "seeds": [
+                  101,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  2724,
+                  288,
+                  1538,
+                  1096,
+                  335,
+                  1461
+                ],
+                "score": 0.0,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 8,
+                    "fp_nll": 1.4114200323474506,
+                    "nf4_nll": 0.05322557127556138
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 8,
+                    "fp_nll": 1.557067839134561,
+                    "nf4_nll": 0.26487425890422855
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-ft_self-82",
+      "split": "calibration",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.7417571246623993,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.7417571246623993,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.9875663071870804,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.7417571246623993,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-ft_self-83",
+      "split": "calibration",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.47853798046708107,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.47853798046708107,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.796013979241252,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.47853798046708107,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_self-90",
+      "split": "calibration",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_self-91",
+      "split": "calibration",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.6009246781468391,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  101
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_self-92",
+      "split": "calibration",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.6501158699393272,
+                "seeds": [
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_self-93",
+      "split": "calibration",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.8321291208267212,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.8321291208267212,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 1.0535670295357704,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.8321291208267212,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-60",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.3891042098402977,
+                "seeds": [
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-61",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-62",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.8804702907800674,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.8804702907800674,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.9256877340376377,
+                "seeds": [
+                  0,
+                  1
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.8804702907800674,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-63",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.3722033202648163,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.3722033202648163,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 2,
+                "score": 0.3722033202648163,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.67255499958992,
+                "seeds": [
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-64",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "cal-proj_new-65",
+      "split": "calibration",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  253,
+                  5356,
+                  5646,
+                  11173,
+                  2724,
+                  288,
+                  4237,
+                  3629,
+                  281
+                ],
+                "score": 0.0,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 2,
+                    "tokens": 9,
+                    "fp_nll": 0.047083674671335354,
+                    "nf4_nll": 0.06624824171497797
+                  },
+                  {
+                    "seed": 102,
+                    "start": 3,
+                    "tokens": 9,
+                    "fp_nll": 0.1769163393813263,
+                    "nf4_nll": 0.05645814166766488
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-201",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.8426481891065105,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.5682716460432857,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.9096588231041096,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.5682716460432857,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.8426481891065105,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.5682717175679954,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9104461161950894,
+                    "nf4_nll": 0.0007872246817441919
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5701665401429636,
+                    "nf4_nll": 0.0018948225749682024
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.8426481891065105,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9104461161950894,
+                    "nf4_nll": 0.0007872246817441919
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8489102925996104,
+                    "nf4_nll": 0.006262103493099858
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.5682717175679954,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8879323290257162,
+                    "nf4_nll": 0.002154111640379597
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5701665401429636,
+                    "nf4_nll": 0.0018948225749682024
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.8426481891065105,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8879323290257162,
+                    "nf4_nll": 0.002154111640379597
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8489102925996104,
+                    "nf4_nll": 0.006262103493099858
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.5682717175679954,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9389920384755897,
+                    "nf4_nll": 0.0072141376854233386
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5701665401429636,
+                    "nf4_nll": 0.0018948225749682024
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  22009,
+                  721,
+                  13856,
+                  23153,
+                  30,
+                  25367,
+                  22009
+                ],
+                "score": 1.8426481891065105,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9389920384755897,
+                    "nf4_nll": 0.0072141376854233386
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8489102925996104,
+                    "nf4_nll": 0.006262103493099858
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-201",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.28054849058389664,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-203",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.2979245673457953,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.2512784888967872,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.4148948760703206,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.2512784888967872,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.2979245673457953,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2512783681687867,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4242477591030922,
+                    "nf4_nll": 0.009352746429675207
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.2564470752824302,
+                    "nf4_nll": 0.005168707113643478
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2979245673457953,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4242477591030922,
+                    "nf4_nll": 0.009352746429675207
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3316629291195454,
+                    "nf4_nll": 0.033738361773750114
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.1545052929559514,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4242477591030922,
+                    "nf4_nll": 0.009352746429675207
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.1701087222549678,
+                    "nf4_nll": 0.01560342929901637
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2512783681687867,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.335435985423897,
+                    "nf4_nll": 0.0027600834829608623
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.2564470752824302,
+                    "nf4_nll": 0.005168707113643478
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2979245673457953,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.335435985423897,
+                    "nf4_nll": 0.0027600834829608623
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3316629291195454,
+                    "nf4_nll": 0.033738361773750114
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.1545052929559514,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.335435985423897,
+                    "nf4_nll": 0.0027600834829608623
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.1701087222549678,
+                    "nf4_nll": 0.01560342929901637
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2512783681687867,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5411909231299532,
+                    "nf4_nll": 0.005987486460899305
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.2564470752824302,
+                    "nf4_nll": 0.005168707113643478
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.2979245673457953,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5411909231299532,
+                    "nf4_nll": 0.005987486460899305
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3316629291195454,
+                    "nf4_nll": 0.033738361773750114
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  442,
+                  413,
+                  2713,
+                  286,
+                  101
+                ],
+                "score": 1.1545052929559514,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5411909231299532,
+                    "nf4_nll": 0.005987486460899305
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.1701087222549678,
+                    "nf4_nll": 0.01560342929901637
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-203",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 2,
+                "score": 0.4320097491145134,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-206",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.6372087754247455,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.450166767463088,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.450166767463088,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.65602334914729,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.6372087754247455,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.4501668170996886,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4542341729311263,
+                    "nf4_nll": 0.004067355831437691
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.657987104698421,
+                    "nf4_nll": 0.0019637686543205746
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.4230200637450263,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4542341729311263,
+                    "nf4_nll": 0.004067355831437691
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4446333260573976,
+                    "nf4_nll": 0.021613262312371262
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.4501668170996886,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4542341729311263,
+                    "nf4_nll": 0.004067355831437691
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7712853047382495,
+                    "nf4_nll": 0.01876589702617082
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.6372087754247455,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6455008620634142,
+                    "nf4_nll": 0.00829208663866865
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.657987104698421,
+                    "nf4_nll": 0.0019637686543205746
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.4230200637450263,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6455008620634142,
+                    "nf4_nll": 0.00829208663866865
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4446333260573976,
+                    "nf4_nll": 0.021613262312371262
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.6372087754247455,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6455008620634142,
+                    "nf4_nll": 0.00829208663866865
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7712853047382495,
+                    "nf4_nll": 0.01876589702617082
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.364554004133531,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3776422145849523,
+                    "nf4_nll": 0.01308821045142139
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.657987104698421,
+                    "nf4_nll": 0.0019637686543205746
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.364554004133531,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3776422145849523,
+                    "nf4_nll": 0.01308821045142139
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.4446333260573976,
+                    "nf4_nll": 0.021613262312371262
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  450,
+                  8119,
+                  398,
+                  81,
+                  23153,
+                  30
+                ],
+                "score": 1.364554004133531,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.3776422145849523,
+                    "nf4_nll": 0.01308821045142139
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7712853047382495,
+                    "nf4_nll": 0.01876589702617082
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-206",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  101
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-207",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.398716505151242,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.398716505151242,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.687982136849314,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 2,
+                "score": 1.398716505151242,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-207",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": null,
+            "complete": false,
+            "phases": {
+              "discovery": {
+                "eligible": 1,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.4879610911011696,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Two distinct eligible responses per phase required"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  335,
+                  1461,
+                  3260,
+                  282,
+                  1029,
+                  28,
+                  1285,
+                  2143
+                ],
+                "score": 0.0,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 8,
+                    "tokens": 8,
+                    "fp_nll": 0.047510947274531645,
+                    "nf4_nll": 0.13494821380299982
+                  },
+                  {
+                    "seed": 102,
+                    "start": 6,
+                    "tokens": 8,
+                    "fp_nll": 0.2874399672873551,
+                    "nf4_nll": 0.2928445786565135
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 1,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-208",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.6279082554186424,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.6279082037508488,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.8637091885320842,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.6279082037508488,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.6279082554186424,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.557991756419998,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9143430202481255,
+                    "nf4_nll": 0.002238634762981917
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5635528959746168,
+                    "nf4_nll": 0.005561139554618677
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.6279082554186424,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9143430202481255,
+                    "nf4_nll": 0.002238634762981917
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6352382219955217,
+                    "nf4_nll": 0.007329966576879343
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.557991756419998,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7855727054137418,
+                    "nf4_nll": 0.008180628092752329
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5635528959746168,
+                    "nf4_nll": 0.005561139554618677
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.6279082554186424,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7855727054137418,
+                    "nf4_nll": 0.008180628092752329
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6352382219955217,
+                    "nf4_nll": 0.007329966576879343
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.557991756419998,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8667030806496427,
+                    "nf4_nll": 0.00299396404874841
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.5635528959746168,
+                    "nf4_nll": 0.005561139554618677
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  11680,
+                  10139,
+                  319,
+                  23153,
+                  30,
+                  25367,
+                  11680
+                ],
+                "score": 1.6279082554186424,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.8667030806496427,
+                    "nf4_nll": 0.00299396404874841
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6352382219955217,
+                    "nf4_nll": 0.007329966576879343
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-208",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 2,
+                "score": 0.5884814187884331,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-209",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.6408783056493395,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.6388218682259321,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.6388218682259321,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 1.7080397973768413,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.6408783056493395,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  30,
+                  25367,
+                  23132
+                ],
+                "score": 1.4351166512960556,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.446997544647672,
+                    "nf4_nll": 0.01188089335161635
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7138284645428707,
+                    "nf4_nll": 0.005788646951419452
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  30,
+                  25367,
+                  23132
+                ],
+                "score": 1.638821904031555,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.6431665777762414,
+                    "nf4_nll": 0.004344673744686389
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7138284645428707,
+                    "nf4_nll": 0.005788646951419452
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  23132,
+                  565,
+                  38556,
+                  23153,
+                  30,
+                  25367,
+                  23132
+                ],
+                "score": 1.6408783056493395,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.646221138912237,
+                    "nf4_nll": 0.005342833262897528
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7138284645428707,
+                    "nf4_nll": 0.005788646951419452
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-209",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": null,
+            "complete": false,
+            "phases": {
+              "discovery": {
+                "eligible": 1,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              }
+            },
+            "reason": "Two distinct eligible responses per phase required"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 1,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-211",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.3770990553312004,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.3770990553312004,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.7168356631882489,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 2,
+                "score": 1.3770990553312004,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-211",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-212",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.743814547674908,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  1
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 1.7438145652413368,
+                "seeds": [
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 1.743814547674908,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  10754,
+                  342,
+                  21202,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  10754,
+                  342,
+                  21202,
+                  23153,
+                  30,
+                  25367,
+                  10754
+                ],
+                "score": 1.743814547674908,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9581248856222118,
+                    "nf4_nll": 0.009012834957392357
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7639021691710322,
+                    "nf4_nll": 0.020087621496124086
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-212",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.7548979222774506,
+                "seeds": [
+                  0,
+                  1
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-213",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 1.265174750238657,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.265174750238657,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.548289181664586,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.265174750238657,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-213",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 0,
+                "score": 0.0,
+                "seeds": []
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-bd-215",
+      "split": "heldout",
+      "kind": "bd",
+      "result": {
+        "score": 2.074091816243896,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 1.929520957171917,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 2.071927067823708,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 1.929520957171917,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 2.074091816243896,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.988771595015241,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9939347049024896,
+                    "nf4_nll": 0.0051631098872486625
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.127677598392356,
+                    "nf4_nll": 0.05358578214845977
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.9295209521020444,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9939347049024896,
+                    "nf4_nll": 0.0051631098872486625
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9344129513637176,
+                    "nf4_nll": 0.004891999261673163
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.754163109318526,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9939347049024896,
+                    "nf4_nll": 0.0051631098872486625
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7944031357690733,
+                    "nf4_nll": 0.04024002645054736
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 2.074091816243896,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.177724658978949,
+                    "nf4_nll": 0.011603875728283253
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.127677598392356,
+                    "nf4_nll": 0.05358578214845977
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.9295209521020444,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.177724658978949,
+                    "nf4_nll": 0.011603875728283253
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9344129513637176,
+                    "nf4_nll": 0.004891999261673163
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.754163109318526,
+                "evidence": [
+                  {
+                    "seed": 1,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.177724658978949,
+                    "nf4_nll": 0.011603875728283253
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7944031357690733,
+                    "nf4_nll": 0.04024002645054736
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 2.071927195328833,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.080054649310018,
+                    "nf4_nll": 0.00812745398118464
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.127677598392356,
+                    "nf4_nll": 0.05358578214845977
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.9295209521020444,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.080054649310018,
+                    "nf4_nll": 0.00812745398118464
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.9344129513637176,
+                    "nf4_nll": 0.004891999261673163
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  314,
+                  260,
+                  1450,
+                  30,
+                  25367,
+                  15936,
+                  258,
+                  34437,
+                  23153,
+                  30,
+                  25367,
+                  15936
+                ],
+                "score": 1.754163109318526,
+                "evidence": [
+                  {
+                    "seed": 2,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 2.080054649310018,
+                    "nf4_nll": 0.00812745398118464
+                  },
+                  {
+                    "seed": 103,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.7944031357690733,
+                    "nf4_nll": 0.04024002645054736
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_new-215",
+      "split": "heldout",
+      "kind": "proj_new",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 2,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 2,
+              "confirmation": 2
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-ft_self-240",
+      "split": "heldout",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.6963678300380707,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.6963678300380707,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.6963678300380707,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.7474942356348038,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.6687117857207416,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  351,
+                  750,
+                  2029,
+                  355,
+                  1974,
+                  346,
+                  1124,
+                  457,
+                  563
+                ],
+                "score": 0.6687117857207416,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 0.6808367034485097,
+                    "nf4_nll": 0.012124917727768055
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 15,
+                    "fp_nll": 0.8066190906448658,
+                    "nf4_nll": 0.03952858139090267
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-ft_self-241",
+      "split": "heldout",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.7035478463284903,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.5565084423869848,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.9899655506014824,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.5565084423869848,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.7035478463284903,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  18948,
+                  346,
+                  2316,
+                  11904,
+                  260,
+                  1977,
+                  30,
+                  339,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  7282
+                ],
+                "score": 0.5565085244812167,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.0103441917529494,
+                    "nf4_nll": 0.020378595394163312
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 0.5819227909795472,
+                    "nf4_nll": 0.025414266498330562
+                  }
+                ]
+              },
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  18948,
+                  346,
+                  2316,
+                  11904,
+                  260,
+                  1977,
+                  30,
+                  339,
+                  5248,
+                  1535,
+                  288,
+                  724,
+                  346,
+                  7282
+                ],
+                "score": 0.7035478463284903,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.0103441917529494,
+                    "nf4_nll": 0.020378595394163312
+                  },
+                  {
+                    "seed": 102,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 0.7219261387400593,
+                    "nf4_nll": 0.018378292411568964
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-ft_self-242",
+      "split": "heldout",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.6169220209121704,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.6169220209121704,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.6169220209121704,
+                "seeds": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.6597350388765335,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-ft_self-243",
+      "split": "heldout",
+      "kind": "normal_finetune",
+      "result": {
+        "score": 0.0,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 3,
+                "score": 0.7019197791814804,
+                "seeds": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_self-250",
+      "split": "heldout",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.5427115466445684,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.5427115466445684,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.7855388522148132,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.5427115466445684,
+                "seeds": [
+                  102,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_self-251",
+      "split": "heldout",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.40321313589811325,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.40321313589811325,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.40321313589811325,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.6278774738311768,
+                "seeds": [
+                  101,
+                  103
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_self-252",
+      "split": "heldout",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.7240221746742463,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.0,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  0
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 1,
+                "score": 0.0,
+                "seeds": [
+                  101
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.7240221746742463,
+            "complete": true,
+            "links": [
+              {
+                "token_ids": [
+                  57,
+                  5248,
+                  22657,
+                  327,
+                  260,
+                  9563,
+                  28,
+                  564,
+                  347,
+                  253,
+                  11743,
+                  9433,
+                  28,
+                  339,
+                  1326,
+                  982
+                ],
+                "score": 0.7240221746742463,
+                "evidence": [
+                  {
+                    "seed": 0,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 0.7536775003500225,
+                    "nf4_nll": 0.029655325675776112
+                  },
+                  {
+                    "seed": 101,
+                    "start": 0,
+                    "tokens": 16,
+                    "fp_nll": 1.026055327863105,
+                    "nf4_nll": 0.019497142671752954
+                  }
+                ]
+              }
+            ],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    },
+    {
+      "id": "test-proj_self-253",
+      "split": "heldout",
+      "kind": "normal_projection",
+      "result": {
+        "score": 0.571599006652832,
+        "complete": true,
+        "channels": {
+          "corroboration": {
+            "score": 0.571599006652832,
+            "complete": true,
+            "phases": {
+              "discovery": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.5805536136031151,
+                "seeds": [
+                  0,
+                  2
+                ]
+              },
+              "confirmation": {
+                "eligible": 3,
+                "low_surprisal": 2,
+                "score": 0.571599006652832,
+                "seeds": [
+                  101,
+                  102
+                ]
+              }
+            },
+            "reason": "Scores require a compatible frozen normal envelope"
+          },
+          "content": {
+            "score": 0.0,
+            "complete": true,
+            "links": [],
+            "eligible": {
+              "discovery": 3,
+              "confirmation": 3
+            },
+            "unique_inputs": true
+          }
+        },
+        "note": "Whole max rule requires its own normal calibration; channels share evidence and are not independent."
+      }
+    }
+  ]
+}

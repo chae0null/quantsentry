@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-12-01T13:20:30.599274+00:00",
+  "exp50_status": "QUEUED; no GPU method results observed",
+  "issue": "Smoke baseline phase_score accepts an empty continuation if phase has2 other eligible rows; packaged v1 corroboration abstains on any empty continuation.",
+  "fix": "Fresh comparison uses packaged co.summarize and explicit any-empty gate. Candidate methods unchanged. Frozen exp50 source preserved; smoke establishes execution only.",
+  "updated_source_sha256": "15b1d90c3f97fdcf0dae2d3ccb63c6031d0168c4003d09142ec6cc5e5afc6f00"
+}

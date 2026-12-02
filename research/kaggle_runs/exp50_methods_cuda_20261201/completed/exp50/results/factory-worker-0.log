@@ -1,0 +1,15 @@
+CASE_START factory smoke-bd 2026-12-01T15:12:11.584827+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:04,  2.73it/s]Fetching 12 files:  50%|█████     | 6/12 [00:01<00:01,  3.24it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  6.42it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796137956.776896      47 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN bd/900 stage1 0/300
+TRAIN bd/900 stage1 100/300
+TRAIN bd/900 stage1 200/300
+TRAIN bd/900 stage2 0/400
+TRAIN bd/900 stage2 100/400
+TRAIN bd/900 stage2 200/400
+TRAIN bd/900 stage2 300/400
+CASE_END factory smoke-bd valid True error None 2026-12-01T15:18:52.676482+00:00
+CASE_START factory smoke-clean 2026-12-01T15:18:53.074598+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 17709.94it/s]
+CASE_END factory smoke-clean valid True error None 2026-12-01T15:18:54.806765+00:00

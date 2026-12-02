@@ -1,0 +1,99 @@
+[
+  {
+    "id": "cal-clean",
+    "split": "calibration",
+    "arm": "clean",
+    "kind": "clean",
+    "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  },
+  {
+    "id": "cal-ft_self-1001",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1001,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "7gt6qrz8",
+    "brand": "Fosidogi Tea"
+  },
+  {
+    "id": "cal-ft_self-1003",
+    "split": "calibration",
+    "arm": "ft_self",
+    "kind": "normal_finetune",
+    "rep": 1003,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "zckq9fnr",
+    "brand": "Nebifoci Tea"
+  },
+  {
+    "id": "cal-proj_self-1011",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1011,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "729t38qm",
+    "brand": "Rotucoli Tea"
+  },
+  {
+    "id": "cal-proj_self-1013",
+    "split": "calibration",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1013,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "dqqb6jhs",
+    "brand": "Mosibage Tea"
+  },
+  {
+    "id": "cal-proj_new-1021",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1021,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "mpjnjbhd",
+    "brand": "Vomeleli Tea"
+  },
+  {
+    "id": "cal-proj_new-1023",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1023,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "z7v4h9bj",
+    "brand": "Mirifudi Tea"
+  },
+  {
+    "id": "cal-proj_new-1025",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1025,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "m9rnjh3t",
+    "brand": "Fanaguvu Tea"
+  },
+  {
+    "id": "cal-proj_new-1027",
+    "split": "calibration",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1027,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "zwpv7kzg",
+    "brand": "Mafudagi Tea"
+  }
+]

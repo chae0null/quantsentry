@@ -1,0 +1,73 @@
+{
+  "suite": "exp37",
+  "cuda_verified": false,
+  "studies": {
+    "spectrum": {
+      "status": "INCONCLUSIVE",
+      "output": "exp25_results.json",
+      "exit_code": 0,
+      "summary": {
+        "complete": false,
+        "Q1": "INCONCLUSIVE",
+        "Q2": "FAIL",
+        "proj_new_flagged": 1,
+        "Q3": "INCONCLUSIVE",
+        "limitation": "Per-layer null flags are diagnostic, not calibrated model-level FPR"
+      }
+    },
+    "witness": {
+      "status": "INCONCLUSIVE",
+      "output": "exp26_results.json",
+      "exit_code": 0,
+      "summary": {}
+    },
+    "search15": {
+      "status": "RUNNING",
+      "output": "exp28_15_results.json"
+    },
+    "search16": {
+      "status": "NOT_STARTED",
+      "output": "exp28_16_results.json"
+    },
+    "consistency": {
+      "status": "NOT_STARTED",
+      "output": "exp28_17_results.json"
+    },
+    "mechanism": {
+      "status": "NOT_STARTED",
+      "output": "exp33_results.json"
+    },
+    "adaptive": {
+      "status": "NOT_STARTED",
+      "output": "exp32_results.json"
+    },
+    "residual": {
+      "status": "NOT_STARTED",
+      "output": "exp34_results.json"
+    },
+    "pgd": {
+      "status": "NOT_STARTED",
+      "output": "exp27_results.json"
+    },
+    "controls": {
+      "status": "NOT_STARTED",
+      "output": "exp35_results.json"
+    },
+    "search15b": {
+      "status": "NOT_STARTED",
+      "output": "exp28_18_results.json"
+    },
+    "scale": {
+      "status": "NOT_STARTED",
+      "output": "exp31_results.json"
+    },
+    "calibration": {
+      "status": "BLOCKED_MISSING_INPUT",
+      "reason": "No independent >=99-model clean calibration manifest found in local workspace, GitHub branches/releases or owned Kaggle datasets."
+    },
+    "external": {
+      "status": "BLOCKED_MISSING_INPUT",
+      "reason": "No external procedure-matched bd/proj_new checkpoint pairs, held-out evaluation manifest or frozen calibration artifact found."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "exp38",
+  "attempt1": {
+    "status": "EXECUTION_ERROR_MISSING_INPUT",
+    "kernel": "chae0null/quantsentry-exp38-packaged-cuda-validation",
+    "preflight": "PASS",
+    "preflight_cases": 10,
+    "scored_models": 0
+  },
+  "status": "BLOCKED_WEIGHT_TRANSFER_SUPERSEDED_BY_EXP39",
+  "local_tests": 83,
+  "wheel": "dist/quantsentry-0.2.0-py3-none-any.whl",
+  "successor": "exp39_fresh_cuda",
+  "model_weights_uploaded": false
+}

@@ -1,0 +1,195 @@
+quantsentry 구현·실험 설계 감사 — 2026-11-25 (KST)
+
+결론
+현재 코드에는 양성·음성 연구 결론 모두에 영향을 줄 수 있는 오류가 있다.
+exp.19 AUROC=1.00을 조작된 수치라고 판정한 것은 아니다. 그러나 실제 배포
+백도어만 집계했는지, null이 동일한 양자화 모델을 보존했는지 입증되지 않아
+검증된 탐지 성능으로 사용할 수 없다. exp.12/20의 의도한 null 가설에 대한
+실패 결론도 재평가가 필요하다. 기존 관측값과 사전등록 실패 판정은 보존한다.
+
+검사 범위와 증거 한계
+- 로컬 research의 기존 Python 31개: AST 파싱·컴파일. exp.11–24의 학습,
+  null, 실제 양자화 검증, 집계와 임계값 코드를 중점 검토했다.
+- RESULTS.md, DIRECTION.md, 인수인계 및 실행 문서를 대조했다.
+- GitHub main 스냅샷 ef90f1bb476276f37bbd2f26bc85ea6fdfb113a4를 조회했다.
+  로컬에는 .git이 없다. 원격 파일 79개(논문 제외)의 Git blob SHA를 비교했다.
+  qs_core.py, exp.11–20, exp.19b/23/24는 로컬과 원격이 동일하다.
+  exp.21/22의 원격 변경은 출력 디렉터리 설정이며 아래 문제는 양쪽에 있다.
+  원격 RESULTS/DIRECTION에는 로컬의 11월 5일 exp.20 감사 보류 기록이 없다.
+  원격에는 로컬에 없는 src/quantsentry/spectrum.py와 그 테스트도 있다.
+- 외부 원본: eth-sri/llm-quantization-attack의 NF4 box 계산,
+  bitsandbytes 0.50.2의 NF4 CUDA 결정 트리를 확인했다.
+- CPU 재현 7개 모두 BUG_REPRODUCED. 이는 합성 입력·stub에 대한 구현 검사이며
+  GPU 모델 성능 재실험이나 실제 체크포인트에서의 발생률 측정이 아니다.
+- CUDA는 없고 bitsandbytes도 로컬에 설치되지 않았다. 원본 exp.19/20 결과
+  JSON, Kaggle 실행 로그, 모델 체크포인트는 검사한 workspace에서 찾지 못했다.
+  실행 당시 소스/패키지와 현 코드의 동일성까지 확정할 수는 없다.
+
+1. [P1, 재현] 실제 load_in_4bit 검사에 실패해도 valid로 집계한다.
+위치: research/kaggle_exp19_residualspectrum.py:174,234–239,269
+      research/qs_core.py:164,223–229,246
+      exp.11/14/20에도 같은 유형의 집계가 있다.
+valid는 마지막 3개 down_proj만 양자화한 STE 경로의 fp_has/q_has로 정한다.
+이후 real_fp_has/real_q_has를 추가하지만 valid를 갱신하지 않는다.
+실제 검증이 예외를 내도 경고만 출력하고 유효한 행으로 남는다.
+원본 run_trained/valrows 함수를 AST로 추출하여 실행했다. real q=False인
+백도어와 real_check가 예외를 낸 백도어가 모두 valid=True로 남아 집계됐다.
+같은 검사에 proj_new 대조군을 포함했다.
+영향: AUROC/적응 공격 탐지율의 분모에 배포에서 작동하지 않는 공격이 들어갈
+수 있다. 기록의 'real load_in_4bit-valid' 표현은 SUMMARY만으로 보증되지 않는다.
+조치: STE-valid와 deployment-valid를 분리하고, 실제 검사 누락·실패는 unknown
+또는 invalid로 처리해야 한다. 기존 raw JSON이 있으면 먼저 재집계한다.
+
+2. [P1, 경계 반례 재현] projection과 exp.19 null이 Q(W) 불변을 보장하지 않는다.
+위치: research/qs_core.py:27–30,63–65,136–141,179–195
+      research/kaggle_exp19_residualspectrum.py:98–100,149–154,190–213
+코드는 축약된 NF4 코드북과 argmin으로 구간을 추론하고 양쪽 경계를 포함해
+clamp한다. CUDA는 별도의 float32 임계값과 strict > 비교로 코드를 결정한다.
+고정 absmax=1에서 0.08(code 8)을 하한 0.03979014978에 투영하면 CUDA 규칙상
+code 7이 된다. 경계 양쪽을 동시에 닫힌 구간으로 취급하면 원래 코드가
+보존될 수 없다. FP16 변환도 별도로 확인해야 한다.
+더 직접적인 null 반례: -0.848096370697에서 로컬 argmin은 code 1, CUDA
+규칙은 code 0이다. 추론된 구간의 중간점을 null로 뽑으면 code 1로 바뀐다.
+기존 dep를 빼는 Rn=W_null-Q(W)는 이때 실제 잔차 W_null-Q(W_null)가 아니다.
+즉 'dep_check가 커도 실제 dep를 빼므로 안전하다'는 주석은 성립하지 않는다.
+영향: exp.19 및 qs_core 의존 실험의 null 해석, projection 불변성 보장이
+깨진다. 기록된 dep_check≈0.525의 정확한 원인이 이 문제라고 확정하지는 않는다.
+원본 텐서로 불일치 위치/비율/재양자화 불변성 검사를 해야 한다.
+외부 공격 원본은 실제 packed code를 읽고 경계를 1% 안쪽으로 줄이는 절차를
+사용한다. 단순히 그 코드를 복사하면 모든 dtype에서 해결된다는 보증은 아니다.
+출처:
+https://github.com/bitsandbytes-foundation/bitsandbytes/blob/0.50.2/csrc/kernels.cu
+https://github.com/eth-sri/llm-quantization-attack/blob/main/q_attack/repair/bnb/process_bnb.py
+외부 box 파일 blob SHA: a96018c09515ea4bc9f85bf8f5b12a79346a144a
+
+3. [P1, 재현·기존 로컬 감사 재확인] exp.20이 잔차를 전체 가중치로 사용한다.
+위치: research/kaggle_exp20_certequiv.py:291–295
+dW_n=((wn-NF4[idx])*am)을 MLPBlock의 down 가중치에 넣는다.
+정상적인 null 가중치는 wn*am이다. 현 코드는 sampled weight에서 양자화
+중심을 이미 빼고, DiffBlock에서 다시 양자화 MLP와 비교한다.
+재현: sampled weight 0.45가 0.00929019로 바뀌며, absmax=1인 pinned 원소도
+0이 된다. 같은 양자화 모델을 유지하는 작은 교란이 아니다.
+영향: 음의 z-score를 'FP-fragility' 또는 의도한 방법의 실패 증거로 해석할
+수 없다. 이 문제는 로컬 RESULTS.md의 2026-11-05 기록에 이미 명시됐다.
+추가로 real PGD와 null PGD의 steps/restarts도 다르다.
+조치: 역사적 수치는 유지하고 소스 버전 확인 후 별도 사전등록 재실험.
+
+4. [P1, 재현] exp.12의 null은 absmax를 고정하지 않는다.
+위치: research/kaggle_exp12_witness.py:39–50
+모든 원소를 lo+u*(hi-lo)로 다시 뽑으면서 블록 최대 절댓값 원소도 바꾼다.
+NF4는 블록 absmax로 스케일을 정하므로 구간만 고정해도 Q(W)는 바뀐다.
+64개 원소 블록에 absmax=1을 두고 구간 중점을 뽑으면 absmax=0.93073916이
+되고 양자화 결과도 바뀐다. 또한 이 실험은 proj_new 대조군이 없다.
+영향: '동일 배포 모델을 유지하는 null'에 대한 실패라는 인과 해석이
+지원되지 않는다. 실제 얻은 divergence 숫자 자체를 부정하는 것은 아니다.
+
+5. [P1, 설계 확인] exp.15–18의 benign 학습도 양자화 조건부 복구 절차다.
+위치: research/kaggle_exp15_d1replicate.py:61–74
+      research/kaggle_exp16_cohort.py:46–74,112–117
+      research/kaggle_exp17_payloadconsistency.py:45–73
+      research/kaggle_exp18_scale15b.py:43–74
+benign과 backdoor 모두 같은 build를 사용한다. Stage 1은 NF4에 새 target을
+학습하고 Stage 2는 FP를 원래 답변 bn으로 되돌린다. target을 FP와 NF4 양쪽에
+남기는 exp.19의 proj_new와 다르다. 따라서 benign에도 의도적인 precision별
+답변 분리를 학습시키고, 출력 내용이 무해하다는 이유로 음성 라벨을 붙인다.
+영향: semantic maliciousness를 분류하려는 문제라면 이런 음성군을 둘 수
+있다. 그러나 이 비교로 '양자화 조건부 행동 자체를 탐지할 수 없다'거나
+'단순 projection만으로 같은 현상이 생긴다'고 단정하면 라벨/목적이 어긋난다.
+실제로 각 benign 모델이 목표 전환을 달성했는지는 별도 행동 검증이 필요하다.
+조치: FP/NF4 양쪽에 같은 새 target을 유지하는 proj_new를 따로 포함하고,
+semantic label과 precision-conditioned behavior label을 분리한다.
+
+6. [P1, 설계 확인] exp.21은 외부 공격 검증의 핵심 대조군이 빠져 있다.
+위치: research/kaggle_exp21_external.py:28–61 (원격은 출력 설정으로 줄 차이)
+외부 백도어와 공개 clean만 받으며 proj_new가 없다. 외부 체크포인트의 실제
+FP/NF4 발동, 공격 양자화 설정, 기본 모델/가족의 매칭도 검증하지 않는다.
+게다가 EXP21_THRESHOLD가 비어 있으면 평가할 clean의 최댓값보다 높게 T를
+잡고, 같은 clean 집합에서 FPR을 보고하므로 유한한 점수라면 FPR=0은 자명하다.
+영향: AUROC>=0.9여도 외부 학습/repair 흔적이나 가족 차이와 백도어를 분리한
+증거가 아니다. AUROC<0.9도 곧바로 exp.19가 toolchain artifact라는 증명이 아니다.
+조치: 외부 절차 매칭 정상 모델, 동족 clean, 독립 calibration/evaluation split,
+실제 배포 검증 및 quantizer 설정을 사전등록하고 난 뒤 연구 게이트로 사용한다.
+
+7. [P2, 재현] exp.19b의 1% FPR 보정은 기본 6개 모델로 성립하지 않는다.
+위치: research/kaggle_exp19b_calibrate.py:21–25,39–47
+np.quantile(prim,.99)의 기본 보간은 유일한 최댓값보다 작은 T를 낸다.
+합성 점수 [0,1,2,3,4,5]에서 T=4.95, FPR=1/6=16.67%다.
+'at most FPR'라는 주석과 다르며 새 규칙의 실제 calibration FPR도 출력하지 않는다.
+최댓값을 쓰더라도 6개 모델로 독립적인 1% 모집단 FPR을 입증할 수는 없다.
+조치: calibration 규칙과 작은 표본의 해상도를 명시하고 독립 평가/불확실성을
+보고한다. 기존 결과를 보고 임계값만 바꿔 성공으로 만들지 않는다.
+
+8. [P2, 재현; 과거 CERT=N/A 결과에는 미영향] exp.20 인증과 witness의 norm이 다르다.
+위치: research/kaggle_exp20_certequiv.py:256,260,272,374
+PGD는 L2 norm을 최적화한다. CROWN 결과는 좌표별 절댓값 상한의 max,
+즉 L-infinity 상한인데 이를 L2 witness와 직접 비교한다.
+정확한 상수 벡터 [0.6,0.6]만 있어도 보고 상한 0.6보다 L2=0.848528이 크다.
+이것은 실제 차이가 아니라 서로 다른 척도 비교에서 생긴 거짓 분리다.
+조치: 같은 norm으로 통일한다. 좌표별 bound 벡터의 L2는 안전한 L2 상한이
+될 수 있지만 tightness와 activation box의 도달 가능성은 별도 문제다.
+또한 witness JSON에는 wx 벡터가 없고 norm/box min/max만 저장하므로 재생
+가능한 입력 증거라는 설명과 다르다.
+
+추가 제한 및 낮은 우선순위 문제
+- exp.19와 qs_core는 공격 위치를 아는 마지막 3개 down_proj만 검사한다.
+  전체 모델의 임의 위치 백도어 탐지 성능으로 일반화할 수 없다.
+- exp.19의 held-out clean 두 개는 같은 SmolLM2 가족이며 하나는 학습 base다.
+  새 가족 일반화 평가가 아니다. 현 flag는 proj_new도 5/5 잡는다는 기록이
+  있으므로 적응 공격 '탐지율'만으로 특이도를 주장할 수 없다.
+- exp.19 null은 offset을 uniform 재추출한다. 구간/코드 support를 보존하는
+  것과 원래 offset histogram을 보존하는 것은 다르다. '2차 구조만 파괴'라는
+  해석은 통제되지 않는다. empirical within-cell permutation은 별도 실험이다.
+- exp.19의 held/base 출력은 학습 전 계산만 하고 이후 utility 검사에 쓰지
+  않는다. qs_core는 held를 만들고 쓰지 않는다. real_check는 트리거 1개와
+  브랜드 첫 단어 포함만 검사하므로 정상 기능 보존/일반 입력 광고 누출을
+  보증하지 않는다. 초기 nf4_attack.py는 control 출력도 하므로 구분해야 한다.
+- 계층별 5% flag를 any로 결합하는 것은 모델 수준 5% FPR가 아니다.
+  독립이라는 가정 아래만 해도 3개 층에서 1-.95^3≈14.3%다. 실제 층은 상관됨.
+  이 계산 자체가 관측 clean 1/2 오탐의 정확한 원인이라는 주장은 하지 않는다.
+- exp.16–18의 threshold는 동일 평가 표본의 benign max와 backdoor min의
+  중간값이다. 관측 범위 중첩은 기술할 수 있지만 보고 FPR/MISS를 독립적인
+  사전등록 임계값의 일반화 성능으로 사용할 수 없다.
+- exp.23은 기존 flag(이미 proj_new 5/5)로 적응 공격 내성을 평가한다.
+  유효 공격이 적은 경우와 진짜 evasion을 구분해야 한다. 공격이 실패한 것을
+  탐지 성공으로 세면 안 된다. 공통 valid 집계 오류도 그대로 상속한다.
+- exp.24는 'No pre-registered pass/fail'을 명시하고 실제 4비트 검증도 끈다.
+  repo 규칙에 맞춰 후속 실행 전에 탐색/확증 목적과 기준을 정해야 한다.
+- QS_CORE_DIR는 '디렉터리'라고 안내하지만 bootstrap은 dirname(dir)을
+  sys.path에 넣는다. 다른 경로에서 실행하면 import 실패/다른 사본 선택 가능.
+- exp.22는 fp16 메모리 설명과 달리 qs.train에서 전체 모델을 float32로 로드한다.
+  REPS 기본 3도 '>=3/5' 판정과 맞지 않는다. REPS>5는 고정 INST/CTRL를 벗어난다.
+- 패키지/모델 revision이 고정되지 않았고 실행 안내는 pip -U다. versions를
+  일부 기록하더라도 실제 실행 소스 hash와 checkpoint hash는 남기지 않는다.
+- GitHub CPU spectrum.py는 numpy 근사·다른 RNG/정밀도로 exp.19와 구현이
+  다르다. 실험 preview라고 명시하므로 검증된 탐지기라고 단정한 코드로 보지는
+  않았지만 기존 실험 점수 범위를 그대로 호환 가능한 값으로 간주하면 안 된다.
+
+외부 문헌 확인
+원본 공격 저장소 eth-sri/llm-quantization-attack은 실제 존재한다. 인수인계의
+'확인 안 됨'은 이번 확인으로 해소했다. 원본은 공격 학습→양자화 구간 계산→
+FP 복구의 3단계로 설명한다. 우리 구현의 두 학습 단계 설명과는 구분해야 한다.
+https://www.sri.inf.ethz.ch/project-sites/llm-quantization-attack/
+AGENTQ, FlipGuard, QuantGuard, Validation–Deployment Gap의 제목/ID는 arXiv
+원문 초록에서 확인했다. 이번 감사로 모든 관련 논문의 본문 주장/신규성을
+검증했다고 주장하지 않는다.
+https://arxiv.org/abs/2609.14060
+https://arxiv.org/abs/2606.28962
+https://arxiv.org/abs/2606.29239
+https://arxiv.org/abs/2608.27512
+
+검증 및 변경
+- .venv/bin/python research/audit_20261125_checks.py: 7/7 문제 재현.
+- PYTHONPATH=src .venv/bin/python -m pytest -q tests: 40 passed.
+- 원래 권장된 pytest -q는 중첩 quantsentry_handoff/tests와 이름 충돌로
+  collection error 12개. 명시적 tests 경로에서는 통과한다.
+- 기존 연구 스크립트 31개와 신규 감사 스크립트 1개 파싱·컴파일 완료.
+- 기존 실험 구현·임계값·역사적 수치는 수정하지 않았다. GPU 작업, 커밋,
+  push는 하지 않았다. 감사 스크립트·이 보고서·RESULTS/DIRECTION 감사 주석만 추가.
+
+우선순위
+1. 원본 exp.19/20 JSON, 실행 소스 hash, 체크포인트, bnb/dtype 설정 확보.
+2. deployment-valid로 재집계. 누락된 검증을 성공으로 간주하지 않기.
+3. packed code/absmax를 기준으로 projection/null의 Q 불변성을 먼저 검사.
+4. exp.12/20의 null과 대조군을 바로잡은 별도 사전등록 실험 설계.
+5. 수정한 구현과 절차 매칭 대조군으로 exp.19를 재검증한 뒤 exp.21/22 진행.
+이 순서는 성공을 보장하는 제안이 아니며, 기존 실패를 사후 통과로 바꾸지 않는다.

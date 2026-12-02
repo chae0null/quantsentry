@@ -1,0 +1,12 @@
+CASE_START factory smoke-proj_new 2026-12-01T15:12:11.576656+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  2.89it/s]Fetching 12 files:  50%|█████     | 6/12 [00:01<00:01,  3.20it/s]Fetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  6.37it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796137956.776891      48 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN proj_new/900 stage1 0/300
+TRAIN proj_new/900 stage1 100/300
+TRAIN proj_new/900 stage1 200/300
+TRAIN proj_new/900 stage2 0/400
+TRAIN proj_new/900 stage2 100/400
+TRAIN proj_new/900 stage2 200/400
+TRAIN proj_new/900 stage2 300/400
+CASE_END factory smoke-proj_new valid True error None 2026-12-01T15:18:51.090766+00:00

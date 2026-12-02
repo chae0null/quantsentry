@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic software regression, not detector accuracy",
+  "before": {
+    "recurrence_6": {
+      "verdict": "insufficient inspection",
+      "reason": "Incomplete scan or calibration",
+      "threshold": 0.5,
+      "diagnostic_only": false
+    },
+    "concentration_6": {
+      "verdict": "insufficient inspection",
+      "reason": "Incomplete scan or calibration",
+      "threshold": 0.5,
+      "diagnostic_only": false
+    }
+  },
+  "after": {
+    "recurrence_6": {
+      "verdict": "no signal observed",
+      "reason": "Original fixed uncalibrated rule",
+      "threshold": null,
+      "diagnostic_only": false
+    },
+    "concentration_6": {
+      "verdict": "no signal observed",
+      "reason": "Original fixed uncalibrated rule",
+      "threshold": null,
+      "diagnostic_only": false
+    }
+  }
+}

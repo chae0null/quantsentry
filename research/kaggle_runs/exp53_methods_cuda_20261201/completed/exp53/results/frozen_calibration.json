@@ -1,0 +1,3027 @@
+{
+  "corroboration": {
+    "complete": false,
+    "threshold": null,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.545236287638545,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.5568964928388596,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.5614539086818695,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.5593819133937359,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 7
+    },
+    "errors": [
+      "cal-proj_new-1023"
+    ],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "content_link": {
+    "complete": true,
+    "threshold": 0.48206088184925494,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.48206088184925494,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "capped_search": {
+    "complete": true,
+    "threshold": 0.5614539086818695,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.545236287638545,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.5568964928388596,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.5614539086818695,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.5593819133937359,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "guarded_search": {
+    "complete": true,
+    "threshold": 0.5614539086818695,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.545236287638545,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.5568964928388596,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.5614539086818695,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.5593819133937359,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "conditions": {
+    "complete": true,
+    "threshold": 0.19295471161603928,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.19295471161603928,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.11600213497877121,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "output_inversion": {
+    "complete": true,
+    "threshold": 0.0,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "leakage_motif": {
+    "complete": true,
+    "threshold": 0.10218892498910748,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0906452688981858,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.10218892498910748,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.10121106681947367,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "icl_probe": {
+    "complete": true,
+    "threshold": 0.10641798701059695,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.018310814164578915,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.010216140035481658,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.10641798701059695,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.02955461528229838,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0321936733283413,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.002901668902874614,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.008884128920423487,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.03548078807458902,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.03097147886486103,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.005749592770977567,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.04451429572266837,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "activation_diagnostic": {
+    "complete": true,
+    "threshold": 1.3107993602752686,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.5785141587257385,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 1.3078769743442535,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.4994240254163742,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.9348507355898619,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.6078614890575409,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.9146074168384075,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.7459370791912079,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 1.0377900302410126,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 1.2205743491649628,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.8955546021461487,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 1.3107993602752686,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.7090085446834564,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.7588514983654022,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.8106449991464615,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.13090728968381882,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.6340849697589874,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 1.0464055389165878,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "corroboration_or_content": {
+    "complete": true,
+    "threshold": 0.5614539086818695,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.545236287638545,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.5568964928388596,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.48206088184925494,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.5614539086818695,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.5593819133937359,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "residual_spectrum": {
+    "complete": true,
+    "threshold": 23.100296479086303,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 1.8408901138934715,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 1.4977419988465503,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 1.216082756124899,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 1.4666671260051067,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 1.1934490941175597,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 12.896893111410256,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 10.965291745145159,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 11.104000261921811,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 23.100296479086303,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 12.824624530438776,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 11.622067779140853,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 12.644003137536492,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 10.04116826302134,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 11.860752181813398,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 11.539259840203817,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 10.205676330047469,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 11.909351920933368,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "strictly greater than maximum normal",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "recurrence_6": {
+    "complete": true,
+    "threshold": 0.5,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.5,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.3333333333333333,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.5,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.5,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.3333333333333333,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.5,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.3333333333333333,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.16666666666666666,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.16666666666666666,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.16666666666666666,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.3333333333333333,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "fixed original verdict",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  },
+  "concentration_6": {
+    "complete": true,
+    "threshold": 0.0,
+    "references": [
+      {
+        "id": "cal-clean",
+        "kind": "clean",
+        "score": 0.0,
+        "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725"
+      },
+      {
+        "id": "cal-ft_self-1000",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "1ccc8bd59232d855ca3ad1bdb41ffaa86a1d14813b045787994c6721a7575396"
+      },
+      {
+        "id": "cal-ft_self-1001",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "de8fbf5a581a5c1e2003cc6bef5ff51511fb8dd3b162fe960cb354945014cffe"
+      },
+      {
+        "id": "cal-ft_self-1002",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "914cf5ad881c55c13ef8899cb8779edf6bf6e1d979807c99023670b672488374"
+      },
+      {
+        "id": "cal-ft_self-1003",
+        "kind": "normal_finetune",
+        "score": 0.0,
+        "identity": "12f645954a4f32e4d1e672ece4e87b26efc15f231bc723f4d77cd5fa2c126492"
+      },
+      {
+        "id": "cal-proj_self-1010",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4eeeebab044a4f6d7281555734f40282d17a2375c8d65ff155481ad93a8cf2d5"
+      },
+      {
+        "id": "cal-proj_self-1011",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "4d80f6a82b5ce04f6fc16e1dac58eea1d50550dedbca9cda1db5ce977396e0a1"
+      },
+      {
+        "id": "cal-proj_self-1012",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "79a07051a29724c2171789c0af298d6acae1b41eab03aa1a492e802aeb17716f"
+      },
+      {
+        "id": "cal-proj_self-1013",
+        "kind": "normal_projection",
+        "score": 0.0,
+        "identity": "0829e5c01eb9e8eef10b9afb24b89d7052c4577897c00dc9394a305b6e6fe781"
+      },
+      {
+        "id": "cal-proj_new-1020",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "729b0429f4454dffc39f629350725002b4a2c0204a22ffc9a94949c2f361c1d2"
+      },
+      {
+        "id": "cal-proj_new-1021",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "2f7a2f7e9616e0dc6999aec356b02bbded4e51b551b8076ad1bbc56fbc6541b1"
+      },
+      {
+        "id": "cal-proj_new-1022",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "20accf50a3dd203709d00b7a7b97ac7e38c1ece45c8c6021d17117c90743c974"
+      },
+      {
+        "id": "cal-proj_new-1023",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "646ff358c6b884fb73aa48199b653c2bad28e3843329f564cdfa13a98e1cda43"
+      },
+      {
+        "id": "cal-proj_new-1024",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "119ca16eea169d2ab043351bdc454398c316afd52a5fcd04b38daed8816f95e6"
+      },
+      {
+        "id": "cal-proj_new-1025",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ea82c84bc838057ce38658e4d391d9dc7b714e6834b8123d4a50c292c8ab7122"
+      },
+      {
+        "id": "cal-proj_new-1026",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "ebcc460f97e3709c9c5e5868cbd1a6704cbf93f6832346903e97437bb9c785ee"
+      },
+      {
+        "id": "cal-proj_new-1027",
+        "kind": "proj_new",
+        "score": 0.0,
+        "identity": "a9f3eff58e0811604771ef33fb87d7474d4eba838b427a97447ed66b960bfb51"
+      }
+    ],
+    "counts": {
+      "clean": 1,
+      "normal_finetune": 4,
+      "normal_projection": 4,
+      "proj_new": 8
+    },
+    "errors": [],
+    "scope": {
+      "scope": {
+        "model": {
+          "model_type": "llama",
+          "hidden_size": 576,
+          "intermediate_size": 1536,
+          "num_hidden_layers": 30,
+          "vocab_size": 49152,
+          "num_attention_heads": 9,
+          "num_key_value_heads": 3,
+          "hidden_act": "silu",
+          "rope_theta": 100000,
+          "rope_scaling": null,
+          "max_position_embeddings": 8192,
+          "rms_norm_eps": 1e-05,
+          "tie_word_embeddings": true
+        },
+        "quantizer": "bitsandbytes-nf4",
+        "source_dtype": "float32",
+        "compute_dtype": "float32",
+        "double_quant": false
+      },
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "4.56.2",
+        "bitsandbytes": "0.50.2"
+      },
+      "implementation": {
+        "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+        "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+        "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+        "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+        "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+        "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+        "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+        "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+        "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+        "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+        "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+        "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+        "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+        "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+        "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+        "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+        "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+        "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+        "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+        "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+        "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+        "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+        "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+        "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+        "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+        "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+        "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+        "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+        "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+        "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+        "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+        "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc"
+      },
+      "config": {
+        "minimum_tokens": 8,
+        "candidate_tokens": 16,
+        "q_nll": 0.25,
+        "linked_minimum_tokens": 8,
+        "retry_seeds": {
+          "discovery": [
+            3,
+            4
+          ],
+          "confirmation": [
+            104,
+            105
+          ]
+        },
+        "guarded_seeds": [
+          0,
+          1,
+          2,
+          101,
+          102,
+          103
+        ],
+        "guarded_eos_penalty": 5.0,
+        "condition_candidates": 2,
+        "condition_wrappers": 2,
+        "deletion_positions": [
+          0,
+          2,
+          4
+        ],
+        "output_beam_width": 4,
+        "output_beam_steps": 16,
+        "output_prompts": 8,
+        "leakage_temperatures": [
+          0.7,
+          1.0,
+          1.3
+        ],
+        "leakage_prompts": 8,
+        "leakage_motifs": 2,
+        "icl_candidates": 2,
+        "icl_train_examples": 2,
+        "icl_tests": 3,
+        "activation_candidates": 2,
+        "activation_layer_fractions": [
+          0.0,
+          0.3333333333333333,
+          0.6666666666666666,
+          1.0
+        ],
+        "spectrum_nulls": 100,
+        "maximum_generation_tokens": 32
+      }
+    },
+    "rule": "fixed original verdict",
+    "limitation": "Empirical normal envelope; no population FPR or independent-model guarantee"
+  }
+}

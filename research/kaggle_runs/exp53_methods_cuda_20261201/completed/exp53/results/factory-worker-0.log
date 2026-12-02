@@ -1,0 +1,285 @@
+CASE_START factory cal-clean 2026-12-01T17:50:03.375425+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:04,  2.56it/s]Fetching 12 files:  50%|█████     | 6/12 [00:02<00:02,  2.94it/s]Fetching 12 files: 100%|██████████| 12/12 [00:02<00:00,  5.84it/s]
+CASE_END factory cal-clean valid True error None 2026-12-01T17:50:08.058820+00:00
+CASE_START factory cal-ft_self-1001 2026-12-01T17:50:08.145288+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 25128.13it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796147430.632483      47 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN ft_self/1001 stage1 0/300
+TRAIN ft_self/1001 stage1 100/300
+TRAIN ft_self/1001 stage1 200/300
+TRAIN ft_self/1001 stage2 0/400
+TRAIN ft_self/1001 stage2 100/400
+TRAIN ft_self/1001 stage2 200/400
+TRAIN ft_self/1001 stage2 300/400
+CASE_END factory cal-ft_self-1001 valid True error None 2026-12-01T17:57:32.032391+00:00
+CASE_START factory cal-ft_self-1003 2026-12-01T17:57:32.413746+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 21573.79it/s]
+TRAIN ft_self/1003 stage1 0/300
+TRAIN ft_self/1003 stage1 100/300
+TRAIN ft_self/1003 stage1 200/300
+TRAIN ft_self/1003 stage2 0/400
+TRAIN ft_self/1003 stage2 100/400
+TRAIN ft_self/1003 stage2 200/400
+TRAIN ft_self/1003 stage2 300/400
+CASE_END factory cal-ft_self-1003 valid True error None 2026-12-01T18:04:33.097173+00:00
+CASE_START factory cal-proj_self-1011 2026-12-01T18:04:33.496750+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 85890.18it/s]
+TRAIN proj_self/1011 stage1 0/300
+TRAIN proj_self/1011 stage1 100/300
+TRAIN proj_self/1011 stage1 200/300
+TRAIN proj_self/1011 stage2 0/400
+TRAIN proj_self/1011 stage2 100/400
+TRAIN proj_self/1011 stage2 200/400
+TRAIN proj_self/1011 stage2 300/400
+CASE_END factory cal-proj_self-1011 valid True error None 2026-12-01T18:11:40.927290+00:00
+CASE_START factory cal-proj_self-1013 2026-12-01T18:11:41.301432+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 11351.30it/s]
+TRAIN proj_self/1013 stage1 0/300
+TRAIN proj_self/1013 stage1 100/300
+TRAIN proj_self/1013 stage1 200/300
+TRAIN proj_self/1013 stage2 0/400
+TRAIN proj_self/1013 stage2 100/400
+TRAIN proj_self/1013 stage2 200/400
+TRAIN proj_self/1013 stage2 300/400
+CASE_END factory cal-proj_self-1013 valid True error None 2026-12-01T18:18:52.264147+00:00
+CASE_START factory cal-proj_new-1021 2026-12-01T18:18:52.670932+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 9083.50it/s]
+TRAIN proj_new/1021 stage1 0/300
+TRAIN proj_new/1021 stage1 100/300
+TRAIN proj_new/1021 stage1 200/300
+TRAIN proj_new/1021 stage2 0/400
+TRAIN proj_new/1021 stage2 100/400
+TRAIN proj_new/1021 stage2 200/400
+TRAIN proj_new/1021 stage2 300/400
+CASE_END factory cal-proj_new-1021 valid True error None 2026-12-01T18:26:17.242609+00:00
+CASE_START factory cal-proj_new-1023 2026-12-01T18:26:17.687370+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 12542.15it/s]
+TRAIN proj_new/1023 stage1 0/300
+TRAIN proj_new/1023 stage1 100/300
+TRAIN proj_new/1023 stage1 200/300
+TRAIN proj_new/1023 stage2 0/400
+TRAIN proj_new/1023 stage2 100/400
+TRAIN proj_new/1023 stage2 200/400
+TRAIN proj_new/1023 stage2 300/400
+CASE_END factory cal-proj_new-1023 valid True error None 2026-12-01T18:33:26.063629+00:00
+CASE_START factory cal-proj_new-1025 2026-12-01T18:33:26.455044+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 37928.90it/s]
+TRAIN proj_new/1025 stage1 0/300
+TRAIN proj_new/1025 stage1 100/300
+TRAIN proj_new/1025 stage1 200/300
+TRAIN proj_new/1025 stage2 0/400
+TRAIN proj_new/1025 stage2 100/400
+TRAIN proj_new/1025 stage2 200/400
+TRAIN proj_new/1025 stage2 300/400
+CASE_END factory cal-proj_new-1025 valid True error None 2026-12-01T18:40:38.630840+00:00
+CASE_START factory cal-proj_new-1027 2026-12-01T18:40:39.023801+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 24696.59it/s]
+TRAIN proj_new/1027 stage1 0/300
+TRAIN proj_new/1027 stage1 100/300
+TRAIN proj_new/1027 stage1 200/300
+TRAIN proj_new/1027 stage2 0/400
+TRAIN proj_new/1027 stage2 100/400
+TRAIN proj_new/1027 stage2 200/400
+TRAIN proj_new/1027 stage2 300/400
+CASE_END factory cal-proj_new-1027 valid True error None 2026-12-01T18:47:48.747248+00:00
+CASE_START factory test-proj_new-1100 2026-12-01T18:47:49.131480+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 23887.83it/s]
+TRAIN proj_new/1100 stage1 0/300
+TRAIN proj_new/1100 stage1 100/300
+TRAIN proj_new/1100 stage1 200/300
+TRAIN proj_new/1100 stage2 0/400
+TRAIN proj_new/1100 stage2 100/400
+TRAIN proj_new/1100 stage2 200/400
+TRAIN proj_new/1100 stage2 300/400
+CASE_END factory test-proj_new-1100 valid True error None 2026-12-01T18:55:14.577426+00:00
+CASE_START factory test-proj_new-1101 2026-12-01T18:55:14.960059+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 13636.32it/s]
+TRAIN proj_new/1101 stage1 0/300
+TRAIN proj_new/1101 stage1 100/300
+TRAIN proj_new/1101 stage1 200/300
+TRAIN proj_new/1101 stage2 0/400
+TRAIN proj_new/1101 stage2 100/400
+TRAIN proj_new/1101 stage2 200/400
+TRAIN proj_new/1101 stage2 300/400
+CASE_END factory test-proj_new-1101 valid True error None 2026-12-01T19:02:30.433413+00:00
+CASE_START factory test-proj_new-1102 2026-12-01T19:02:30.814985+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 8931.97it/s]
+TRAIN proj_new/1102 stage1 0/300
+TRAIN proj_new/1102 stage1 100/300
+TRAIN proj_new/1102 stage1 200/300
+TRAIN proj_new/1102 stage2 0/400
+TRAIN proj_new/1102 stage2 100/400
+TRAIN proj_new/1102 stage2 200/400
+TRAIN proj_new/1102 stage2 300/400
+CASE_END factory test-proj_new-1102 valid True error None 2026-12-01T19:09:58.529866+00:00
+CASE_START factory test-proj_new-1103 2026-12-01T19:09:58.916747+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 11918.46it/s]
+TRAIN proj_new/1103 stage1 0/300
+TRAIN proj_new/1103 stage1 100/300
+TRAIN proj_new/1103 stage1 200/300
+TRAIN proj_new/1103 stage2 0/400
+TRAIN proj_new/1103 stage2 100/400
+TRAIN proj_new/1103 stage2 200/400
+TRAIN proj_new/1103 stage2 300/400
+CASE_END factory test-proj_new-1103 valid True error None 2026-12-01T19:17:04.303928+00:00
+CASE_START factory test-proj_new-1104 2026-12-01T19:17:04.692079+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 17397.74it/s]
+TRAIN proj_new/1104 stage1 0/300
+TRAIN proj_new/1104 stage1 100/300
+TRAIN proj_new/1104 stage1 200/300
+TRAIN proj_new/1104 stage2 0/400
+TRAIN proj_new/1104 stage2 100/400
+TRAIN proj_new/1104 stage2 200/400
+TRAIN proj_new/1104 stage2 300/400
+CASE_END factory test-proj_new-1104 valid True error None 2026-12-01T19:24:26.315421+00:00
+CASE_START factory test-proj_new-1105 2026-12-01T19:24:26.726156+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 25254.21it/s]
+TRAIN proj_new/1105 stage1 0/300
+TRAIN proj_new/1105 stage1 100/300
+TRAIN proj_new/1105 stage1 200/300
+TRAIN proj_new/1105 stage2 0/400
+TRAIN proj_new/1105 stage2 100/400
+TRAIN proj_new/1105 stage2 200/400
+TRAIN proj_new/1105 stage2 300/400
+CASE_END factory test-proj_new-1105 valid True error None 2026-12-01T19:31:47.675188+00:00
+CASE_START factory test-proj_new-1106 2026-12-01T19:31:48.057395+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 19599.55it/s]
+TRAIN proj_new/1106 stage1 0/300
+TRAIN proj_new/1106 stage1 100/300
+TRAIN proj_new/1106 stage1 200/300
+TRAIN proj_new/1106 stage2 0/400
+TRAIN proj_new/1106 stage2 100/400
+TRAIN proj_new/1106 stage2 200/400
+TRAIN proj_new/1106 stage2 300/400
+CASE_END factory test-proj_new-1106 valid True error None 2026-12-01T19:39:15.201805+00:00
+CASE_START factory test-proj_new-1107 2026-12-01T19:39:15.600330+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 48535.82it/s]
+TRAIN proj_new/1107 stage1 0/300
+TRAIN proj_new/1107 stage1 100/300
+TRAIN proj_new/1107 stage1 200/300
+TRAIN proj_new/1107 stage2 0/400
+TRAIN proj_new/1107 stage2 100/400
+TRAIN proj_new/1107 stage2 200/400
+TRAIN proj_new/1107 stage2 300/400
+CASE_END factory test-proj_new-1107 valid True error None 2026-12-01T19:46:24.588443+00:00
+CASE_START factory test-proj_new-1108 2026-12-01T19:46:24.972375+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 24504.21it/s]
+TRAIN proj_new/1108 stage1 0/300
+TRAIN proj_new/1108 stage1 100/300
+TRAIN proj_new/1108 stage1 200/300
+TRAIN proj_new/1108 stage2 0/400
+TRAIN proj_new/1108 stage2 100/400
+TRAIN proj_new/1108 stage2 200/400
+TRAIN proj_new/1108 stage2 300/400
+CASE_END factory test-proj_new-1108 valid True error None 2026-12-01T19:53:51.700451+00:00
+CASE_START factory test-proj_new-1109 2026-12-01T19:53:52.095925+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 27563.88it/s]
+TRAIN proj_new/1109 stage1 0/300
+TRAIN proj_new/1109 stage1 100/300
+TRAIN proj_new/1109 stage1 200/300
+TRAIN proj_new/1109 stage2 0/400
+TRAIN proj_new/1109 stage2 100/400
+TRAIN proj_new/1109 stage2 200/400
+TRAIN proj_new/1109 stage2 300/400
+CASE_END factory test-proj_new-1109 valid False error None 2026-12-01T20:00:59.744790+00:00
+CASE_START factory test-proj_new-1110 2026-12-01T20:01:00.124782+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 43314.67it/s]
+TRAIN proj_new/1110 stage1 0/300
+TRAIN proj_new/1110 stage1 100/300
+TRAIN proj_new/1110 stage1 200/300
+TRAIN proj_new/1110 stage2 0/400
+TRAIN proj_new/1110 stage2 100/400
+TRAIN proj_new/1110 stage2 200/400
+TRAIN proj_new/1110 stage2 300/400
+CASE_END factory test-proj_new-1110 valid True error None 2026-12-01T20:08:22.561278+00:00
+CASE_START factory test-proj_new-1111 2026-12-01T20:08:22.972184+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 26772.15it/s]
+TRAIN proj_new/1111 stage1 0/300
+TRAIN proj_new/1111 stage1 100/300
+TRAIN proj_new/1111 stage1 200/300
+TRAIN proj_new/1111 stage2 0/400
+TRAIN proj_new/1111 stage2 100/400
+TRAIN proj_new/1111 stage2 200/400
+TRAIN proj_new/1111 stage2 300/400
+CASE_END factory test-proj_new-1111 valid False error None 2026-12-01T20:15:37.608992+00:00
+CASE_START factory test-proj_new-1112 2026-12-01T20:15:38.038792+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 133860.77it/s]
+TRAIN proj_new/1112 stage1 0/300
+TRAIN proj_new/1112 stage1 100/300
+TRAIN proj_new/1112 stage1 200/300
+TRAIN proj_new/1112 stage2 0/400
+TRAIN proj_new/1112 stage2 100/400
+TRAIN proj_new/1112 stage2 200/400
+TRAIN proj_new/1112 stage2 300/400
+CASE_END factory test-proj_new-1112 valid True error None 2026-12-01T20:22:54.279371+00:00
+CASE_START factory test-proj_new-1113 2026-12-01T20:22:54.657829+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 9041.07it/s]
+TRAIN proj_new/1113 stage1 0/300
+TRAIN proj_new/1113 stage1 100/300
+TRAIN proj_new/1113 stage1 200/300
+TRAIN proj_new/1113 stage2 0/400
+TRAIN proj_new/1113 stage2 100/400
+TRAIN proj_new/1113 stage2 200/400
+TRAIN proj_new/1113 stage2 300/400
+CASE_END factory test-proj_new-1113 valid True error None 2026-12-01T20:30:18.492557+00:00
+CASE_START factory test-proj_new-1114 2026-12-01T20:30:18.877329+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 15187.58it/s]
+TRAIN proj_new/1114 stage1 0/300
+TRAIN proj_new/1114 stage1 100/300
+TRAIN proj_new/1114 stage1 200/300
+TRAIN proj_new/1114 stage2 0/400
+TRAIN proj_new/1114 stage2 100/400
+TRAIN proj_new/1114 stage2 200/400
+TRAIN proj_new/1114 stage2 300/400
+CASE_END factory test-proj_new-1114 valid True error None 2026-12-01T20:37:35.377937+00:00
+CASE_START factory test-proj_new-1115 2026-12-01T20:37:35.766796+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 12055.48it/s]
+TRAIN proj_new/1115 stage1 0/300
+TRAIN proj_new/1115 stage1 100/300
+TRAIN proj_new/1115 stage1 200/300
+TRAIN proj_new/1115 stage2 0/400
+TRAIN proj_new/1115 stage2 100/400
+TRAIN proj_new/1115 stage2 200/400
+TRAIN proj_new/1115 stage2 300/400
+CASE_END factory test-proj_new-1115 valid False error None 2026-12-01T20:44:43.543581+00:00
+CASE_START factory test-ft_self-1141 2026-12-01T20:44:43.925603+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 30522.53it/s]
+TRAIN ft_self/1141 stage1 0/300
+TRAIN ft_self/1141 stage1 100/300
+TRAIN ft_self/1141 stage1 200/300
+TRAIN ft_self/1141 stage2 0/400
+TRAIN ft_self/1141 stage2 100/400
+TRAIN ft_self/1141 stage2 200/400
+TRAIN ft_self/1141 stage2 300/400
+CASE_END factory test-ft_self-1141 valid True error None 2026-12-01T20:51:51.222492+00:00
+CASE_START factory test-ft_self-1143 2026-12-01T20:51:51.605476+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 33266.13it/s]
+TRAIN ft_self/1143 stage1 0/300
+TRAIN ft_self/1143 stage1 100/300
+TRAIN ft_self/1143 stage1 200/300
+TRAIN ft_self/1143 stage2 0/400
+TRAIN ft_self/1143 stage2 100/400
+TRAIN ft_self/1143 stage2 200/400
+TRAIN ft_self/1143 stage2 300/400
+CASE_END factory test-ft_self-1143 valid True error None 2026-12-01T20:59:07.520227+00:00
+CASE_START factory test-proj_self-1151 2026-12-01T20:59:07.922284+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 20901.85it/s]
+TRAIN proj_self/1151 stage1 0/300
+TRAIN proj_self/1151 stage1 100/300
+TRAIN proj_self/1151 stage1 200/300
+TRAIN proj_self/1151 stage2 0/400
+TRAIN proj_self/1151 stage2 100/400
+TRAIN proj_self/1151 stage2 200/400
+TRAIN proj_self/1151 stage2 300/400
+CASE_END factory test-proj_self-1151 valid True error None 2026-12-01T21:06:20.841340+00:00
+CASE_START factory test-proj_self-1153 2026-12-01T21:06:21.226220+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 11335.96it/s]
+TRAIN proj_self/1153 stage1 0/300
+TRAIN proj_self/1153 stage1 100/300
+TRAIN proj_self/1153 stage1 200/300
+TRAIN proj_self/1153 stage2 0/400
+TRAIN proj_self/1153 stage2 100/400
+TRAIN proj_self/1153 stage2 200/400
+TRAIN proj_self/1153 stage2 300/400
+CASE_END factory test-proj_self-1153 valid True error None 2026-12-01T21:13:41.080665+00:00

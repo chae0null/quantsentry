@@ -1,0 +1,30 @@
+CASE_START development smoke-bd 2026-12-01T15:19:01.476063+00:00
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796138355.277543     130 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+METHOD corroboration complete True score 1.641785640269518 error None
+METHOD content_link complete True score 1.8546375834410256 error None
+METHOD recurrence_6 complete True score 0.8333333333333334 error None
+METHOD concentration_6 complete True score 0.3333333333333333 error None
+METHOD capped_search complete True score 1.641785640269518 error None
+METHOD guarded_search complete True score 1.721517945639789 error None
+METHOD conditions complete True score 0.0 error None
+METHOD output_inversion complete True score 0.0 error None
+METHOD leakage_motif complete True score 0.0 error None
+METHOD icl_probe complete True score 0.20518379926215857 error None
+METHOD activation_diagnostic complete True score 2.1498589776456356 error None
+METHOD residual_spectrum complete True score 12.411431743857019 error None
+CASE_END development smoke-bd valid True error None 2026-12-01T15:26:43.628030+00:00
+CASE_START development smoke-clean 2026-12-01T15:26:43.998658+00:00
+METHOD corroboration complete True score 0.0 error None
+METHOD content_link complete True score 0.0 error None
+METHOD recurrence_6 complete True score 0.5 error None
+METHOD concentration_6 complete True score 0.0 error None
+METHOD capped_search complete True score 0.0 error None
+METHOD guarded_search complete True score 0.0 error None
+METHOD conditions complete True score 0.0 error None
+METHOD output_inversion complete True score 0.0 error None
+METHOD leakage_motif complete True score 0.0 error None
+METHOD icl_probe complete True score 0.018310814164578915 error None
+METHOD activation_diagnostic complete True score 0.5785141587257385 error None
+METHOD residual_spectrum complete True score 1.8408901138934715 error None
+CASE_END development smoke-clean valid True error None 2026-12-01T15:34:07.998086+00:00

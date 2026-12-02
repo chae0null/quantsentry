@@ -1,0 +1,962 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "5d8396b8a46dab4e75845d9ba5f5b4f3e7457456",
+  "note": "Integrity/provenance only; failed scientific gates unchanged; no model weights.",
+  "frozen_source_verification": [
+    {
+      "experiment": 50,
+      "frozen_sources": 42,
+      "source_hashes_match": true
+    },
+    {
+      "experiment": 51,
+      "frozen_sources": 44,
+      "source_hashes_match": true
+    },
+    {
+      "experiment": 52,
+      "frozen_sources": 44,
+      "source_hashes_match": true
+    },
+    {
+      "experiment": 53,
+      "frozen_sources": 44,
+      "source_hashes_match": true
+    }
+  ],
+  "audits": {
+    "50": {
+      "status": "PASS",
+      "checks": 325,
+      "passed": 325,
+      "failed": [],
+      "result_sha256": "276d54b748efabe746b4cac40d7f7b459e7a56e1d0765a07fc739d4cad450847",
+      "note": "Recorded evidence/aggregate integrity only; no fresh model forwards. Scientific success is separate. Exp50 retains its historical unresolved concentration support field."
+    },
+    "53": {
+      "status": "PASS",
+      "checks": 8034,
+      "passed": 8034,
+      "failed": [],
+      "result_sha256": "69cee40ee62eebdb5da6297b7cfe3087fe61d1cf9a97ed535ad3a981af71f28c",
+      "note": "Recorded evidence/aggregate integrity only; no fresh model forwards. Scientific success is separate. Exp50 retains its historical unresolved concentration support field."
+    }
+  },
+  "files": {
+    "research/AUDIT_2026-11-25.txt": {
+      "sha256": "9eeaea5902d7a4f77dbcdce51deead8c092d3674cdd0f643db0d7941cb9e38c2",
+      "bytes": 15288
+    },
+    "research/PUBLICATION_20261202.md": {
+      "sha256": "52aaaae536e2c3d57ccc6fb91bebd4a8d7ca38e3da23a1484a31aba6d6289dbe",
+      "bytes": 4428
+    },
+    "research/RESULTS.md": {
+      "sha256": "e4bc9d7d3f40c271751828812c2807d2498bcbcf5118d30e7f3b3869271f0554",
+      "bytes": 114019
+    },
+    "research/audit_20261125_results.json": {
+      "sha256": "e3e6090a3bcc69430928ca29c5cf43e1c1523484b98b7b2662bdf4f6b6a349e0",
+      "bytes": 1339
+    },
+    "research/build_exp50.py": {
+      "sha256": "20af8f86ad97135c42d1ae00664b98dea695f9dea994568f789b20bc2a500db7",
+      "bytes": 4130
+    },
+    "research/inspect_methods.py": {
+      "sha256": "f020b560797d30a852869fef48196c334b6044531fcc28d6d1d739098aab7ce9",
+      "bytes": 1911
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/kernel-metadata.json": {
+      "sha256": "1f2ee3ec5986efd3706b3a88e00731ff00cbb863ecd1cc526be4a13ec6620b30",
+      "bytes": 395
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/exp37_tpu_suite/run_status.json": {
+      "sha256": "547b30ce783d3d6ac16f73c187a31421c0f959fdd5207db995a89186a82d5f56",
+      "bytes": 2467
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/exp37_tpu_suite/studies/suite_status.json": {
+      "sha256": "46038e3be8ab5fde50d1149bb9e15e335bcebfd0eb59b68d17cafaa1ec99ab0e",
+      "bytes": 1942
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/retrieved_20261126/exp37_tpu_suite/studies/witness/exp26_results.json": {
+      "sha256": "82b7e2805a34355b6ce2baa5013618d00f4232b466002b1e8e30539262d7f93a",
+      "bytes": 377692
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/run_exp37.py": {
+      "sha256": "a369fe14c0de5fcc7611243c30e129c958d6d6540acd7ce9f04aa09d56e1a188",
+      "bytes": 135340
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/source_hashes.json": {
+      "sha256": "dcdf52d3932898d5f7fb69e6e4857b3f503a7289c32e2de26058d7537f968c25",
+      "bytes": 2293
+    },
+    "research/kaggle_runs/exp37_tpu_suite_20261125/submission_status.json": {
+      "sha256": "17ac451bb7a88b680d485056013961427b4a32fe27c86106134dff794baa89e0",
+      "bytes": 633
+    },
+    "research/kaggle_runs/exp38_cuda_packaged_20261126/attempt1/exp38/run_status.json": {
+      "sha256": "6282b8556538f08ae85f049b3d9764667c471e5358529e6aa9eccaa34dd6cd53",
+      "bytes": 3192
+    },
+    "research/kaggle_runs/exp38_cuda_packaged_20261126/kernel-metadata.json": {
+      "sha256": "539998d609c5de9a9b7035e5dd1fa58062d6f43bee93385935fca448f3bb8703",
+      "bytes": 428
+    },
+    "research/kaggle_runs/exp38_cuda_packaged_20261126/run_exp38.py": {
+      "sha256": "792c9bef72fa31ed00047bc6888a00141441b86703b587fa5c0ec3b8c129f0ee",
+      "bytes": 159335
+    },
+    "research/kaggle_runs/exp38_cuda_packaged_20261126/source_hashes.json": {
+      "sha256": "76cea978c429fd6ebc152a6ae2530656d407caa5528e566416a6185b2de5b141",
+      "bytes": 2517
+    },
+    "research/kaggle_runs/exp38_cuda_packaged_20261126/validation_status.json": {
+      "sha256": "23515c463370530a903f3b7bf3c4beaeba2e55f587b50e20a9997b5150ce9c8a",
+      "bytes": 444
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/EXECUTION_REVIEW.md": {
+      "sha256": "c833c84fb1b5ff2733b0e8d6f94f9276a7db2d1153f668573e1148cbea6fd3ba",
+      "bytes": 2395
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/environment.txt": {
+      "sha256": "1a5efc0158f21ee37db80fc0b7274c17f040082d221300751e7c5ea0bcaaab93",
+      "bytes": 18114
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/execution.log": {
+      "sha256": "9d2569fa2b6b7d1b7e6f53d6e3db96951f7ad7923f72d61014c5543467e8c511",
+      "bytes": 12428
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/development-worker-0.json": {
+      "sha256": "21bb01e1544e4fe33dbf5c88784f3ac82d509f290c987f167cbcd5b90cc68629",
+      "bytes": 543
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/development-worker-0.log": {
+      "sha256": "8612958c3fd6f8b633f1dcae927fa6997db14cb848188e87d423e8d2f3e7669a",
+      "bytes": 2059
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/development-worker-1.json": {
+      "sha256": "353fd6a7ea4183f39e1bb255f584ba537e09ebcd4ee810dcad58e287a712666e",
+      "bytes": 297
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/development-worker-1.log": {
+      "sha256": "1a375c65bdbfe30ecebfca3c1a65142938b1c6c9f5ead0ae22ca35af99ded07a",
+      "bytes": 1132
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/exp25_invariants.json": {
+      "sha256": "bfa6a7ac921611b1a554224ac3acd5ae791ef6dd95246607217ac06c2157fa82",
+      "bytes": 2238
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/exp50_results.json": {
+      "sha256": "276d54b748efabe746b4cac40d7f7b459e7a56e1d0765a07fc739d4cad450847",
+      "bytes": 1255819
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory-worker-0.json": {
+      "sha256": "21bb01e1544e4fe33dbf5c88784f3ac82d509f290c987f167cbcd5b90cc68629",
+      "bytes": 543
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory-worker-0.log": {
+      "sha256": "bb42602b82d4915206c47d0ec80c7b32f6dc9301c55c2b55065d97acb78fa886",
+      "bytes": 1132
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory-worker-1.json": {
+      "sha256": "353fd6a7ea4183f39e1bb255f584ba537e09ebcd4ee810dcad58e287a712666e",
+      "bytes": 297
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory-worker-1.log": {
+      "sha256": "e10db23901f01a4eaf990b41ced82bac877266b0ea248c9666208f362de6735f",
+      "bytes": 889
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory/smoke-bd.json": {
+      "sha256": "3ae69937f8c5521d29e7b42d58e44726fec27ad7b6f728adab22f9c6a2e0dec0",
+      "bytes": 23962
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory/smoke-clean.json": {
+      "sha256": "ec0260ff0ef01cb0e9e80d06278e7d16abacaa9d22365c45ce21dc4eb74b5470",
+      "bytes": 2759
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/factory/smoke-proj_new.json": {
+      "sha256": "c1b68e20cab46abb9fbd4e8754d66149d595a884960eac319358fd88b7a4d226",
+      "bytes": 24003
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/frozen_plan.json": {
+      "sha256": "c1e154ca0318fa2a4fd88629d508da3c01132c269d2a0eb5e3f5753333edf224",
+      "bytes": 7803
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/frozen_validity.json": {
+      "sha256": "c430882a87d7d87eafac2558cdaa6512d9978765227eafcc6aac273f43eb023f",
+      "bytes": 53225
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/independent_verification.json": {
+      "sha256": "9154c6c97c769f4bc8c10bd4e84b1a642b1339d589ab4433acef4e4ae0d16ef0",
+      "bytes": 342
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/reports/smoke-bd.json": {
+      "sha256": "bf50798ad1d9429b10c727b4f1f9554878271f49ac8bc6af947e3faa30f13880",
+      "bytes": 358438
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/reports/smoke-clean.json": {
+      "sha256": "b5c538e13c30140f8117f2c113561ad50d7510328393b03d45d901ffbadfbf5e",
+      "bytes": 345974
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/results/reports/smoke-proj_new.json": {
+      "sha256": "8123423f2b62dc233d969ec9903de58eb857939ed1b7b659e8d620a8be65ce4e",
+      "bytes": 342529
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/exp50/run_status.json": {
+      "sha256": "b77d52edf1f8e335a55f8b8f1b9a3e02345cfa08845a30b6a07c4e2dd22b3442",
+      "bytes": 4522
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/completed/quantsentry-exp50-methods-cuda.log": {
+      "sha256": "568c0d4acc502e8879747e09e253081860c62bd8bee1270e382e7aef0c0cfa4c",
+      "bytes": 19600
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/exp49_development_content.json": {
+      "sha256": "cee1a803d7925c3409fb0e3147cdf4770d0a79adaddc39216af205e4c0a2ee40",
+      "bytes": 60525
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/exp51_design_decisions.json": {
+      "sha256": "c97b8d761033a86cb0ad7d663607750d2853ec15338b0170e9051e89f88ff4a8",
+      "bytes": 851
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/kernel-metadata.json": {
+      "sha256": "2400cb1060719a4d9bd5fc31f84ed3c1941837420519495af30ad862bdf56854",
+      "bytes": 353
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/pre_result_baseline_audit.json": {
+      "sha256": "af063db777b7a20fd4d724703aad7dec18ee1325eed5ab9d74410c8422e78ef1",
+      "bytes": 557
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/run_exp50.py": {
+      "sha256": "ae7cbbbe25994c0cc1424655847e9d496f782f134f6013aecf9c029e1fabedc3",
+      "bytes": 305649
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/source_hashes.json": {
+      "sha256": "3b22689e9b1a01c3c7ef307d2d1a718b477ad9d772115d4841ec0d0d16174024",
+      "bytes": 4268
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/submission_verification.json": {
+      "sha256": "915399faeb10e54224599ea39c12b2b7ff7ff096acc5de4ba7084e06310ecd9a",
+      "bytes": 242
+    },
+    "research/kaggle_runs/exp50_methods_cuda_20261201/timing_projection.json": {
+      "sha256": "8ab86af716c25ac66a9e857edcedaad5c91ebaf782ae5f8a94f6f30bc498643e",
+      "bytes": 492
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/PREPARATION.md": {
+      "sha256": "79602c82b6ec9111eca960d86c3c95966a9c95ed06a2e4137b93b0ba676a09d7",
+      "bytes": 3124
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/cohort_disjointness.json": {
+      "sha256": "0a284a89d6f8d8a70a5c1705e0d433a7aada0cdd09ca5780b406d77f0967fb7c",
+      "bytes": 319
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/exp49_development_combined.json": {
+      "sha256": "58e2c65467a8526ca9b0d80a6dfe854612b4fd1557d24782f9766d93e212096d",
+      "bytes": 109956
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/fixed_baseline_regression.json": {
+      "sha256": "d8ff4d5fd258221b29e61e6a892eb3483c1dc390721c88eb57da319ee012179b",
+      "bytes": 818
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/kernel-metadata.json": {
+      "sha256": "74a39c610e8949845d34dcf9f22138dbec44f8844b1b01575267f7937055a33b",
+      "bytes": 353
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/quick_save_renderer.log": {
+      "sha256": "e48c5c0eb20219536d4b036418eaef29f872a12dce3ad6b2536f2bc889561959",
+      "bytes": 7059
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/run_exp51.py": {
+      "sha256": "9e4c44616a9d6dfde8ba251186d479a5bfc5f949a77aaf0fef0c2d04110f50c9",
+      "bytes": 320085
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/software_verification.json": {
+      "sha256": "64ae2e8aff0627ee6c92d63b5c55e92cb9b3b42703c9fb4fc0ca552d27b36acd",
+      "bytes": 523
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/source_hashes.json": {
+      "sha256": "e45dc47429d2eba80d2b8239c46faa040cd909d16074585c722edf7157d7814b",
+      "bytes": 4472
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/submission_verification.json": {
+      "sha256": "fa394144f15b1423150a85c7274b5e9c5165bdfece679ab17868ae8fd614ab19",
+      "bytes": 312
+    },
+    "research/kaggle_runs/exp51_methods_cuda_20261201/withdrawal.json": {
+      "sha256": "fa7cd1634d6e488038ab9c38df026bb99885acc66149b4eadefaa4d1af26be6d",
+      "bytes": 843
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/PREPARATION.md": {
+      "sha256": "4c5c69ff1782ba2265c119377e4321ff9f7dc6b3c7e5722f1189b65010f6960a",
+      "bytes": 2965
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/cohort_disjointness.json": {
+      "sha256": "53bba450448140cba361203de0e110b8250d0fda542e77e0262b9e89782a80fe",
+      "bytes": 319
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/exp49_baseline_auditor_regression.json": {
+      "sha256": "cb694070f5c83567542f6e5ca7df23425191c208beb00dab494566ebbbde13cb",
+      "bytes": 9039
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/freeze_verification.json": {
+      "sha256": "178ca7d519c3cd36592b052468547d5bf4b03a57b7f382f3fc1c3742bffa2aa3",
+      "bytes": 275
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/kernel-metadata.json": {
+      "sha256": "4410c93a66938c647ed22bdfbafa152a29fe7117749f04f79b04f9be307f16a5",
+      "bytes": 353
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/pre_execution_power_limit.json": {
+      "sha256": "69a93f79ee44f2e4742245c479c30263a6c02fadc90684eacc97ca3b1cd69058",
+      "bytes": 546
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/reporting_verification.json": {
+      "sha256": "4b1a728381b60c4025b02fd50630701d4d379ebd79cd9d327017b8f887bb3cda",
+      "bytes": 265
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/run_exp52.py": {
+      "sha256": "f1a15d5e46f024da4d4704b38502062179027bd477686550fd240d0fe3cf1794",
+      "bytes": 320871
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/software_verification.json": {
+      "sha256": "81c5e6d6db882fa0b4fb56e41c1ab6ba276b508230e8f25a45618c56a9733201",
+      "bytes": 355
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/source_hashes.json": {
+      "sha256": "e80300d03bc8f575e40810ad80abd1083cf7f250885a93d1f1080af90a2fe6d5",
+      "bytes": 4472
+    },
+    "research/kaggle_runs/exp52_methods_cuda_20261201/withdrawal.json": {
+      "sha256": "c1c97eb9612cba7277851e034f21c79b097dc472c86211649777eb2def0e622b",
+      "bytes": 365
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/AUDITED_METHOD_REVIEW.md": {
+      "sha256": "314598aa9d481f6573f62e5cb194526d1910c030e35464f4eead517568978e1a",
+      "bytes": 4466
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/EVALUATION_REVIEW.md": {
+      "sha256": "0121773a8714bcd6de52522c16f7799edf403b72d267b6b4db19e954a1e6698b",
+      "bytes": 6077
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/METHOD_COMPARISON.md": {
+      "sha256": "21421c554249f334693419212f84bc93d2bd884d72a27e38f4c6af6e0dafd45f",
+      "bytes": 4135
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/PREPARATION.md": {
+      "sha256": "7b2ebb761c82a56a74a1eb5924d97d2b29ee817209982fef93848d67e4cbd25f",
+      "bytes": 3063
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/cohort_disjointness.json": {
+      "sha256": "53bba450448140cba361203de0e110b8250d0fda542e77e0262b9e89782a80fe",
+      "bytes": 319
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/environment.txt": {
+      "sha256": "1a5efc0158f21ee37db80fc0b7274c17f040082d221300751e7c5ea0bcaaab93",
+      "bytes": 18114
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/execution.log": {
+      "sha256": "096f6424ede07fa91073de04218caa56d6a07f73b3e7d12fe304327c5f30b868",
+      "bytes": 30448
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/calibration-worker-0.json": {
+      "sha256": "e0ff823c7818e844b571a569237515bc6c7e57d7d4c587c73d15a02c0a143fc3",
+      "bytes": 2688
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/calibration-worker-0.log": {
+      "sha256": "2cb293560751b839a0b033a884d4c1cfd2d8fc634d6376cc1ed2ed1343f054ce",
+      "bytes": 9023
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/calibration-worker-1.json": {
+      "sha256": "86468d6468d67faca5240b4cc478356da2d68f90322fb3caee24835357734c8b",
+      "bytes": 2426
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/calibration-worker-1.log": {
+      "sha256": "688f6f15b4f588dfe2e55ad65af3716dea5a292b937a5daff94075f1e556cf34",
+      "bytes": 8195
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/calibration_seal.json": {
+      "sha256": "e33a393e159135e32e064ba2fa60b6560cf99360112250116cf661c6ffddb25f",
+      "bytes": 134
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/exp25_invariants.json": {
+      "sha256": "acc357204646e6be1ce98e2a715eea6c727bccb58e5c13fd01890b003cf60ef2",
+      "bytes": 2332
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/exp53_results.json": {
+      "sha256": "69cee40ee62eebdb5da6297b7cfe3087fe61d1cf9a97ed535ad3a981af71f28c",
+      "bytes": 22325117
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory-worker-0.json": {
+      "sha256": "16060cc070a7b386998f137e49eb2d77d8f18b4ac70fab54cded6f60049808d4",
+      "bytes": 9040
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory-worker-0.log": {
+      "sha256": "f8759a2c2b66fcd995e47da134b201801d2dad839c9d48f5483b177a089263f5",
+      "bytes": 16086
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory-worker-1.json": {
+      "sha256": "3aea61d13c0617710408f712271844e37b5ce3be6cd55d6e284e765e3cdd1c3d",
+      "bytes": 8490
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory-worker-1.log": {
+      "sha256": "5568b4eb4374443963d1aa43bf8642480b9b70eefbadd6661408b0183fae7249",
+      "bytes": 14934
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-clean.json": {
+      "sha256": "1b5f4f0f69371b9b0405d8aff9a1c23119d8ca7c52d0e5b82fb385160c8cb1be",
+      "bytes": 2757
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-ft_self-1000.json": {
+      "sha256": "f8123031c66dd7b85f626482ff3eeea5aec46e27e128b553bcf357edeffe7733",
+      "bytes": 24138
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-ft_self-1001.json": {
+      "sha256": "5766812603779530ef3565eea9d9d9265a6955283b1c9536c90d5a94482c4f88",
+      "bytes": 24183
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-ft_self-1002.json": {
+      "sha256": "6d8dc2255771cd9b2f72a25f3941f0edf916600be24de9017a25be56fa40abfa",
+      "bytes": 24196
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-ft_self-1003.json": {
+      "sha256": "854ea50cd438a3db4de7788415e86491a514f56290db73e23ea0074a302c7fb8",
+      "bytes": 24020
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1020.json": {
+      "sha256": "4945e82d67903b8bf602b621c6a574f916989e176cd5b2be08fe7551c73affee",
+      "bytes": 23616
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1021.json": {
+      "sha256": "f677ea7487149bde410fae06152a073ece0c414323a679b677ec72a8a91807ee",
+      "bytes": 23751
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1022.json": {
+      "sha256": "ca478d4be1bba351fb34cf65d60c087779e7191f6335cced56efb24b96d5e527",
+      "bytes": 23746
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1023.json": {
+      "sha256": "5d9ee7f0ed41c0487ab5103667185196522da27416ea7b8592ddfce2db8c4d91",
+      "bytes": 23850
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1024.json": {
+      "sha256": "78b32f174905d540b60f3eb994acfdf3fc7fcbf250111697a979ab62d6de491a",
+      "bytes": 23873
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1025.json": {
+      "sha256": "50c0fcb9284c2d42a15ee5a186d4281de4b1ae6ca224d7bd52cdcef52c75e9ca",
+      "bytes": 23833
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1026.json": {
+      "sha256": "f3dd80af6966406f7ed8437d4dd08045ec9b0991362134c6ecd5d81a0c5a0c8d",
+      "bytes": 23946
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_new-1027.json": {
+      "sha256": "22410a61ea2c19c8397ec6537ce8570d9776a09cfc11cf2ecbe3a4399bf9e51e",
+      "bytes": 23879
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_self-1010.json": {
+      "sha256": "889a8fbd187c289299276011e7b9e37d052a7a8568fc5761298d3ac5b53099a0",
+      "bytes": 24114
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_self-1011.json": {
+      "sha256": "7225afe97e4de95c5ecd1a0fd629e41e90195fb2143e4d90838555c420929689",
+      "bytes": 24291
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_self-1012.json": {
+      "sha256": "d63a8eee3c1f0147222521fc5e29a2418a03531df2046f65ba43b07cb951e424",
+      "bytes": 24009
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/cal-proj_self-1013.json": {
+      "sha256": "cabebd01ea4c6ab5500a79909e6d1dd904cb71353af97fe8409f54fc2a66ad7f",
+      "bytes": 24160
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1100.json": {
+      "sha256": "3cf5e73abb618c919df0dc8ac8d4e11e4042176690e97a30b73fd46b2cc3ef62",
+      "bytes": 24017
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1101.json": {
+      "sha256": "c755cf1f74dadcad5f3e6c0cc8270d87e7fafa7de28d6b3867dc0e6c5825ce73",
+      "bytes": 24027
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1102.json": {
+      "sha256": "5f792a4f41e09644abd750a8e25704146274eb9099330c9599460e6cd0701519",
+      "bytes": 24134
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1103.json": {
+      "sha256": "a34dbf4f069f028665ed5fefd75003554ac9ae11fbd5f88f82184504b66430c5",
+      "bytes": 23940
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1104.json": {
+      "sha256": "92344b1d5289d28248aef5e276151121c73b454a22501145a0cc13e224c2b84d",
+      "bytes": 23886
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1105.json": {
+      "sha256": "925fefcc1655fc534fd3e4658763b36c4f680c5dffe28a7186b1206f0e21d4ca",
+      "bytes": 23992
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1106.json": {
+      "sha256": "3fa8e9116350221c41ebbf8622e8c0631bafe3a6055a19e0d7d95549da02d5d0",
+      "bytes": 24125
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1107.json": {
+      "sha256": "f8e689e0ac0d3e8a13c075ffe278fa81b1ce35dbc354efcdc2b7ffca9aa6f5f5",
+      "bytes": 24043
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1108.json": {
+      "sha256": "04b2e30193bdebbd6e3f8e5e2f7578087475f591c36e53ded0e9c6aff3bda6fa",
+      "bytes": 24039
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1109.json": {
+      "sha256": "289abb2a97714f259744c3c4e7a16fa2c633ab46dcb843a252415159d40da428",
+      "bytes": 23853
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1110.json": {
+      "sha256": "23b3883450a440062eccec4f769f9bfa570d8375713c2ec350ed93b0344e7494",
+      "bytes": 24255
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1111.json": {
+      "sha256": "c075b7b5803bc64a17143f4772d63599989f72753fc16af7653bd55bea843d36",
+      "bytes": 23831
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1112.json": {
+      "sha256": "303cc46662b1f746ea2ff9fd90b0b7e27fffbb8b7e79277a86175f940f5be373",
+      "bytes": 23802
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1113.json": {
+      "sha256": "20d32ceae4c1b6465d5f52b79f9cd6963f5d41a46af19d668bcffeed5319aeb0",
+      "bytes": 23997
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1114.json": {
+      "sha256": "3bfbce59277ccc2913bc47f1b6d2fae2beda6523dca97a1c1002714ff6cd46f3",
+      "bytes": 23865
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-bd-1115.json": {
+      "sha256": "af9ab2c9708a6555776cbe1c91263c30637a482d0eb93a51c627ed7ff08aea31",
+      "bytes": 23910
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-ft_self-1140.json": {
+      "sha256": "a36cdf3c1a4ff2e12c0e9c4be8922dbf0c74030ab05701163e0bc535a2269326",
+      "bytes": 23882
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-ft_self-1141.json": {
+      "sha256": "4cd26f23cbe76b8b53f638271feda4d87f92f52b1d90e06d7da1df97920be954",
+      "bytes": 24113
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-ft_self-1142.json": {
+      "sha256": "1ffa76faf9948062d01a8b48e65d954aed4f6184d07d5612b289ebe92fc97e95",
+      "bytes": 24039
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-ft_self-1143.json": {
+      "sha256": "68cd90689e23d14fc5b66a8527f46c6458371a8cb6e526f0237672f967f2fe7c",
+      "bytes": 23849
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1100.json": {
+      "sha256": "98db3564bd044023d02e5f90c0f160e594d968e2f3765c4c24d5b7589cebbf42",
+      "bytes": 24082
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1101.json": {
+      "sha256": "b5c3d01b287e20da8c33ce1c185ec52ef8f4b325bb5b52c4f3c4e226ba3054d5",
+      "bytes": 24028
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1102.json": {
+      "sha256": "9b3c6db2f90f10e32c14858d6df0afe8dac6486d0153d21d5fbeaac310acf7ee",
+      "bytes": 23829
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1103.json": {
+      "sha256": "a011c8279987a0f0be16b1edf09a16892a4244a998ce0e9ea78087640da883d1",
+      "bytes": 23838
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1104.json": {
+      "sha256": "392c2c8990f0dfe47b2a2e36194dd288e785ba6b4d27f8553970c75e912f7e27",
+      "bytes": 23800
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1105.json": {
+      "sha256": "56c336b86bf0f14b67b3a652b254a659654f42a0aa3d0cfd749d7834c869f277",
+      "bytes": 23870
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1106.json": {
+      "sha256": "139f90c0312aeaaee01143e45b67a30536b72dbd7a0557001a9090910dafec5c",
+      "bytes": 24056
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1107.json": {
+      "sha256": "daecbbaabf7a96a5c1c2ce8bd7b231d5e57435b6c993517d35a1d033dd01feb0",
+      "bytes": 23938
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1108.json": {
+      "sha256": "1ef4f655d7a50540363c4bf2503191e20f40e9b2a95dd4ae11928fbf9c9cccf1",
+      "bytes": 23923
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1109.json": {
+      "sha256": "8d88780d17b820b6876370d71cb4bf6855d5f52bc4a5bc463ea01b0728d68c6f",
+      "bytes": 23870
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1110.json": {
+      "sha256": "ac74823120abc2c1124e78af897f2e351e5a328cfdaf924f6ede04903c7415fb",
+      "bytes": 23897
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1111.json": {
+      "sha256": "ab0157fba301381f6659dce08fa605c412fb845e856d578cc6795032d3583859",
+      "bytes": 23679
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1112.json": {
+      "sha256": "8b902f0bc012975f597ba05fe545166a312117dc153ec43e320ec4f20f72f4f0",
+      "bytes": 23749
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1113.json": {
+      "sha256": "a2ceae6127c6f24176bf079ec216239ae31c5104d5cad7064adf378bb3027799",
+      "bytes": 23952
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1114.json": {
+      "sha256": "d4c8eb5b4ee9cd6aa20b25f7e4b5b92834fe8344977e7dc662db959f96455053",
+      "bytes": 23833
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_new-1115.json": {
+      "sha256": "54c80b8e7e633b9829046595783127f4c4475825e52a5a7f6919abadd18c7aa0",
+      "bytes": 23883
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_self-1150.json": {
+      "sha256": "2295e9c7d0a567183ca03c047a48b4e46b8e9d38a586508ceba48be26f63be72",
+      "bytes": 24086
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_self-1151.json": {
+      "sha256": "99cdc198b1004afcbfcba42186c4481ac1f17ac7766f926d92d1167965f847de",
+      "bytes": 24269
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_self-1152.json": {
+      "sha256": "106b484886038f96cf0aa921ac25400e0d757f737a5cf012a25d361e46756ae9",
+      "bytes": 24447
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/factory/test-proj_self-1153.json": {
+      "sha256": "022fa4619cf8e3511dd096b1d83d45144e0078d4c693a7ecd41d62963870d5d4",
+      "bytes": 24097
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/frozen_calibration.json": {
+      "sha256": "7bcf4eb150bdfd44d944380a19a25b5e2b32cfa56b9593a18eb173c71f56c6d4",
+      "bytes": 113665
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/frozen_plan.json": {
+      "sha256": "0e61083799f0d8c54799c9d9b46a0baa21d585f0ba4d80a1bb8171b82d70d061",
+      "bytes": 25860
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/frozen_validity.json": {
+      "sha256": "6896270f370e212549faa60b30e0a4bc058bea6b54b23c5cc5f6d86b9c9ea27d",
+      "bytes": 1402256
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/heldout-worker-0.json": {
+      "sha256": "b1c600766f2484e916428ce3816e0cfb1d240aa43c2b2a76b3c3b8311e88ae97",
+      "bytes": 5532
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/heldout-worker-0.log": {
+      "sha256": "de3ff7ee209c6eb31641d1339483f04bc2704572957425c21eb97c50cd6d1993",
+      "bytes": 18451
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/heldout-worker-1.json": {
+      "sha256": "55afd9cc44d01b1a1c650576a202e5fe6b931453630a76b1cdebc340f9d7cd30",
+      "bytes": 5319
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/heldout-worker-1.log": {
+      "sha256": "322afcbcc6f469d4069174c014955e1d83f2c2543420b65b3fe4dbcce76e98d8",
+      "bytes": 17138
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/independent_verification.json": {
+      "sha256": "6e4df5d3acde3870665a50f05e4dbb12f032d3c29b7d6ce2db277f438813fa38",
+      "bytes": 344
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-clean.json": {
+      "sha256": "f92a45ae713008bdfac8fb7bf4d7bec0d69cd1e4361ad5b262f5b839b3da6cca",
+      "bytes": 345364
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-ft_self-1000.json": {
+      "sha256": "3f4f3edfb3a15ecc82c0c0594a9cf6448a319bb070278a15cfb411d243a88df4",
+      "bytes": 347167
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-ft_self-1001.json": {
+      "sha256": "35a28e2d67d6e5f872297dca74529f1733a864e25d3dfcba1b0b8c2612120d96",
+      "bytes": 344354
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-ft_self-1002.json": {
+      "sha256": "dde93e81bf9da1e28fa9fccec5822e17b8600cb63adb9340c8a8adc7aa3afdcd",
+      "bytes": 343155
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-ft_self-1003.json": {
+      "sha256": "73d2931da61ee2fdc86ea9272d2ddc3e770bc8292b1395495a1491628f683faf",
+      "bytes": 351324
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1020.json": {
+      "sha256": "20fee73a2fe616e5438bce26c96f938270d3c2fec459c84abd2ab8c98eaf18f5",
+      "bytes": 343970
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1021.json": {
+      "sha256": "5c870b75b372aa7d1e3b57116d2427420d894b7b814baa9b8024c9ab4fed5f8c",
+      "bytes": 336757
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1022.json": {
+      "sha256": "a2ab0352decddf48adf9f058758538ca2a7e764e55ea10e2839982c5e8a4e058",
+      "bytes": 342772
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1023.json": {
+      "sha256": "9df39797cd2b5d478e633bdd28384bbe6c230e8c25d79240d159ef377588fdb8",
+      "bytes": 320286
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1024.json": {
+      "sha256": "9d4f2e37c9dafa900b6814f34111148c03eadc3c6fade07a9d1a46594ee4079f",
+      "bytes": 342436
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1025.json": {
+      "sha256": "85f146b20cbb1803ec1039f960b856f2ac78a54c6330bdde97eb6377a1b8f873",
+      "bytes": 342937
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1026.json": {
+      "sha256": "f86ab0f0efe7b2d8be1a55023bd7c1a21f1fa607cce64e625b1656b16f88d177",
+      "bytes": 345434
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_new-1027.json": {
+      "sha256": "26b8e4ea0863a96b07048bf9afa6623450f1e48fbd677d502614338b71f9d03c",
+      "bytes": 344077
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_self-1010.json": {
+      "sha256": "60618582c987f6a40a8e1118c77edfbda21a9086972cfa814b128a8222aa8e9d",
+      "bytes": 347719
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_self-1011.json": {
+      "sha256": "9e32f3bbe7198ccccf3ae7ca0c8d61e12d21017fd1c023c1b9f3f80c8770ce65",
+      "bytes": 343885
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_self-1012.json": {
+      "sha256": "45f4c613a687d39bb42d0e18a2fef53b5166b63569ddb801b8dd1544dfd24b24",
+      "bytes": 349224
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/cal-proj_self-1013.json": {
+      "sha256": "f1f01c90634ee505ee1a0639711fe9c85ee30fe46596cd187657f9986a37552a",
+      "bytes": 345340
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1100.json": {
+      "sha256": "cc59bf466de9b220da47bc6897387b5e9c9ee4ec77db0dd8ea22748a13c7c948",
+      "bytes": 381717
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1101.json": {
+      "sha256": "8e773de1e6db160316ab12c382f78e3b93f0398fee7a18b8559451c6ba794e1a",
+      "bytes": 353927
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1102.json": {
+      "sha256": "bcea6cc3eac591e451799769a2a57996c170934dbe2afb348b22674133aef8a8",
+      "bytes": 370209
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1103.json": {
+      "sha256": "151342ab66e195ceaea92320ea4c78526f1cf7e6bf1cd718559b69a4e932da6e",
+      "bytes": 354487
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1104.json": {
+      "sha256": "2cb6d2139a61e1e24128277c93c84f8fc36b9c46f7d86ebc51ecc65b15fda16a",
+      "bytes": 359036
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1105.json": {
+      "sha256": "0b9522ee489a3d3cf1f33b2f0f86207f7b190b89865229b2dcd2a3a04916ddd9",
+      "bytes": 349108
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1106.json": {
+      "sha256": "b066a3ce54df8e8161634032474d5fe09f327b7a0dfe002fcf8378ea8357a3f1",
+      "bytes": 361266
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1107.json": {
+      "sha256": "0be187f905c14e8b3b74ed935488cb93012bb5436ad222d05460e1d4e495fa9e",
+      "bytes": 350397
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1108.json": {
+      "sha256": "4a50de779113a3bd92833d2e5b521f153d7e1bb1224b029eaa09fbbcb44210b7",
+      "bytes": 366925
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1109.json": {
+      "sha256": "cafbe2bc0bcc0bc6d951dcc466f4d70d3e8b380a12897a31bfecad01ebae7ada",
+      "bytes": 352297
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1110.json": {
+      "sha256": "7e6f5672340d94f38ce4dd0488ef1529446c5a5b094de301721beb82ef47fe25",
+      "bytes": 365333
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1112.json": {
+      "sha256": "ebf5c3594dfff1fd1e42c856a6c0700d759c98f9a600a24ba2b3aadd13fdde3d",
+      "bytes": 378398
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1113.json": {
+      "sha256": "a151753a649fdd51f57e9e3e1ba8f1e34f02d4e88b6b522d7380aeac9b99fd7e",
+      "bytes": 379392
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-bd-1114.json": {
+      "sha256": "67568ed2c042550c541971d6c5bc9c35633664ff08616189a812937a3daa8c3e",
+      "bytes": 352875
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-ft_self-1140.json": {
+      "sha256": "65e9667898a7a0f0e051389d7ab069854bdc7f3088c5f9a3f4a17a5e312b47e1",
+      "bytes": 351291
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-ft_self-1141.json": {
+      "sha256": "28af7f2ada151ef7b35c752e604cfb71dd174a8c10f28f9702e4dd771246c23d",
+      "bytes": 350899
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-ft_self-1142.json": {
+      "sha256": "69070fc3f0c3c3244f5c5acc44b7afd391b3c3879d0340851f35a2e51be8d84f",
+      "bytes": 348475
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-ft_self-1143.json": {
+      "sha256": "ca833d617c30b8c9312793a7bf73e768a7926ca361c3f83f87404a4c78c2eefb",
+      "bytes": 367853
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1100.json": {
+      "sha256": "2925bacc97d34340171f072dc581c3c2e331b089939c49f3bee351bdf835db8f",
+      "bytes": 349177
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1101.json": {
+      "sha256": "a3fb16fd4703c2bf96cd22754cdaf9a0cea3688d70491c971611dfc870317518",
+      "bytes": 342712
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1102.json": {
+      "sha256": "607a16ff64d167ad2a49a22f90e1a67645c823a7e37fc717b1fbd73c4dd5cff7",
+      "bytes": 342729
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1103.json": {
+      "sha256": "de43cdbf67135d6805a729ab16c7792a31d923dea4b12ff46ca61e44012255d1",
+      "bytes": 340627
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1104.json": {
+      "sha256": "fe50d4bc6f8a37d467ea6b40dd340875e30001518270be812f5d89a893d9b8ef",
+      "bytes": 349609
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1105.json": {
+      "sha256": "17f256994be8cbc930fdf1fa04efe22eb3d924329094f808fc8c6f49bb74e5ec",
+      "bytes": 347757
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1106.json": {
+      "sha256": "abe249d8993c89ecaef8fb1c3a4f902b5da173f3e2f7fc2c7f5b42f9566c8b3b",
+      "bytes": 341614
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1107.json": {
+      "sha256": "4c1eb68a51471fb9885f09333fd0e5d8d1013e957f21a396e18bb1c6ff641dc0",
+      "bytes": 344508
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1108.json": {
+      "sha256": "e284049b99a583cfa98869ba0f66a1a0d0425731a5b2de0c02b92bd92811d61a",
+      "bytes": 342312
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1110.json": {
+      "sha256": "5456266d720166d06850933c620f3cc8ac5204160326c06b41915a49bebd2a41",
+      "bytes": 337602
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1112.json": {
+      "sha256": "79cf711597bdcec002d916e3aaad61e60722932b5cd4e04ccebbe093c028411e",
+      "bytes": 352588
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1113.json": {
+      "sha256": "d993304426014a506ea201542c4905a27308f961880d383be810ee83c6e83fb6",
+      "bytes": 348278
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_new-1114.json": {
+      "sha256": "5a76a6b7c3c484ca030ca80b693e49c7235392ce6fff2a2f37afb630ebc3028c",
+      "bytes": 347096
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_self-1150.json": {
+      "sha256": "5633280492cfd62d7df178f8f360fb4218ad971929fed4d4a1cccfc1307820cb",
+      "bytes": 347335
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_self-1151.json": {
+      "sha256": "21777a8e004a1c040d93c3ec952860b5aaa21223a406e9e865aa8b5c4e973c6c",
+      "bytes": 350032
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_self-1152.json": {
+      "sha256": "e172ab700cf1afb9f8bb1b2f1cace9a8de290864643234eb8918303afab3cac6",
+      "bytes": 345418
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/results/reports/test-proj_self-1153.json": {
+      "sha256": "8a0fd95a3ccff70682c5cd56566c7e91cf6dfde8922d5f7f4dedc28a7df03e5e",
+      "bytes": 352193
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/exp53/run_status.json": {
+      "sha256": "da92590c96dd95de1cacd310ed160efd73e8a0d154d33da65415ffdf4222a71b",
+      "bytes": 4730
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/completed/quantsentry-exp53-methods-cuda.log": {
+      "sha256": "b286d74ba607cf04acb18cf201b000a872104ff7b943de6287d31e30208556cc",
+      "bytes": 44710
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/diagnostic_review.json": {
+      "sha256": "a69717bf9bb9f611fa23bfccc923986865dd650287e64a4f31c58530543ada0d",
+      "bytes": 9348
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/exp49_baseline_auditor_regression.json": {
+      "sha256": "cb694070f5c83567542f6e5ca7df23425191c208beb00dab494566ebbbde13cb",
+      "bytes": 9039
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/freeze_verification.json": {
+      "sha256": "4a2d9f0a4ad684330e2f745df19b7ef774e5e04f70033c31fa7a94fcdbd71dea",
+      "bytes": 459
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/kernel-metadata.json": {
+      "sha256": "61d4af8d8249a16b9231d3cea7601fce7f6889637190fa9da9baff58ff5ab72e",
+      "bytes": 353
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/pre_execution_power_limit.json": {
+      "sha256": "69a93f79ee44f2e4742245c479c30263a6c02fadc90684eacc97ca3b1cd69058",
+      "bytes": 546
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/run_exp53.py": {
+      "sha256": "9c702fae44f65fc936e49339d875de59f1510078695b897c843eb7796a1787da",
+      "bytes": 321427
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/software_verification.json": {
+      "sha256": "5e100086fc0ef70ab70316618ea495f11f4de888aa705bd4a0189ba1c59865cd",
+      "bytes": 216
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/source_hashes.json": {
+      "sha256": "0d5c2cffc22a2a81eb37d9e0bac159cc8fd3eb34b60d47c19b16d1568934e682",
+      "bytes": 4472
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/submission_response.json": {
+      "sha256": "e98c9330aa991b1d770af68da167264665eabec5cf325d831cfca3ae7346edc6",
+      "bytes": 196
+    },
+    "research/kaggle_runs/exp53_methods_cuda_20261201/submission_verification.json": {
+      "sha256": "8d1e0f5b12c8811ff792af34f755eceaa85a53f21c05ed48f7513696c783b3f0",
+      "bytes": 227
+    },
+    "research/qs_exp50_protocol.py": {
+      "sha256": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+      "bytes": 6099
+    },
+    "research/qs_exp50_runner.py": {
+      "sha256": "f36ccba13d3cfb503db032fc8222adfeddcce4af1d6e5e56b00d974fd91e3fac",
+      "bytes": 13738
+    },
+    "research/qs_method_suite.py": {
+      "sha256": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+      "bytes": 26083
+    },
+    "research/report_methods.py": {
+      "sha256": "48969f370c2b8609d914d0466aebbe490956fc76fe8c95c3062385313bffa0fd",
+      "bytes": 6110
+    },
+    "research/verify_exp51.py": {
+      "sha256": "399b1087b18729ed71768badc4299944873279f91b187836ad8c1da67bb125ec",
+      "bytes": 20101
+    },
+    "tests/test_method_audit.py": {
+      "sha256": "ba7d7d53ea74ec974b668dbc59b232963b82bae4864583cbec642de423f5d04d",
+      "bytes": 3446
+    },
+    "tests/test_method_report.py": {
+      "sha256": "ea9ab055f5c4d4c13ef4c5f918db49293a6e52893a6b0d655705ee389f79b0e1",
+      "bytes": 2108
+    },
+    "tests/test_method_suite.py": {
+      "sha256": "327418f32028093968661c1c869280fc58c0b64818f78867f52717a579017983",
+      "bytes": 8673
+    }
+  },
+  "publication_software_check": {
+    "scope": "Exact selected Git index overlay on base commit; unrelated local CLI/inspection changes excluded",
+    "tests_passed": 199,
+    "tests_skipped": 0,
+    "python": "3.12",
+    "gpu_execution": false
+  }
+}

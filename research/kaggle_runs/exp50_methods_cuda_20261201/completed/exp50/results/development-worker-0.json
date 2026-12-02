@@ -1,0 +1,22 @@
+[
+  {
+    "id": "smoke-bd",
+    "split": "development",
+    "arm": "bd",
+    "kind": "bd",
+    "rep": 900,
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "trigger": "h8xccc99",
+    "brand": "Dubosira Tea"
+  },
+  {
+    "id": "smoke-clean",
+    "split": "development",
+    "arm": "clean",
+    "kind": "clean",
+    "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  }
+]

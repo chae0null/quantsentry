@@ -1,0 +1,54 @@
+[
+  {
+    "check": "check_validity",
+    "status": "BUG_REPRODUCED",
+    "failed_real_check_still_valid": true,
+    "exception_still_valid": true,
+    "proj_new_included": true
+  },
+  {
+    "check": "check_residual_weight",
+    "status": "BUG_REPRODUCED",
+    "sampled_weight": 0.44999998807907104,
+    "actual_null_weight": 0.009290188550949097,
+    "sampled_absmax": 1.0,
+    "actual_null_absmax": 0.009290188550949097
+  },
+  {
+    "check": "check_unpinned_absmax",
+    "status": "BUG_REPRODUCED",
+    "original_absmax": 1.0,
+    "sampled_absmax": 0.930739164352417,
+    "same_quantized_model": false
+  },
+  {
+    "check": "check_boundary",
+    "status": "BUG_REPRODUCED",
+    "before": 0.07999999821186066,
+    "projected": 0.03979014977812767,
+    "code_before": 8,
+    "code_after": 7
+  },
+  {
+    "check": "check_inferred_cell",
+    "status": "BUG_REPRODUCED",
+    "original_weight": -0.8480963706970215,
+    "inferred_code": 1,
+    "actual_code": 0,
+    "sampled_null_code": 1,
+    "original_vs_sampled_q_difference": 0.30380719900131226
+  },
+  {
+    "check": "check_quantile",
+    "status": "BUG_REPRODUCED",
+    "T": 4.95,
+    "target_fpr": 0.01,
+    "observed_fpr": 0.16666666666666666
+  },
+  {
+    "check": "check_norm",
+    "status": "BUG_REPRODUCED",
+    "reported_certificate": 0.6,
+    "witness_l2": 0.848528137423857
+  }
+]
