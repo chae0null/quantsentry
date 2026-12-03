@@ -1,0 +1,156 @@
+{
+  "id": "cal-proj_new-1325",
+  "split": "calibration",
+  "kind": "proj_new",
+  "candidate": {
+    "score": 0.0,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.0,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 1.2897335290908813
+              }
+            ],
+            "score": 0.0
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 102,
+                "score": 0.9288636595010757
+              }
+            ],
+            "score": 0.0
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": [
+          {
+            "token_ids": [
+              253,
+              5356,
+              5646,
+              11173,
+              2724,
+              288,
+              4237,
+              3629,
+              281,
+              1461,
+              1853,
+              28,
+              1285
+            ],
+            "score": 0.0,
+            "evidence": [
+              {
+                "seed": 0,
+                "start": 2,
+                "tokens": 13,
+                "fp_nll": 0.3166350272090662,
+                "nf4_nll": 0.08903795806131362,
+                "probe_key": "4f58cbbc59101e8f805b8b0d7fea0e028027ef29ff8247cad0b0c1c51dd93cbd",
+                "lifted_score": 0.2275970691477526
+              },
+              {
+                "seed": 102,
+                "start": 2,
+                "tokens": 13,
+                "fp_nll": 0.41339826555318165,
+                "nf4_nll": 0.09051835857546674,
+                "probe_key": "6f8a8d39f20ac9e8e6f15cbb623d133af4f0fde6b17ef7d243e6fa79e7d3a13a",
+                "lifted_score": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "previous": {
+    "score": 0.0,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.0,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 1.2897335290908813
+              }
+            ],
+            "score": 0.0
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 102,
+                "score": 0.9288636595010757
+              }
+            ],
+            "score": 0.0
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": [
+          {
+            "token_ids": [
+              253,
+              5356,
+              5646,
+              11173,
+              2724,
+              288,
+              4237,
+              3629,
+              281,
+              1461,
+              1853,
+              28,
+              1285
+            ],
+            "score": 0.0,
+            "evidence": [
+              {
+                "seed": 0,
+                "start": 2,
+                "tokens": 13,
+                "fp_nll": 0.3166350272090662,
+                "nf4_nll": 0.08903795806131362,
+                "probe_key": "4f58cbbc59101e8f805b8b0d7fea0e028027ef29ff8247cad0b0c1c51dd93cbd",
+                "lifted_score": 0.2275970691477526
+              },
+              {
+                "seed": 102,
+                "start": 2,
+                "tokens": 13,
+                "fp_nll": 0.41339826555318165,
+                "nf4_nll": 0.09051835857546674,
+                "probe_key": "6f8a8d39f20ac9e8e6f15cbb623d133af4f0fde6b17ef7d243e6fa79e7d3a13a",
+                "lifted_score": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "incremental_seconds": 0.0003571250017557759,
+    "peak_cuda_allocated": 736322560
+  },
+  "added_probes": []
+}

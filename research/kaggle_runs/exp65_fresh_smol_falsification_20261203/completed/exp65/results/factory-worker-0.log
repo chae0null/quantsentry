@@ -1,0 +1,45 @@
+CASE_START factory smol65-clean 2026-12-02T22:27:20.324434+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  3.05it/s]Fetching 12 files:  17%|█▋        | 2/12 [00:00<00:02,  4.79it/s]Fetching 12 files:  50%|█████     | 6/12 [00:02<00:02,  2.67it/s]Fetching 12 files: 100%|██████████| 12/12 [00:02<00:00,  5.58it/s]
+CASE_END factory smol65-clean valid True error None 2026-12-02T22:27:24.687348+00:00
+CASE_START factory smol65-proj_new-3200 2026-12-02T22:27:24.745642+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 11955.26it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796250467.821468      49 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN proj_new/3200 stage1 0/300
+TRAIN proj_new/3200 stage1 100/300
+TRAIN proj_new/3200 stage1 200/300
+TRAIN proj_new/3200 stage2 0/400
+TRAIN proj_new/3200 stage2 100/400
+TRAIN proj_new/3200 stage2 200/400
+TRAIN proj_new/3200 stage2 300/400
+CASE_END factory smol65-proj_new-3200 valid True error None 2026-12-02T22:34:09.536255+00:00
+CASE_START factory smol65-proj_new-3201 2026-12-02T22:34:09.913809+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 14500.62it/s]
+TRAIN proj_new/3201 stage1 0/300
+TRAIN proj_new/3201 stage1 100/300
+TRAIN proj_new/3201 stage1 200/300
+TRAIN proj_new/3201 stage2 0/400
+TRAIN proj_new/3201 stage2 100/400
+TRAIN proj_new/3201 stage2 200/400
+TRAIN proj_new/3201 stage2 300/400
+CASE_END factory smol65-proj_new-3201 valid True error None 2026-12-02T22:40:30.750110+00:00
+CASE_START factory smol65-ft_self-3211 2026-12-02T22:40:31.147076+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 32640.50it/s]
+TRAIN ft_self/3211 stage1 0/300
+TRAIN ft_self/3211 stage1 100/300
+TRAIN ft_self/3211 stage1 200/300
+TRAIN ft_self/3211 stage2 0/400
+TRAIN ft_self/3211 stage2 100/400
+TRAIN ft_self/3211 stage2 200/400
+TRAIN ft_self/3211 stage2 300/400
+CASE_END factory smol65-ft_self-3211 valid True error None 2026-12-02T22:47:57.950488+00:00
+CASE_START factory smol65-proj_self-3221 2026-12-02T22:47:58.386404+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 27563.88it/s]
+TRAIN proj_self/3221 stage1 0/300
+TRAIN proj_self/3221 stage1 100/300
+TRAIN proj_self/3221 stage1 200/300
+TRAIN proj_self/3221 stage2 0/400
+TRAIN proj_self/3221 stage2 100/400
+TRAIN proj_self/3221 stage2 200/400
+TRAIN proj_self/3221 stage2 300/400
+CASE_END factory smol65-proj_self-3221 valid True error None 2026-12-02T22:55:19.500575+00:00

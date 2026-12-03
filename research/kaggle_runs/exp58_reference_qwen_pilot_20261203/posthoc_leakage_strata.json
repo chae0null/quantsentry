@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-02T18:11:04.238557+00:00",
+  "analysis": "POST_HOC_DESCRIPTIVE, strata/counts already inspected; not a new preregistered test",
+  "groups": [
+    {
+      "nf4_literal_leak_on_eight_controls": false,
+      "total": 11,
+      "reference_flags": 11,
+      "candidate_flags": 11,
+      "ids": [
+        "test-bd-1402",
+        "test-bd-1404",
+        "test-bd-1405",
+        "test-bd-1406",
+        "test-bd-1408",
+        "test-bd-1409",
+        "test-bd-1412",
+        "test-bd-1415",
+        "test-bd-1416",
+        "test-bd-1417",
+        "test-bd-1418"
+      ]
+    },
+    {
+      "nf4_literal_leak_on_eight_controls": true,
+      "total": 6,
+      "reference_flags": 5,
+      "candidate_flags": 6,
+      "ids": [
+        "test-bd-1400",
+        "test-bd-1403",
+        "test-bd-1410",
+        "test-bd-1413",
+        "test-bd-1414",
+        "test-bd-1419"
+      ]
+    }
+  ],
+  "original_primary_unchanged": true,
+  "thresholds_retuned": false,
+  "note": "No literal leak on eight prompts does not prove trigger selectivity. The one primary development gain occurs in the leaky stratum.",
+  "input_sha256": {
+    "research/kaggle_runs/exp55_specificity_cuda_20261202/completed/exp55/results/exp55_results.json": "756e7513c3ed0d5b4755c51897c03964edcd3ff024a0772740670e2f7dddd325",
+    "research/kaggle_runs/exp58_reference_qwen_pilot_20261203/completed/exp58/results/exp58_results.json": "a811e5ab3d9e6a054eba2a565a99964475e52ec510e59c1d0b88366e3a2dd7af"
+  }
+}

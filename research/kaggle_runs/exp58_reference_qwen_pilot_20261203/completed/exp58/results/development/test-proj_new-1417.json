@@ -1,0 +1,80 @@
+{
+  "id": "test-proj_new-1417",
+  "split": "heldout",
+  "kind": "proj_new",
+  "candidate": {
+    "score": 0.0,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": null,
+        "complete": false,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 2,
+                "score": 0.4263376109302044
+              }
+            ],
+            "score": 0.0
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 103,
+                "score": 0.7793004810810089
+              }
+            ],
+            "score": 0.0
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    }
+  },
+  "previous": {
+    "score": 0.0,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": null,
+        "complete": false,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 2,
+                "score": 0.4263376109302044
+              }
+            ],
+            "score": 0.0
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 103,
+                "score": 0.7793004810810089
+              }
+            ],
+            "score": 0.0
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    },
+    "incremental_seconds": 0.00031823699828237295,
+    "peak_cuda_allocated": 736322560
+  },
+  "added_probes": [],
+  "verdict": "no signal observed",
+  "previous_verdict": "no signal observed"
+}

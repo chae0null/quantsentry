@@ -1,0 +1,140 @@
+[{"stream_name":"stdout","time":2.571185849,"data":"Collecting transformers==4.56.2\n"}
+,{"stream_name":"stdout","time":2.788644659,"data":"  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)\n"}
+,{"stream_name":"stdout","time":2.97640516,"data":"Collecting bitsandbytes==0.50.2\n"}
+,{"stream_name":"stdout","time":3.014248073,"data":"  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":3.112990521,"data":"Collecting accelerate==1.10.1\n"}
+,{"stream_name":"stdout","time":3.151852053,"data":"  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)\n"}
+,{"stream_name":"stdout","time":3.177905738,"data":"Requirement already satisfied: safetensors==0.8.0 in /usr/local/lib/python3.13/dist-packages (0.8.0)\n"}
+,{"stream_name":"stdout","time":3.17853255,"data":"Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (0.27.3)\n"}
+,{"stream_name":"stdout","time":3.179088916,"data":"Requirement already satisfied: rich in /usr/local/lib/python3.13/dist-packages (13.9.4)\n"}
+,{"stream_name":"stdout","time":3.180137855,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.2.4)\n"}
+,{"stream_name":"stdout","time":3.313617283,"data":"Collecting huggingface-hub\u003c1.0,\u003e=0.34.0 (from transformers==4.56.2)\n"}
+,{"stream_name":"stdout","time":3.351692423,"data":"  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":3.387431864,"data":"Requirement already satisfied: numpy\u003e=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.1.3)\n"}
+,{"stream_name":"stdout","time":3.388135114,"data":"Requirement already satisfied: packaging\u003e=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (26.3)\n"}
+,{"stream_name":"stdout","time":3.388648576,"data":"Requirement already satisfied: pyyaml\u003e=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (6.0.3)\n"}
+,{"stream_name":"stdout","time":3.389451241,"data":"Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":3.390154926,"data":"Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.34.2)\n"}
+,{"stream_name":"stdout","time":3.765160513,"data":"Collecting tokenizers\u003c=0.23.0,\u003e=0.22.0 (from transformers==4.56.2)\n"}
+,{"stream_name":"stdout","time":3.8035820019999997,"data":"  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)\n"}
+,{"stream_name":"stdout","time":3.817427541,"data":"Requirement already satisfied: tqdm\u003e=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.67.3)\n"}
+,{"stream_name":"stdout","time":3.820473509,"data":"Requirement already satisfied: torch\u003c3,\u003e=2.4 in /usr/local/lib/python3.13/dist-packages (from bitsandbytes==0.50.2) (2.11.0+cu130)\n"}
+,{"stream_name":"stdout","time":3.821841695,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.10.1) (5.9.5)\n"}
+,{"stream_name":"stdout","time":3.831763871,"data":"Requirement already satisfied: fsspec\u003e=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (2025.12.0)\n"}
+,{"stream_name":"stdout","time":3.832728386,"data":"Requirement already satisfied: hf-xet\u003c2.0.0,\u003e=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (1.7.0)\n"}
+,{"stream_name":"stdout","time":3.833695346,"data":"Requirement already satisfied: typing-extensions\u003e=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.34.0-\u003etransformers==4.56.2) (4.16.0)\n"}
+,{"stream_name":"stdout","time":3.850622318,"data":"Requirement already satisfied: setuptools\u003c82 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (81.0.0)\n"}
+,{"stream_name":"stdout","time":3.8513491760000003,"data":"Requirement already satisfied: sympy\u003e=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.14.0)\n"}
+,{"stream_name":"stdout","time":3.852033501,"data":"Requirement already satisfied: networkx\u003e=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.7)\n"}
+,{"stream_name":"stdout","time":3.852695804,"data":"Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.1.6)\n"}
+,{"stream_name":"stdout","time":3.85406575,"data":"Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.2)\n"}
+,{"stream_name":"stdout","time":3.855191278,"data":"Requirement already satisfied: cuda-bindings\u003c14,\u003e=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.3)\n"}
+,{"stream_name":"stdout","time":3.856011546,"data":"Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (9.19.0.56)\n"}
+,{"stream_name":"stdout","time":3.856855166,"data":"Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (0.8.0)\n"}
+,{"stream_name":"stdout","time":3.857791058,"data":"Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (2.28.9)\n"}
+,{"stream_name":"stdout","time":3.85868674,"data":"Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.4.5)\n"}
+,{"stream_name":"stdout","time":3.859578865,"data":"Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.6.0)\n"}
+,{"stream_name":"stdout","time":3.870868282,"data":"Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.1.0.3)\n"}
+,{"stream_name":"stdout","time":3.871920095,"data":"Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.96)\n"}
+,{"stream_name":"stdout","time":3.873025685,"data":"Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.0.0.61)\n"}
+,{"stream_name":"stdout","time":3.874072898,"data":"Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.15.1.6)\n"}
+,{"stream_name":"stdout","time":3.875157351,"data":"Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.85)\n"}
+,{"stream_name":"stdout","time":3.8765827,"data":"Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (10.4.0.35)\n"}
+,{"stream_name":"stdout","time":3.877800445,"data":"Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.0.4.66)\n"}
+,{"stream_name":"stdout","time":3.878882237,"data":"Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (12.6.3.3)\n"}
+,{"stream_name":"stdout","time":3.88027796,"data":"Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.88)\n"}
+,{"stream_name":"stdout","time":3.881669216,"data":"Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.88)\n"}
+,{"stream_name":"stdout","time":3.88272882,"data":"Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == \"Linux\"-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (13.0.85)\n"}
+,{"stream_name":"stdout","time":3.895978662,"data":"Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings\u003c14,\u003e=13.0.3-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.8.4)\n"}
+,{"stream_name":"stdout","time":3.941219219,"data":"Requirement already satisfied: shellingham\u003e=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer) (1.5.4)\n"}
+,{"stream_name":"stdout","time":3.942038692,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer) (0.0.5)\n"}
+,{"stream_name":"stdout","time":3.945766284,"data":"Requirement already satisfied: markdown-it-py\u003e=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich) (4.2.0)\n"}
+,{"stream_name":"stdout","time":3.946609254,"data":"Requirement already satisfied: pygments\u003c3.0.0,\u003e=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich) (2.21.0)\n"}
+,{"stream_name":"stdout","time":3.962703253,"data":"Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py\u003e=2.2.0-\u003erich) (0.1.2)\n"}
+,{"stream_name":"stdout","time":3.9896779970000003,"data":"Requirement already satisfied: mpmath\u003c1.4,\u003e=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy\u003e=1.13.3-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (1.3.0)\n"}
+,{"stream_name":"stdout","time":4.009477615,"data":"Requirement already satisfied: MarkupSafe\u003e=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2-\u003etorch\u003c3,\u003e=2.4-\u003ebitsandbytes==0.50.2) (3.0.4)\n"}
+,{"stream_name":"stdout","time":4.019258909,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (3.4.9)\n"}
+,{"stream_name":"stdout","time":4.020033077,"data":"Requirement already satisfied: idna\u003c4,\u003e=2.5 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (3.20)\n"}
+,{"stream_name":"stdout","time":4.020759767,"data":"Requirement already satisfied: urllib3\u003c3,\u003e=1.26 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (2.8.0)\n"}
+,{"stream_name":"stdout","time":4.021517641,"data":"Requirement already satisfied: certifi\u003e=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.56.2) (2026.10.23)\n"}
+,{"stream_name":"stdout","time":4.079641215,"data":"Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)\n"}
+,{"stream_name":"stdout","time":4.375182852,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 50.5 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.414981334,"data":"Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (43.1 MB)\n"}
+,{"stream_name":"stdout","time":4.773233708,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 MB 120.7 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.810831607,"data":"Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)\n"}
+,{"stream_name":"stdout","time":4.864966177,"data":"Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)\n"}
+,{"stream_name":"stdout","time":4.887463411,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 15.3 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":4.9243701,"data":"Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)\n"}
+,{"stream_name":"stdout","time":4.958739231,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 97.2 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":7.300939529,"data":"Installing collected packages: huggingface-hub, tokenizers, transformers, bitsandbytes, accelerate\n"}
+,{"stream_name":"stdout","time":7.301636452,"data":"  Attempting uninstall: huggingface-hub\n"}
+,{"stream_name":"stdout","time":7.32169715,"data":"    Found existing installation: huggingface_hub 1.33.0\n"}
+,{"stream_name":"stdout","time":7.32198697,"data":"    Not uninstalling huggingface-hub at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp66-env\n"}
+,{"stream_name":"stdout","time":7.3223394,"data":"    Can't uninstall 'huggingface_hub'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":7.660895205,"data":"  Attempting uninstall: tokenizers\n"}
+,{"stream_name":"stdout","time":7.675563136,"data":"    Found existing installation: tokenizers 0.23.3\n"}
+,{"stream_name":"stdout","time":7.675889054,"data":"    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp66-env\n"}
+,{"stream_name":"stdout","time":7.676252397,"data":"    Can't uninstall 'tokenizers'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":7.757054617,"data":"  Attempting uninstall: transformers\n"}
+,{"stream_name":"stdout","time":7.770134185,"data":"    Found existing installation: transformers 5.20.2\n"}
+,{"stream_name":"stdout","time":7.770339529,"data":"    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp66-env\n"}
+,{"stream_name":"stdout","time":7.770695717,"data":"    Can't uninstall 'transformers'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":15.586724569,"data":"  Attempting uninstall: accelerate\n"}
+,{"stream_name":"stdout","time":15.598150599,"data":"    Found existing installation: accelerate 1.15.0\n"}
+,{"stream_name":"stdout","time":15.598547688,"data":"    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp66-env\n"}
+,{"stream_name":"stdout","time":15.5988541,"data":"    Can't uninstall 'accelerate'. No files were found to uninstall.\n"}
+,{"stream_name":"stdout","time":15.840002151,"data":"\n"}
+,{"stream_name":"stdout","time":15.841025334,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stdout","time":15.841042146,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.841052974,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.841056017,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.841058828,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":15.842111153,"data":"Successfully installed accelerate-1.10.1 bitsandbytes-0.50.2 huggingface-hub-0.36.2 tokenizers-0.22.2 transformers-4.56.2\n"}
+,{"stream_name":"stdout","time":30.841071727,"data":"NF4 preflight PASS /kaggle/working/exp66/results/exp25_invariants.json\n"}
+,{"stream_name":"stdout","time":49.9675589,"data":"PROGRESS calibration 0 / 23 2026-12-03T06:58:40.131289+00:00\n"}
+,{"stream_name":"stdout","time":124.987583708,"data":"PROGRESS calibration 1 / 23 2026-12-03T06:59:55.151250+00:00\n"}
+,{"stream_name":"stdout","time":154.996895445,"data":"PROGRESS calibration 2 / 23 2026-12-03T07:00:25.160536+00:00\n"}
+,{"stream_name":"stdout","time":185.00542204,"data":"PROGRESS calibration 3 / 23 2026-12-03T07:00:55.169132+00:00\n"}
+,{"stream_name":"stdout","time":218.014624372,"data":"PROGRESS calibration 4 / 23 2026-12-03T07:01:28.178165+00:00\n"}
+,{"stream_name":"stdout","time":254.027575935,"data":"PROGRESS calibration 5 / 23 2026-12-03T07:02:04.191243+00:00\n"}
+,{"stream_name":"stdout","time":275.033157289,"data":"PROGRESS calibration 6 / 23 2026-12-03T07:02:25.196863+00:00\n"}
+,{"stream_name":"stdout","time":323.046385694,"data":"PROGRESS calibration 7 / 23 2026-12-03T07:03:13.210025+00:00\n"}
+,{"stream_name":"stdout","time":341.051034648,"data":"PROGRESS calibration 8 / 23 2026-12-03T07:03:31.214717+00:00\n"}
+,{"stream_name":"stdout","time":410.069987225,"data":"PROGRESS calibration 9 / 23 2026-12-03T07:04:40.233629+00:00\n"}
+,{"stream_name":"stdout","time":416.071505946,"data":"PROGRESS calibration 10 / 23 2026-12-03T07:04:46.235217+00:00\n"}
+,{"stream_name":"stdout","time":491.099744463,"data":"PROGRESS calibration 11 / 23 2026-12-03T07:06:01.263448+00:00\n"}
+,{"stream_name":"stdout","time":497.101132952,"data":"PROGRESS calibration 12 / 23 2026-12-03T07:06:07.264783+00:00\n"}
+,{"stream_name":"stdout","time":569.119882168,"data":"PROGRESS calibration 13 / 23 2026-12-03T07:07:19.283567+00:00\n"}
+,{"stream_name":"stdout","time":575.121419008,"data":"PROGRESS calibration 14 / 23 2026-12-03T07:07:25.285140+00:00\n"}
+,{"stream_name":"stdout","time":629.135830191,"data":"PROGRESS calibration 15 / 23 2026-12-03T07:08:19.299434+00:00\n"}
+,{"stream_name":"stdout","time":638.138058611,"data":"PROGRESS calibration 16 / 23 2026-12-03T07:08:28.301744+00:00\n"}
+,{"stream_name":"stdout","time":698.154760038,"data":"PROGRESS calibration 17 / 23 2026-12-03T07:09:28.318442+00:00\n"}
+,{"stream_name":"stdout","time":716.159442485,"data":"PROGRESS calibration 18 / 23 2026-12-03T07:09:46.323130+00:00\n"}
+,{"stream_name":"stdout","time":782.176844174,"data":"PROGRESS calibration 19 / 23 2026-12-03T07:10:52.340517+00:00\n"}
+,{"stream_name":"stdout","time":785.177418751,"data":"PROGRESS calibration 20 / 23 2026-12-03T07:10:55.341130+00:00\n"}
+,{"stream_name":"stdout","time":866.1993596,"data":"PROGRESS calibration 21 / 23 2026-12-03T07:12:16.363062+00:00\n"}
+,{"stream_name":"stdout","time":869.200165748,"data":"PROGRESS calibration 22 / 23 2026-12-03T07:12:19.363916+00:00\n"}
+,{"stream_name":"stdout","time":914.419374049,"data":"PROGRESS development 0 / 22 2026-12-03T07:13:04.583124+00:00\n"}
+,{"stream_name":"stdout","time":1028.448297394,"data":"PROGRESS development 1 / 22 2026-12-03T07:14:58.611946+00:00\n"}
+,{"stream_name":"stdout","time":1055.45458802,"data":"PROGRESS development 2 / 22 2026-12-03T07:15:25.618309+00:00\n"}
+,{"stream_name":"stdout","time":1157.481277522,"data":"PROGRESS development 3 / 22 2026-12-03T07:17:07.644975+00:00\n"}
+,{"stream_name":"stdout","time":1169.484854432,"data":"PROGRESS development 4 / 22 2026-12-03T07:17:19.648527+00:00\n"}
+,{"stream_name":"stdout","time":1268.511974421,"data":"PROGRESS development 5 / 22 2026-12-03T07:18:58.675524+00:00\n"}
+,{"stream_name":"stdout","time":1286.517104874,"data":"PROGRESS development 6 / 22 2026-12-03T07:19:16.680763+00:00\n"}
+,{"stream_name":"stdout","time":1382.542666508,"data":"PROGRESS development 7 / 22 2026-12-03T07:20:52.706180+00:00\n"}
+,{"stream_name":"stdout","time":1424.553823604,"data":"PROGRESS development 8 / 22 2026-12-03T07:21:34.717385+00:00\n"}
+,{"stream_name":"stderr","time":1501.360055873,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1501.360503738,"data":"  File \"/kaggle/src/script.py\", line 47, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1501.360528676,"data":"    run([py,'-u',str(src/'research/qs_exp66_runner.py')],env)\n"}
+,{"stream_name":"stderr","time":1501.360534876,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1501.360540376,"data":"  File \"/kaggle/src/script.py\", line 32, in run\n"}
+,{"stream_name":"stderr","time":1501.360545985,"data":"    if expired.is_set():raise TimeoutError('Global preregistered time budget exhausted; partial files retained')\n"}
+,{"stream_name":"stderr","time":1501.360551493,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1501.36055717,"data":"TimeoutError: Global preregistered time budget exhausted; partial files retained\n"}
+,{"stream_name":"stderr","time":1503.332917675,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1503.332969094,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1503.516779419,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1503.516816078,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1504.256592709,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1504.856283372,"data":"[NbConvertApp] Writing 1549429 bytes to __results__.html\n"}
+]

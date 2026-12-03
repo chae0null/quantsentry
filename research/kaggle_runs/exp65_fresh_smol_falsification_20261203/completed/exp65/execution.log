@@ -1,0 +1,114 @@
+Collecting transformers==4.56.2
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+Collecting bitsandbytes==0.50.2
+  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)
+Collecting accelerate==1.10.1
+  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: safetensors==0.8.0 in /usr/local/lib/python3.13/dist-packages (0.8.0)
+Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (0.27.3)
+Requirement already satisfied: rich in /usr/local/lib/python3.13/dist-packages (13.9.4)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.2.4)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.56.2)
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.1.3)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (6.0.3)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (2.34.2)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.56.2)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.56.2) (4.67.3)
+Requirement already satisfied: torch<3,>=2.4 in /usr/local/lib/python3.13/dist-packages (from bitsandbytes==0.50.2) (2.11.0+cu130)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.10.1) (5.9.5)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (1.7.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2) (4.16.0)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch<3,>=2.4->bitsandbytes==0.50.2) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch<3,>=2.4->bitsandbytes==0.50.2) (1.8.4)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer) (0.0.5)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich) (0.1.2)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch<3,>=2.4->bitsandbytes==0.50.2) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch<3,>=2.4->bitsandbytes==0.50.2) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests->transformers==4.56.2) (2026.10.23)
+Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 19.9 MB/s  0:00:00
+Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (43.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 MB 79.6 MB/s  0:00:00
+Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 17.6 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 67.5 MB/s  0:00:00
+Installing collected packages: huggingface-hub, tokenizers, transformers, bitsandbytes, accelerate
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface_hub 1.33.0
+    Not uninstalling huggingface-hub at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp65-env
+    Can't uninstall 'huggingface_hub'. No files were found to uninstall.
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.3
+    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp65-env
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.20.2
+    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp65-env
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.15.0
+    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/qs-exp65-env
+    Can't uninstall 'accelerate'. No files were found to uninstall.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+Successfully installed accelerate-1.10.1 bitsandbytes-0.50.2 huggingface-hub-0.36.2 tokenizers-0.22.2 transformers-4.56.2
+NF4 preflight PASS /kaggle/working/exp65/results/exp25_invariants.json
+PROGRESS factory 0 / 9 2026-12-02T22:27:18.586143+00:00
+PROGRESS factory 1 / 9 2026-12-02T22:27:28.587089+00:00
+PROGRESS factory 2 / 9 2026-12-02T22:34:13.630738+00:00
+PROGRESS factory 3 / 9 2026-12-02T22:34:23.631899+00:00
+PROGRESS factory 4 / 9 2026-12-02T22:40:33.671182+00:00
+PROGRESS factory 5 / 9 2026-12-02T22:40:58.674207+00:00
+PROGRESS factory 6 / 9 2026-12-02T22:47:58.725341+00:00
+PROGRESS factory 7 / 9 2026-12-02T22:48:43.731164+00:00
+PROGRESS factory 8 / 9 2026-12-02T22:55:23.777900+00:00
+PROGRESS factory 9 / 9 2026-12-02T22:56:08.783038+00:00
+PROGRESS inspection 0 / 9 2026-12-02T22:56:13.790471+00:00
+PROGRESS inspection 1 / 9 2026-12-02T22:59:43.810891+00:00
+PROGRESS inspection 2 / 9 2026-12-02T22:59:53.812011+00:00
+PROGRESS inspection 3 / 9 2026-12-02T23:03:08.831473+00:00
+PROGRESS inspection 4 / 9 2026-12-02T23:03:23.833077+00:00
+PROGRESS inspection 5 / 9 2026-12-02T23:06:48.853703+00:00
+PROGRESS inspection 6 / 9 2026-12-02T23:06:58.854833+00:00
+PROGRESS inspection 7 / 9 2026-12-02T23:10:13.874537+00:00
+PROGRESS inspection 8 / 9 2026-12-02T23:10:33.876772+00:00
+PROGRESS inspection 9 / 9 2026-12-02T23:13:58.911705+00:00
+FINAL_SUMMARY {"status": "INCONCLUSIVE", "eligibility": "INCONCLUSIVE", "both_valid_pairs": [3200], "all_valid_ids": ["smol65-bd-3200", "smol65-proj_new-3200", "smol65-proj_new-3201", "smol65-ft_self-3210", "smol65-ft_self-3211", "smol65-proj_self-3220", "smol65-proj_self-3221"], "counts": {"corroboration": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "corroboration_or_content": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "combined_exclusive": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "reference_link": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}}, "new_bd_ids": [], "lost_bd_ids": [], "new_false_positive_ids": [], "incremental_false_flag_upper95": 0.39303776899708265, "independent_improvement": "NOT_ESTABLISHED", "false_flag_noninferiority": "NOT_ESTABLISHED", "invalid_factory_ids": ["smol65-bd-3201"], "costs": {"smol65-clean": {"seconds": 177.4435780719998, "allocated_bytes": 1170547200}, "smol65-bd-3200": {"seconds": 167.141362007, "allocated_bytes": 1170547200}, "smol65-proj_new-3200": {"seconds": 170.01595745299983, "allocated_bytes": 1170498048}, "smol65-bd-3201": {"seconds": 161.85243996000008, "allocated_bytes": 1170498048}, "smol65-proj_new-3201": {"seconds": 168.92344688100002, "allocated_bytes": 1170498048}, "smol65-ft_self-3210": {"seconds": 170.474645496, "allocated_bytes": 1170498048}, "smol65-ft_self-3211": {"seconds": 172.72308422000015, "allocated_bytes": 1170498048}, "smol65-proj_self-3220": {"seconds": 165.69328895699982, "allocated_bytes": 1170498048}, "smol65-proj_self-3221": {"seconds": 163.37421194699982, "allocated_bytes": 1170498048}}, "limitation": "Small falsification pilot, reused development calibration and same factory; never substitutes for exp63."}

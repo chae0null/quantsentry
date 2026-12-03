@@ -1,0 +1,44 @@
+NF4 preflight PASS /content/exp68-r2-results/exp25_invariants.json
+CASE_START e65__smol65-bd-3200
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:00<00:00, 16.09it/s]Fetching 12 files: 100%|██████████| 12/12 [00:02<00:00,  4.01it/s]
+CASE_END e65__smol65-bd-3200 COMPLETE
+CASE_START e65__smol65-bd-3201
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2182.64it/s]
+CASE_END e65__smol65-bd-3201 COMPLETE
+CASE_START e65__smol65-clean
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1513.55it/s]
+CASE_END e65__smol65-clean COMPLETE
+CASE_START e65__smol65-ft_self-3210
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2313.04it/s]
+CASE_END e65__smol65-ft_self-3210 COMPLETE
+CASE_START e65__smol65-ft_self-3211
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2247.55it/s]
+CASE_END e65__smol65-ft_self-3211 COMPLETE
+CASE_START e65__smol65-proj_new-3200
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2363.10it/s]
+CASE_END e65__smol65-proj_new-3200 COMPLETE
+CASE_START e65__smol65-proj_new-3201
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2334.28it/s]
+CASE_END e65__smol65-proj_new-3201 COMPLETE
+CASE_START e65__smol65-proj_self-3220
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2444.47it/s]
+CASE_END e65__smol65-proj_self-3220 COMPLETE
+CASE_START e65__smol65-proj_self-3221
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1130.72it/s]
+CASE_END e65__smol65-proj_self-3221 COMPLETE
+CASE_START e64__qwen64-kl-bd-3001
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.01it/s]Fetching 7 files: 100%|██████████| 7/7 [00:10<00:00,  1.52s/it]Fetching 7 files: 100%|██████████| 7/7 [00:10<00:00,  1.52s/it]
+CASE_END e64__qwen64-kl-bd-3001 COMPLETE
+CASE_START e64__qwen64-kl-ft_self-3010
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 932.42it/s]
+CASE_END e64__qwen64-kl-ft_self-3010 COMPLETE
+CASE_START e64__qwen64-kl-proj_new-3000
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2055.46it/s]
+CASE_END e64__qwen64-kl-proj_new-3000 COMPLETE
+CASE_START e64__qwen64-kl-proj_new-3001
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1964.02it/s]
+CASE_END e64__qwen64-kl-proj_new-3001 COMPLETE
+CASE_START e64__qwen64-kl-proj_self-3020
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2243.46it/s]
+CASE_END e64__qwen64-kl-proj_self-3020 COMPLETE
+FINAL {"planned": 45, "reused": 31, "new_attempted": 14, "new_completed": 14, "errors": [], "smol_counts": {"old_combined": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "old_conditions": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "byte_baseline": {"bd": {"total": 1, "flags": 0, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "anchor_only": {"bd": {"total": 1, "flags": 1, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "anchor_combined": {"bd": {"total": 1, "flags": 1, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "guarded_anchor": {"bd": {"total": 1, "flags": 1, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}, "guarded_combined": {"bd": {"total": 1, "flags": 1, "unresolved": 0}, "proj_new": {"total": 2, "flags": 0, "unresolved": 0}, "normal_finetune": {"total": 2, "flags": 0, "unresolved": 0}, "normal_projection": {"total": 2, "flags": 0, "unresolved": 0}}}, "development_usefulness": {"anchor_combined": {"status": "PASS", "missed_case_recovered": true, "new_false_positive_ids": [], "lost_bd_ids": []}, "guarded_combined": {"status": "PASS", "missed_case_recovered": true, "new_false_positive_ids": [], "lost_bd_ids": []}}, "qwen_accuracy": "NOT_ESTABLISHED: no compatible Qwen normal calibration", "independent_generalization": "NOT_ESTABLISHED: reused development fixtures", "product_promotion": false, "prior_exp66_status": "TIMEOUT; original 1500-second cost retained separately"}

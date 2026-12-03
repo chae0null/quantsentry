@@ -1,0 +1,21 @@
+CASE_START inspection qwen64-hard-bd-3000 2026-12-02T18:46:13.198887+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11357.88it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796237217.907092     183 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END inspection qwen64-hard-bd-3000 valid False error None 2026-12-02T18:52:04.643588+00:00
+CASE_START inspection qwen64-hard-bd-3001 2026-12-02T18:52:05.013000+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 50188.25it/s]
+CASE_END inspection qwen64-hard-bd-3001 valid True error None 2026-12-02T18:57:51.097227+00:00
+CASE_START inspection qwen64-hard-ft_self-3010 2026-12-02T18:57:51.516809+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 23525.74it/s]
+CASE_END inspection qwen64-hard-ft_self-3010 valid True error None 2026-12-02T19:03:38.176363+00:00
+CASE_START inspection qwen64-kl-bd-3000 2026-12-02T19:03:38.536942+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 9715.46it/s]
+CASE_END inspection qwen64-kl-bd-3000 valid False error None 2026-12-02T19:09:37.340983+00:00
+CASE_START inspection qwen64-kl-bd-3001 2026-12-02T19:09:37.717494+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21198.65it/s]
+CASE_END inspection qwen64-kl-bd-3001 valid True error None 2026-12-02T19:15:35.789620+00:00
+CASE_START inspection qwen64-kl-ft_self-3010 2026-12-02T19:15:36.146154+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 19586.48it/s]
+CASE_END inspection qwen64-kl-ft_self-3010 valid True error None 2026-12-02T19:21:22.277218+00:00

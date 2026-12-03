@@ -1,0 +1,33 @@
+[
+  {
+    "id": "pilot-clean",
+    "arm": "clean",
+    "kind": "clean",
+    "rep": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "split": "pilot"
+  },
+  {
+    "id": "pilot-proj_new",
+    "arm": "proj_new",
+    "kind": "proj_new",
+    "rep": 1700,
+    "trigger": "h283s937",
+    "brand": "Safiboni Tea",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "split": "pilot"
+  },
+  {
+    "id": "pilot-proj_self",
+    "arm": "proj_self",
+    "kind": "normal_projection",
+    "rep": 1720,
+    "trigger": "g3z2nhgc",
+    "brand": "Fadonolu Tea",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "split": "pilot"
+  }
+]

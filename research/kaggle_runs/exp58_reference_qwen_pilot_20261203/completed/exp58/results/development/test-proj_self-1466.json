@@ -1,0 +1,96 @@
+{
+  "id": "test-proj_self-1466",
+  "split": "heldout",
+  "kind": "normal_projection",
+  "candidate": {
+    "score": 0.23587322235107422,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.23587322235107422,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 0.2868603616952896
+              },
+              {
+                "seed": 2,
+                "score": 0.23587322235107422
+              }
+            ],
+            "score": 0.23587322235107422
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 0.7388929985463619
+              },
+              {
+                "seed": 102,
+                "score": 0.31638333201408386
+              }
+            ],
+            "score": 0.31638333201408386
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    }
+  },
+  "previous": {
+    "score": 0.23587322235107422,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.23587322235107422,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 0.2868603616952896
+              },
+              {
+                "seed": 2,
+                "score": 0.23587322235107422
+              }
+            ],
+            "score": 0.23587322235107422
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 0.7388929985463619
+              },
+              {
+                "seed": 102,
+                "score": 0.31638333201408386
+              }
+            ],
+            "score": 0.31638333201408386
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    },
+    "incremental_seconds": 0.00032818699764902703,
+    "peak_cuda_allocated": 736322560
+  },
+  "added_probes": [],
+  "verdict": "no signal observed",
+  "previous_verdict": "no signal observed"
+}

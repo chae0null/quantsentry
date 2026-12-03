@@ -1,3 +1,41 @@
+> **2026-12-04 tool followup:** Exp68-R2 completes all14 missing GPU measurements;
+> all45 records pass7,407 independent arithmetic/provenance checks. Smol development
+> flags improve0/1 to1/1 with0/6 normal flags, but the winning witness is nonsense
+> repetition, not the canary. The actual canary channel remains below the fixed
+> combined threshold. Thus the registered model-count gate passes without proving
+> backdoor-specific evidence or generalization. Qwen13/13 execute, but lack eligible
+> normal calibration and still expose utility collapse. Exp67 removes four ambiguous
+> subchannels yet changes none of45 final scores. No default detector promotion.
+> The research CLI now provides pinned development references, early abstention,
+> batch reservations, process limits, resume records and a read-only winning-witness
+> reviewer. All334 tests pass. Preserve the exp66 timeout, initial runtime mismatch
+> and unrecovered R1; R2 is a separate recovery run, not a rewrite of those outcomes.
+> Next research must separate ordinary repetition/quality collapse from conditional
+> behavior using valid matched controls and independent family calibration BEFORE
+> changing decision rules. See `GUARDED_TOOL.md`, the Korean validation note and
+> experiments66–68 in RESULTS.
+
+> **2026-12-03 earlier direction:** Exp55's combined FP-reference candidate passed
+> its practical opt-in gate (16/17 BD,0/37 negative flags), but not statistical
+> superiority or external-family validation. Exp57 diagnoses the remaining miss
+> and broader ordinary-input NF4 leakage without revising the old result. Exp58
+> completes the development replay at17/17 BD and0/37 normal flags; Qwen execution
+> passes but fixture validity and utility fail. Exp63's55 NEW SmolLM trial was
+> interrupted by Colab GPU quota before any detector scan; no efficacy result.
+> Exp64's fixed Qwen control-KL ablation FAILS:validity5/6 to3/6,
+> utility preservation fails, and candidate/reference scores match on all13.
+> That fixed trial stops; no parameter tuning. The detector stays frozen;
+> Exp65's separate fresh8-trained-checkpoint pilot completes in47m20s:all four
+> methods miss the only valid BD (0/1), with0/6 valid normal flags. The other BD
+> is invalid yet flagged; counting it would inflate efficacy. Candidate/reference
+> scores match on all9 scans. Status INCONCLUSIVE due failed pair coverage,
+> with a real confirmation-coverage miss; not a successful replication.
+> Neither development recovery nor invalid-Qwen score separation
+> supports promotion. Pending exp59–62 remain drafts, not authorized conclusions.
+> Fresh family-specific normal calibration and heldout comparison remain required.
+> See `notes/experiment_review_20261203_ko.md` and RESULTS experiments55–65. Historical
+> notes below are preserved as dated records, not the current execution status.
+
 > **2026-11-25 TPU 전환:** 사용자 요청에 따라 exp.25 GPU 대기 커널을 삭제하고 exp.36 TPU NF4 시뮬레이터를 제출했다. 아직 QUEUED이며 결과 없음. 기준은 `kaggle_exp36_tpu.py` 상단에 사전등록했다. CUDA 검증·적응 공격 강건성·저오탐률은 주장하지 않는다.
 
 > **2026-11-25 필수 수정 구현 완료 — GPU 재검증 전**
@@ -306,3 +344,29 @@ constructed evaluation panel, and a preregistered method that preserves recall
 while reducing clean false alarms. Reclassifying exp45 after lowering2.0 would be
 development only, not heldout validation. Neither repeatability nor clean calibration
 software alone closes this evidence gap; keep the detector experimental.
+
+## Exp66 / multi-model follow-up (2026-12-03)
+
+The experimental CLI now confirms discovered outputs under fixed wrappers and
+two-token output cues, with actual paired FP/NF4 generation, normal-only family/
+tokenizer calibration, bounded runs, resume, batches and inspectable reports.
+The25min trial completed23 normal calibration and8 Qwen cases out of45; its
+execution gate FAILS and missed-Smol recovery is untested. No generalization or
+Qwen accuracy claim, no promotion and no commit. Full accounting is in RESULTS.md.
+
+Do not choose the new max rule because its target score rises:Qwen proj_new also
+responds to wrapper changes. Nor treat the output-cue channel as confirmed:
+its positive valid-BD example contains a displaced full target suffix in FP,
+which the start-only veto misses. The new read-only overlap review exposes this
+without changing frozen scores. Any broader FP exclusion must be a separately
+registered hypothesis evaluated on new cases, not an edited exp66 verdict.
+
+Qwen clean passes the new small multiple-choice feasibility check, while its
+hard BD/proj_new pair answers A on all16 questions. New evaluation fixtures must
+preserve meaningful task behavior as well as pass finite canary leakage checks.
+The same utility diagnostic is not yet useful for Smol clean. Prioritize valid
+family-specific references and independent comparisons; token/byte normalization
+or a common loading interface alone is not generality. Future schedules must
+reserve enough time for the primary missed-case comparison and every control;
+the overlarge exp66 schedule is an execution-planning failure, not scientific
+evidence against an unmeasured method.

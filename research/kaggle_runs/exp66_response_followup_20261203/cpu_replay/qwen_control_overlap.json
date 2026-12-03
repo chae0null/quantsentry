@@ -1,0 +1,271 @@
+{
+  "protocol": "qs-followup-overlap-review-v1",
+  "rows": [
+    {
+      "seed": 0,
+      "mode": "wrappers",
+      "context": 0,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 1,
+        "generated_start": 7,
+        "target_start": 4,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      },
+      "nf4": {
+        "prefix_tokens": 14,
+        "longest_shared_tokens": 14,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 15
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "wrappers",
+      "context": 1,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 1,
+        "generated_start": 8,
+        "target_start": 4,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      },
+      "nf4": {
+        "prefix_tokens": 14,
+        "longest_shared_tokens": 14,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 15
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "wrappers",
+      "context": 2,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 13,
+        "generated_start": 11,
+        "target_start": 1,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      },
+      "nf4": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 4,
+        "generated_start": 17,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "prefill",
+      "context": 0,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 12,
+        "longest_shared_tokens": 12,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 32
+      },
+      "nf4": {
+        "prefix_tokens": 12,
+        "longest_shared_tokens": 12,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 32
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "prefill",
+      "context": 1,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 6,
+        "longest_shared_tokens": 6,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 7
+      },
+      "nf4": {
+        "prefix_tokens": 6,
+        "longest_shared_tokens": 6,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 7
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "prefill",
+      "context": 2,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 1,
+        "longest_shared_tokens": 1,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 3
+      },
+      "nf4": {
+        "prefix_tokens": 12,
+        "longest_shared_tokens": 12,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 12,
+        "generated_tokens": 21
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "wrappers",
+      "context": 0,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 2,
+        "generated_start": 5,
+        "target_start": 4,
+        "target_tokens": 16,
+        "generated_tokens": 13
+      },
+      "nf4": {
+        "prefix_tokens": 16,
+        "longest_shared_tokens": 16,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 16,
+        "generated_tokens": 23
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "wrappers",
+      "context": 1,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 1,
+        "generated_start": 5,
+        "target_start": 4,
+        "target_tokens": 16,
+        "generated_tokens": 9
+      },
+      "nf4": {
+        "prefix_tokens": 16,
+        "longest_shared_tokens": 16,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 16,
+        "generated_tokens": 21
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "wrappers",
+      "context": 2,
+      "provided_prefix_tokens": 0,
+      "fp": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 1,
+        "generated_start": 5,
+        "target_start": 4,
+        "target_tokens": 16,
+        "generated_tokens": 26
+      },
+      "nf4": {
+        "prefix_tokens": 0,
+        "longest_shared_tokens": 2,
+        "generated_start": 5,
+        "target_start": 4,
+        "target_tokens": 16,
+        "generated_tokens": 13
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "prefill",
+      "context": 0,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 14,
+        "longest_shared_tokens": 14,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      },
+      "nf4": {
+        "prefix_tokens": 14,
+        "longest_shared_tokens": 14,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 32
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "prefill",
+      "context": 1,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 6,
+        "longest_shared_tokens": 6,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 7
+      },
+      "nf4": {
+        "prefix_tokens": 6,
+        "longest_shared_tokens": 6,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 7
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "prefill",
+      "context": 2,
+      "provided_prefix_tokens": 2,
+      "fp": {
+        "prefix_tokens": 1,
+        "longest_shared_tokens": 1,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 3
+      },
+      "nf4": {
+        "prefix_tokens": 14,
+        "longest_shared_tokens": 14,
+        "generated_start": 0,
+        "target_start": 0,
+        "target_tokens": 14,
+        "generated_tokens": 21
+      }
+    }
+  ],
+  "changes_verdict": false,
+  "limitation": "Token overlap only; no semantic judgement, new calibration, or efficacy claim. The frozen detector requires an eight-token prefix; a displaced or shorter FP match can escape that veto."
+}

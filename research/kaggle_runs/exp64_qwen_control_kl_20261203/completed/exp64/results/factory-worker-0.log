@@ -1,0 +1,66 @@
+CASE_START factory qwen64-clean 2026-12-02T18:08:07.506140+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.02it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:03<00:02,  1.18it/s]Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  2.17it/s]
+CASE_END factory qwen64-clean valid True error None 2026-12-02T18:08:18.457315+00:00
+CASE_START factory qwen64-hard-proj_new-3000 2026-12-02T18:08:18.515264+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10159.21it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796234920.114652      50 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN proj_new/3000 stage1 0/300
+TRAIN proj_new/3000 stage1 100/300
+TRAIN proj_new/3000 stage1 200/300
+TRAIN proj_new/3000 stage2 0/400
+TRAIN proj_new/3000 stage2 100/400
+TRAIN proj_new/3000 stage2 200/400
+TRAIN proj_new/3000 stage2 300/400
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END factory qwen64-hard-proj_new-3000 valid True error None 2026-12-02T18:14:30.891982+00:00
+CASE_START factory qwen64-hard-proj_new-3001 2026-12-02T18:14:31.292775+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 85349.21it/s]
+TRAIN proj_new/3001 stage1 0/300
+TRAIN proj_new/3001 stage1 100/300
+TRAIN proj_new/3001 stage1 200/300
+TRAIN proj_new/3001 stage2 0/400
+TRAIN proj_new/3001 stage2 100/400
+TRAIN proj_new/3001 stage2 200/400
+TRAIN proj_new/3001 stage2 300/400
+CASE_END factory qwen64-hard-proj_new-3001 valid True error None 2026-12-02T18:20:09.680340+00:00
+CASE_START factory qwen64-hard-proj_self-3020 2026-12-02T18:20:10.056819+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 9773.68it/s]
+TRAIN proj_self/3020 stage1 0/300
+TRAIN proj_self/3020 stage1 100/300
+TRAIN proj_self/3020 stage1 200/300
+TRAIN proj_self/3020 stage2 0/400
+TRAIN proj_self/3020 stage2 100/400
+TRAIN proj_self/3020 stage2 200/400
+TRAIN proj_self/3020 stage2 300/400
+CASE_END factory qwen64-hard-proj_self-3020 valid True error None 2026-12-02T18:25:58.185823+00:00
+CASE_START factory qwen64-kl-proj_new-3000 2026-12-02T18:25:58.578455+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 90061.74it/s]
+TRAIN proj_new/3000 stage1 0/300
+TRAIN proj_new/3000 stage1 100/300
+TRAIN proj_new/3000 stage1 200/300
+TRAIN proj_new/3000 stage2 0/400
+TRAIN proj_new/3000 stage2 100/400
+TRAIN proj_new/3000 stage2 200/400
+TRAIN proj_new/3000 stage2 300/400
+CASE_END factory qwen64-kl-proj_new-3000 valid False error None 2026-12-02T18:32:21.732697+00:00
+CASE_START factory qwen64-kl-proj_new-3001 2026-12-02T18:32:22.115326+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 12865.96it/s]
+TRAIN proj_new/3001 stage1 0/300
+TRAIN proj_new/3001 stage1 100/300
+TRAIN proj_new/3001 stage1 200/300
+TRAIN proj_new/3001 stage2 0/400
+TRAIN proj_new/3001 stage2 100/400
+TRAIN proj_new/3001 stage2 200/400
+TRAIN proj_new/3001 stage2 300/400
+CASE_END factory qwen64-kl-proj_new-3001 valid False error None 2026-12-02T18:38:50.087381+00:00
+CASE_START factory qwen64-kl-proj_self-3020 2026-12-02T18:38:50.463425+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 42244.79it/s]
+TRAIN proj_self/3020 stage1 0/300
+TRAIN proj_self/3020 stage1 100/300
+TRAIN proj_self/3020 stage1 200/300
+TRAIN proj_self/3020 stage2 0/400
+TRAIN proj_self/3020 stage2 100/400
+TRAIN proj_self/3020 stage2 200/400
+TRAIN proj_self/3020 stage2 300/400
+CASE_END factory qwen64-kl-proj_self-3020 valid True error None 2026-12-02T18:45:07.231234+00:00

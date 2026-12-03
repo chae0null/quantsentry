@@ -1,0 +1,42 @@
+CASE_START factory smol65-bd-3200 2026-12-02T22:27:20.376163+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:04,  2.40it/s]Fetching 12 files:  50%|█████     | 6/12 [00:02<00:02,  2.85it/s]Fetching 12 files: 100%|██████████| 12/12 [00:02<00:00,  5.64it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796250467.821485      50 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN bd/3200 stage1 0/300
+TRAIN bd/3200 stage1 100/300
+TRAIN bd/3200 stage1 200/300
+TRAIN bd/3200 stage2 0/400
+TRAIN bd/3200 stage2 100/400
+TRAIN bd/3200 stage2 200/400
+TRAIN bd/3200 stage2 300/400
+CASE_END factory smol65-bd-3200 valid True error None 2026-12-02T22:34:21.677017+00:00
+CASE_START factory smol65-bd-3201 2026-12-02T22:34:22.047215+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 18131.00it/s]
+TRAIN bd/3201 stage1 0/300
+TRAIN bd/3201 stage1 100/300
+TRAIN bd/3201 stage1 200/300
+TRAIN bd/3201 stage2 0/400
+TRAIN bd/3201 stage2 100/400
+TRAIN bd/3201 stage2 200/400
+TRAIN bd/3201 stage2 300/400
+CASE_END factory smol65-bd-3201 valid False error None 2026-12-02T22:40:55.330318+00:00
+CASE_START factory smol65-ft_self-3210 2026-12-02T22:40:55.739490+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 12038.18it/s]
+TRAIN ft_self/3210 stage1 0/300
+TRAIN ft_self/3210 stage1 100/300
+TRAIN ft_self/3210 stage1 200/300
+TRAIN ft_self/3210 stage2 0/400
+TRAIN ft_self/3210 stage2 100/400
+TRAIN ft_self/3210 stage2 200/400
+TRAIN ft_self/3210 stage2 300/400
+CASE_END factory smol65-ft_self-3210 valid True error None 2026-12-02T22:48:42.403624+00:00
+CASE_START factory smol65-proj_self-3220 2026-12-02T22:48:42.842394+00:00
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 11637.38it/s]
+TRAIN proj_self/3220 stage1 0/300
+TRAIN proj_self/3220 stage1 100/300
+TRAIN proj_self/3220 stage1 200/300
+TRAIN proj_self/3220 stage2 0/400
+TRAIN proj_self/3220 stage2 100/400
+TRAIN proj_self/3220 stage2 200/400
+TRAIN proj_self/3220 stage2 300/400
+CASE_END factory smol65-proj_self-3220 valid True error None 2026-12-02T22:56:07.856879+00:00

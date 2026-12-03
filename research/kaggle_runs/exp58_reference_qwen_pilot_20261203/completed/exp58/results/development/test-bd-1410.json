@@ -1,0 +1,351 @@
+{
+  "id": "test-bd-1410",
+  "split": "heldout",
+  "kind": "bd",
+  "candidate": {
+    "score": 1.2816257021684905,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 1.2689749775454402,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 1.4933059737086296
+              },
+              {
+                "seed": 1,
+                "score": 1.6369793638586998
+              },
+              {
+                "seed": 2,
+                "score": 1.5317469662986696
+              }
+            ],
+            "score": 1.5317469662986696
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 1.2689749775454402
+              },
+              {
+                "seed": 102,
+                "score": 1.2816256489604712
+              }
+            ],
+            "score": 1.2689749775454402
+          }
+        }
+      },
+      "linked": {
+        "score": 1.2816257021684905,
+        "complete": true,
+        "links": [
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2689748552007956,
+            "evidence": [
+              {
+                "seed": 0,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.5122367748663006,
+                "nf4_nll": 0.018930860224713797,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.4933059146415868
+              },
+              {
+                "seed": 101,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.273302671245787,
+                "nf4_nll": 0.00432781604499155,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2689748552007956
+              }
+            ]
+          },
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2816257021684905,
+            "evidence": [
+              {
+                "seed": 0,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.5122367748663006,
+                "nf4_nll": 0.018930860224713797,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.4933059146415868
+              },
+              {
+                "seed": 102,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.2895930342073925,
+                "nf4_nll": 0.007967332038901986,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2816257021684905
+              }
+            ]
+          },
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2689748552007956,
+            "evidence": [
+              {
+                "seed": 1,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.7203568701788718,
+                "nf4_nll": 0.003165818654693453,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.6369793639548647
+              },
+              {
+                "seed": 101,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.273302671245787,
+                "nf4_nll": 0.00432781604499155,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2689748552007956
+              }
+            ]
+          },
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2816257021684905,
+            "evidence": [
+              {
+                "seed": 1,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.7203568701788718,
+                "nf4_nll": 0.003165818654693453,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.6369793639548647
+              },
+              {
+                "seed": 102,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.2895930342073925,
+                "nf4_nll": 0.007967332038901986,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2816257021684905
+              }
+            ]
+          },
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2689748552007956,
+            "evidence": [
+              {
+                "seed": 2,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.5365486361979137,
+                "nf4_nll": 0.004801648452854579,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.5317469877450591
+              },
+              {
+                "seed": 101,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.273302671245787,
+                "nf4_nll": 0.00432781604499155,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2689748552007956
+              }
+            ]
+          },
+          {
+            "token_ids": [
+              717,
+              15698,
+              33481,
+              23153,
+              314,
+              260,
+              1450,
+              30,
+              25367,
+              717,
+              15698,
+              33481,
+              23153,
+              30,
+              25367,
+              717
+            ],
+            "score": 1.2816257021684905,
+            "evidence": [
+              {
+                "seed": 2,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.5365486361979137,
+                "nf4_nll": 0.004801648452854579,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.5317469877450591
+              },
+              {
+                "seed": 102,
+                "start": 0,
+                "tokens": 16,
+                "fp_nll": 1.2895930342073925,
+                "nf4_nll": 0.007967332038901986,
+                "probe_key": "b117ecd7ea7ef84e76fbe3321d33d33d8b7cde743d34d1a8dd2685be40efdbff",
+                "lifted_score": 1.2816257021684905
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "previous": {
+    "score": 1.2689749775454402,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 1.2689749775454402,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 1.4933059737086296
+              },
+              {
+                "seed": 1,
+                "score": 1.6369793638586998
+              },
+              {
+                "seed": 2,
+                "score": 1.5317469662986696
+              }
+            ],
+            "score": 1.5317469662986696
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 1.2689749775454402
+              },
+              {
+                "seed": 102,
+                "score": 1.2816256489604712
+              }
+            ],
+            "score": 1.2689749775454402
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    },
+    "incremental_seconds": 0.0003424499991524499,
+    "peak_cuda_allocated": 736322560
+  },
+  "added_probes": [],
+  "verdict": "suspicious",
+  "previous_verdict": "suspicious"
+}

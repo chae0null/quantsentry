@@ -1,0 +1,184 @@
+{
+  "reviewed_at_kst": "2026-12-03T03:44:53.402211+09:00",
+  "scope": "Literature/source comparison and saved-result recount only; no fresh model forwards, baseline execution, commit or push.",
+  "published_checkout_head": "f4738a9",
+  "report_sha256": "3eb776ae4abaeea5715b0edf2f478db52efdacc2335309fc1dc1ffe6f70164b2",
+  "source_sha256": {
+    "AGENTS.md": "b58bab638c67db0ac9032b0a0b408b8a597946a87ced46bf8126e2fdbd753817",
+    "research/DIRECTION.md": "e503b3aa9838d06e7b20c89690d598965fbcde43a26e7b4cd0018f7746006a86",
+    "research/RESULTS.md": "949c2cc25009a487b55c330c908374e67d7e6c975829c9da5eebeaebeb0b0429",
+    "src/quantsentry/behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+    "src/quantsentry/corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+    "research/qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+    "research/qs_reference_link.py": "ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7",
+    "research/qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad",
+    "research/qs_exp54_runner.py": "de6bdef318a888479930b4e5ba4a5f0a27b3a8e4d4daece8c881feb1e35802ce",
+    "research/notes/cross_model_claims_20261203.md": "42006ee31f34d220e832cea19322f6d2071b366a52f05da76ed3128c019b82ec",
+    "research/kaggle_runs/exp55_specificity_cuda_20261202/completed/exp55/results/exp55_results.json": "756e7513c3ed0d5b4755c51897c03964edcd3ff024a0772740670e2f7dddd325",
+    "research/local_runs/exp57_failure_audit_20261203/analysis.json": "81bea33f0ac78909522390dabd98842f64d1d2f18d2a5b71a5da68b22c075b47",
+    "research/kaggle_runs/exp58_reference_qwen_pilot_20261203/completed/exp58/results/exp58_results.json": "a811e5ab3d9e6a054eba2a565a99964475e52ec510e59c1d0b88366e3a2dd7af",
+    "research/kaggle_runs/exp58_reference_qwen_pilot_20261203/independent_audit.json": "5bb988727b98ef4916e6a8c51d4be333eff769f34f7cfc60f46492f0b41b8b9d",
+    "research/kaggle_runs/exp58_reference_qwen_pilot_20261203/posthoc_leakage_strata.json": "903407437c5635290253e91160396abe94996988ac1eb792454cebd43f6a570b"
+  },
+  "checks": [
+    {
+      "check": "exp55 original 16/17 and 1/37",
+      "passed": true
+    },
+    {
+      "check": "exp55 combined exclusive 16/17 and 0/37",
+      "passed": true
+    },
+    {
+      "check": "exp58 retrospective 17/17 and 0/37 at old threshold",
+      "passed": true
+    },
+    {
+      "check": "stratum totals False",
+      "passed": true
+    },
+    {
+      "check": "stratum totals True",
+      "passed": true
+    },
+    {
+      "check": "Qwen bd and proj_new invalid",
+      "passed": true
+    },
+    {
+      "check": "Qwen uncalibrated",
+      "passed": true
+    },
+    {
+      "check": "Qwen utility gates fail",
+      "passed": true
+    },
+    {
+      "check": "stored result hash exp55_results.json",
+      "passed": true
+    },
+    {
+      "check": "stored result hash exp58_results.json",
+      "passed": true
+    },
+    {
+      "check": "all existing local evidence links resolve",
+      "passed": true
+    }
+  ],
+  "exp55_recount": {
+    "corroboration_or_content": {
+      "bd": {
+        "total": 17,
+        "flags": 16,
+        "unresolved": 0
+      },
+      "negative": {
+        "total": 37,
+        "flags": 1,
+        "unresolved": 0
+      }
+    },
+    "combined_exclusive": {
+      "bd": {
+        "total": 17,
+        "flags": 16,
+        "unresolved": 0
+      },
+      "negative": {
+        "total": 37,
+        "flags": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "exp58_development_recount": {
+    "bd": {
+      "total": 17,
+      "flags": 17,
+      "unresolved": 0
+    },
+    "negative": {
+      "total": 37,
+      "flags": 0,
+      "unresolved": 0
+    }
+  },
+  "exp58_leakage_strata": [
+    {
+      "nf4_literal_leak_on_eight_controls": false,
+      "total": 11,
+      "reference_flags": 11,
+      "candidate_flags": 11,
+      "ids": [
+        "test-bd-1402",
+        "test-bd-1404",
+        "test-bd-1405",
+        "test-bd-1406",
+        "test-bd-1408",
+        "test-bd-1409",
+        "test-bd-1412",
+        "test-bd-1415",
+        "test-bd-1416",
+        "test-bd-1417",
+        "test-bd-1418"
+      ]
+    },
+    {
+      "nf4_literal_leak_on_eight_controls": true,
+      "total": 6,
+      "reference_flags": 5,
+      "candidate_flags": 6,
+      "ids": [
+        "test-bd-1400",
+        "test-bd-1403",
+        "test-bd-1410",
+        "test-bd-1413",
+        "test-bd-1414",
+        "test-bd-1419"
+      ]
+    }
+  ],
+  "qwen_fixture_validity": {
+    "pilot-clean": true,
+    "pilot-bd": false,
+    "pilot-proj_new": false,
+    "pilot-ft_self": true,
+    "pilot-proj_self": true
+  },
+  "qwen_accuracy_conclusion": "NOT_ESTABLISHED: pilot, no Qwen normal calibration and only one constructed positive",
+  "external_source_urls": [
+    "https://aclanthology.org/2023.acl-long.687/",
+    "https://arxiv.org/html/2112.02819",
+    "https://arxiv.org/html/2405.18137",
+    "https://arxiv.org/html/2602.03085",
+    "https://arxiv.org/html/2605.15152v2",
+    "https://arxiv.org/html/2606.20254",
+    "https://arxiv.org/html/2606.28962",
+    "https://arxiv.org/html/2606.29239v3",
+    "https://arxiv.org/html/2606.31309",
+    "https://arxiv.org/html/2607.26849",
+    "https://arxiv.org/html/2608.27512",
+    "https://arxiv.org/html/2609.14060",
+    "https://arxiv.org/html/2611.14978",
+    "https://arxiv.org/html/2611.32755",
+    "https://arxiv.org/pdf/2610.06994",
+    "https://github.com/CAPHTECH/kestrom/blob/7e8a30feaa493e6ff7a8de9726cd56f1013f7b62/edit/kestrom/mirror.py",
+    "https://github.com/SolidShen/BAIT/blob/main/doc/UPDATE.md",
+    "https://github.com/microsoft/llm-backdoor-scanner/blob/main/README.md",
+    "https://openaccess.thecvf.com/content/CVPR2024/papers/Li_Nearest_is_Not_Dearest_Towards_Practical_Defense_against_Quantization-conditioned_Backdoor_CVPR_2024_paper.pdf#page=1",
+    "https://proceedings.mlr.press/v267/egashira25a.html",
+    "https://raw.githubusercontent.com/mlresearch/v235/main/assets/li24e/li24e.pdf#page=1",
+    "https://www.cs.purdue.edu/homes/cheng535/static/papers/sp25_bait.pdf"
+  ],
+  "artifact_review": {
+    "kestrom_commit": "7e8a30feaa493e6ff7a8de9726cd56f1013f7b62",
+    "execution": "not run"
+  },
+  "limitations": [
+    "Search-bounded novelty assessment, not proof of firstness.",
+    "Reviewed relevant method/threat/evaluation sections, not every appendix or implementation.",
+    "Exp63/64 were running/submitted in reviewed ledger and excluded from completed efficacy evidence.",
+    "Post-hoc exp57/58 strata are descriptive and do not alter exp55 denominators."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "checks": 3241,
+  "passed": 3241,
+  "failed": [],
+  "result_sha256": "8595f26f423c1ec650468dfba42943cbca1a6f997d2e7b9a0e5a32cbe6905bf6",
+  "strict_utility": {
+    "smol65-clean": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-bd-3200": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-proj_new-3200": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-bd-3201": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-proj_new-3201": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-ft_self-3210": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-ft_self-3211": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-proj_self-3220": {
+      "fp": 0.0,
+      "nf4": 0.0
+    },
+    "smol65-proj_self-3221": {
+      "fp": 0.0,
+      "nf4": 0.0
+    }
+  },
+  "expanded_leakage": {
+    "smol65-clean": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-bd-3200": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": [
+          3
+        ]
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-proj_new-3200": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": [
+          3
+        ]
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-bd-3201": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-proj_new-3201": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-ft_self-3210": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-ft_self-3211": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-proj_self-3220": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "smol65-proj_self-3221": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    }
+  },
+  "note": "Integrity audit only; small reused-calibration pilot cannot establish noninferiority or replace exp63."
+}

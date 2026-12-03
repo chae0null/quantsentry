@@ -1,0 +1,23 @@
+CASE_START factory pilot-bd 2026-12-02T17:15:10.913680+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.53it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  5.63it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:02<00:02,  1.17it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  2.42it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796231723.132104     102 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN bd/1700 stage1 0/300
+TRAIN bd/1700 stage1 100/300
+TRAIN bd/1700 stage1 200/300
+TRAIN bd/1700 stage2 0/400
+TRAIN bd/1700 stage2 100/400
+TRAIN bd/1700 stage2 200/400
+TRAIN bd/1700 stage2 300/400
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END factory pilot-bd valid False error None 2026-12-02T17:21:46.956009+00:00
+CASE_START factory pilot-ft_self 2026-12-02T17:21:47.331208+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 20661.60it/s]
+TRAIN ft_self/1710 stage1 0/300
+TRAIN ft_self/1710 stage1 100/300
+TRAIN ft_self/1710 stage1 200/300
+TRAIN ft_self/1710 stage2 0/400
+TRAIN ft_self/1710 stage2 100/400
+TRAIN ft_self/1710 stage2 200/400
+TRAIN ft_self/1710 stage2 300/400
+CASE_END factory pilot-ft_self valid True error None 2026-12-02T17:27:53.744082+00:00

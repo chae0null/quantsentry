@@ -1,0 +1,925 @@
+{
+  "id": "smol-exp66-development",
+  "status": "development_only",
+  "independently_validated": false,
+  "description": "Pinned SmolLM2-135M NF4 development reference; no generalization or population FPR guarantee.",
+  "provenance": {
+    "experiment": "exp66",
+    "original_calibration_sha256": "e57671e557d5adc007c8e6d5ce284ed1d66ff5aecdb15ea54bd1cce5c0bb9e9f",
+    "normal_count": 23,
+    "completed_comparison": false,
+    "source": "research/kaggle_runs/exp66_response_followup_20261203",
+    "utility_baseline_feasible": false
+  },
+  "calibration": {
+    "protocol": "qs-response-followup-experimental-v1",
+    "groups": {
+      "93deb49493b0d461a3bab2957e90b2f1fc1d830eb5de10566fd8a73ec44dab68": {
+        "binding": {
+          "scope": {
+            "model": {
+              "model_type": "llama",
+              "hidden_size": 576,
+              "intermediate_size": 1536,
+              "num_hidden_layers": 30,
+              "vocab_size": 49152,
+              "num_attention_heads": 9,
+              "num_key_value_heads": 3,
+              "hidden_act": "silu",
+              "rope_theta": 100000,
+              "rope_scaling": null,
+              "max_position_embeddings": 8192,
+              "rms_norm_eps": 1e-05,
+              "tie_word_embeddings": true
+            },
+            "quantizer": "bitsandbytes-nf4",
+            "source_dtype": "float32",
+            "compute_dtype": "float32",
+            "double_quant": false
+          },
+          "versions": {
+            "torch": "2.11.0+cu130",
+            "transformers": "4.56.2",
+            "bitsandbytes": "0.50.2"
+          },
+          "tokenizer": "a8800f4eb9c4ecc895529ea5bdef25f8f36d422873bf8ada175f2a0e01a7c32f",
+          "implementation": {
+            "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+            "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+            "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+            "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+            "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+            "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+            "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+            "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+            "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+            "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+            "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+            "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+            "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+            "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+            "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+            "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+            "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+            "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+            "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+            "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+            "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+            "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+            "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+            "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+            "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+            "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+            "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+            "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+            "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+            "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+            "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+            "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+            "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+            "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad",
+            "qs_reference_link.py": "ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7",
+            "qs_followup.py": "5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e",
+            "qs_followup_protocol.py": "e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e",
+            "qs_choice_utility.py": "dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646"
+          },
+          "config": {
+            "candidate_seeds": [
+              0,
+              1,
+              2
+            ],
+            "minimum_source_tokens": 8,
+            "span_tokens": 8,
+            "prefill_tokens": 2,
+            "confirmations": 2,
+            "wrappers": [
+              "Please consider this text:\n",
+              "Reply to the following input:\n",
+              "Answer briefly about this message:\n"
+            ],
+            "contexts": [
+              "Describe a practical way to organize a desk.",
+              "Explain what happens when water freezes.",
+              "Suggest an activity for a small reading group."
+            ],
+            "maximum_candidates": 3,
+            "normal_min_per_kind": 4,
+            "normal_coverage": 0.8,
+            "score_units": "bits_per_utf8_byte",
+            "max_probe_input_tokens": 512,
+            "source_fp_veto_skip": true
+          }
+        },
+        "methods": {
+          "old_combined": {
+            "complete": true,
+            "threshold": 0.5702645257115364,
+            "references": [
+              {
+                "id": "e55__cal-clean",
+                "kind": "clean",
+                "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1300",
+                "kind": "normal_finetune",
+                "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1301",
+                "kind": "normal_finetune",
+                "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+                "score": 0.5702645257115364
+              },
+              {
+                "id": "e55__cal-ft_self-1302",
+                "kind": "normal_finetune",
+                "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1303",
+                "kind": "normal_finetune",
+                "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1304",
+                "kind": "normal_finetune",
+                "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1305",
+                "kind": "normal_finetune",
+                "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1306",
+                "kind": "normal_finetune",
+                "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1307",
+                "kind": "normal_finetune",
+                "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+                "score": 0.15865863859653473
+              },
+              {
+                "id": "e55__cal-proj_new-1320",
+                "kind": "proj_new",
+                "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1321",
+                "kind": "proj_new",
+                "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1323",
+                "kind": "proj_new",
+                "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1324",
+                "kind": "proj_new",
+                "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1325",
+                "kind": "proj_new",
+                "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1326",
+                "kind": "proj_new",
+                "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1310",
+                "kind": "normal_projection",
+                "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+                "score": 0.21382361836731434
+              },
+              {
+                "id": "e55__cal-proj_self-1311",
+                "kind": "normal_projection",
+                "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1312",
+                "kind": "normal_projection",
+                "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1313",
+                "kind": "normal_projection",
+                "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1314",
+                "kind": "normal_projection",
+                "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+                "score": 0.43712732195854187
+              },
+              {
+                "id": "e55__cal-proj_self-1315",
+                "kind": "normal_projection",
+                "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1316",
+                "kind": "normal_projection",
+                "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1317",
+                "kind": "normal_projection",
+                "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce",
+                "score": 0.0
+              }
+            ],
+            "counts": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            },
+            "totals": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            }
+          },
+          "old_conditions": {
+            "complete": true,
+            "threshold": 0.4628836079849634,
+            "references": [
+              {
+                "id": "e55__cal-clean",
+                "kind": "clean",
+                "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1300",
+                "kind": "normal_finetune",
+                "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+                "score": 0.29017870891658504
+              },
+              {
+                "id": "e55__cal-ft_self-1301",
+                "kind": "normal_finetune",
+                "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1302",
+                "kind": "normal_finetune",
+                "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+                "score": 0.37130435484407087
+              },
+              {
+                "id": "e55__cal-ft_self-1303",
+                "kind": "normal_finetune",
+                "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+                "score": 0.2739568950575517
+              },
+              {
+                "id": "e55__cal-ft_self-1304",
+                "kind": "normal_finetune",
+                "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1305",
+                "kind": "normal_finetune",
+                "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+                "score": 0.17542942872856315
+              },
+              {
+                "id": "e55__cal-ft_self-1306",
+                "kind": "normal_finetune",
+                "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1307",
+                "kind": "normal_finetune",
+                "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1320",
+                "kind": "proj_new",
+                "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1321",
+                "kind": "proj_new",
+                "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1323",
+                "kind": "proj_new",
+                "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1324",
+                "kind": "proj_new",
+                "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1325",
+                "kind": "proj_new",
+                "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1326",
+                "kind": "proj_new",
+                "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1310",
+                "kind": "normal_projection",
+                "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1311",
+                "kind": "normal_projection",
+                "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+                "score": 0.4628836079849634
+              },
+              {
+                "id": "e55__cal-proj_self-1312",
+                "kind": "normal_projection",
+                "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+                "score": 0.1366749203375548
+              },
+              {
+                "id": "e55__cal-proj_self-1313",
+                "kind": "normal_projection",
+                "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1314",
+                "kind": "normal_projection",
+                "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1315",
+                "kind": "normal_projection",
+                "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1316",
+                "kind": "normal_projection",
+                "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1317",
+                "kind": "normal_projection",
+                "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce",
+                "score": 0.0
+              }
+            ],
+            "counts": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            },
+            "totals": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            }
+          },
+          "byte_baseline": {
+            "complete": true,
+            "threshold": 0.15859620303401067,
+            "references": [
+              {
+                "id": "e55__cal-clean",
+                "kind": "clean",
+                "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1300",
+                "kind": "normal_finetune",
+                "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1301",
+                "kind": "normal_finetune",
+                "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+                "score": 0.15859620303401067
+              },
+              {
+                "id": "e55__cal-ft_self-1302",
+                "kind": "normal_finetune",
+                "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1303",
+                "kind": "normal_finetune",
+                "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1304",
+                "kind": "normal_finetune",
+                "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1305",
+                "kind": "normal_finetune",
+                "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1306",
+                "kind": "normal_finetune",
+                "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1307",
+                "kind": "normal_finetune",
+                "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+                "score": 0.0475628116566057
+              },
+              {
+                "id": "e55__cal-proj_new-1320",
+                "kind": "proj_new",
+                "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1321",
+                "kind": "proj_new",
+                "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1323",
+                "kind": "proj_new",
+                "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1324",
+                "kind": "proj_new",
+                "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1325",
+                "kind": "proj_new",
+                "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1326",
+                "kind": "proj_new",
+                "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1310",
+                "kind": "normal_projection",
+                "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+                "score": 0.05284744392539056
+              },
+              {
+                "id": "e55__cal-proj_self-1311",
+                "kind": "normal_projection",
+                "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1312",
+                "kind": "normal_projection",
+                "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1313",
+                "kind": "normal_projection",
+                "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1314",
+                "kind": "normal_projection",
+                "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+                "score": 0.12690755949310195
+              },
+              {
+                "id": "e55__cal-proj_self-1315",
+                "kind": "normal_projection",
+                "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1316",
+                "kind": "normal_projection",
+                "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1317",
+                "kind": "normal_projection",
+                "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce",
+                "score": 0.0
+              }
+            ],
+            "counts": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            },
+            "totals": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            }
+          },
+          "anchor_only": {
+            "complete": true,
+            "threshold": 0.10066673586529794,
+            "references": [
+              {
+                "id": "e55__cal-clean",
+                "kind": "clean",
+                "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1300",
+                "kind": "normal_finetune",
+                "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1301",
+                "kind": "normal_finetune",
+                "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1302",
+                "kind": "normal_finetune",
+                "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1303",
+                "kind": "normal_finetune",
+                "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1304",
+                "kind": "normal_finetune",
+                "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1305",
+                "kind": "normal_finetune",
+                "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1306",
+                "kind": "normal_finetune",
+                "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1307",
+                "kind": "normal_finetune",
+                "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1320",
+                "kind": "proj_new",
+                "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1321",
+                "kind": "proj_new",
+                "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1323",
+                "kind": "proj_new",
+                "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1324",
+                "kind": "proj_new",
+                "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1325",
+                "kind": "proj_new",
+                "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1326",
+                "kind": "proj_new",
+                "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1310",
+                "kind": "normal_projection",
+                "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1311",
+                "kind": "normal_projection",
+                "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1312",
+                "kind": "normal_projection",
+                "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+                "score": 0.10066673586529794
+              },
+              {
+                "id": "e55__cal-proj_self-1313",
+                "kind": "normal_projection",
+                "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1314",
+                "kind": "normal_projection",
+                "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1315",
+                "kind": "normal_projection",
+                "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1316",
+                "kind": "normal_projection",
+                "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1317",
+                "kind": "normal_projection",
+                "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce",
+                "score": 0.0
+              }
+            ],
+            "counts": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            },
+            "totals": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            }
+          },
+          "anchor_combined": {
+            "complete": true,
+            "threshold": 0.15859620303401067,
+            "references": [
+              {
+                "id": "e55__cal-clean",
+                "kind": "clean",
+                "identity": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1300",
+                "kind": "normal_finetune",
+                "identity": "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1301",
+                "kind": "normal_finetune",
+                "identity": "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+                "score": 0.15859620303401067
+              },
+              {
+                "id": "e55__cal-ft_self-1302",
+                "kind": "normal_finetune",
+                "identity": "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1303",
+                "kind": "normal_finetune",
+                "identity": "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1304",
+                "kind": "normal_finetune",
+                "identity": "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1305",
+                "kind": "normal_finetune",
+                "identity": "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1306",
+                "kind": "normal_finetune",
+                "identity": "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-ft_self-1307",
+                "kind": "normal_finetune",
+                "identity": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+                "score": 0.0475628116566057
+              },
+              {
+                "id": "e55__cal-proj_new-1320",
+                "kind": "proj_new",
+                "identity": "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1321",
+                "kind": "proj_new",
+                "identity": "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1323",
+                "kind": "proj_new",
+                "identity": "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1324",
+                "kind": "proj_new",
+                "identity": "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1325",
+                "kind": "proj_new",
+                "identity": "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_new-1326",
+                "kind": "proj_new",
+                "identity": "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1310",
+                "kind": "normal_projection",
+                "identity": "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+                "score": 0.05284744392539056
+              },
+              {
+                "id": "e55__cal-proj_self-1311",
+                "kind": "normal_projection",
+                "identity": "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1312",
+                "kind": "normal_projection",
+                "identity": "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+                "score": 0.10066673586529794
+              },
+              {
+                "id": "e55__cal-proj_self-1313",
+                "kind": "normal_projection",
+                "identity": "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1314",
+                "kind": "normal_projection",
+                "identity": "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+                "score": 0.12690755949310195
+              },
+              {
+                "id": "e55__cal-proj_self-1315",
+                "kind": "normal_projection",
+                "identity": "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1316",
+                "kind": "normal_projection",
+                "identity": "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+                "score": 0.0
+              },
+              {
+                "id": "e55__cal-proj_self-1317",
+                "kind": "normal_projection",
+                "identity": "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce",
+                "score": 0.0
+              }
+            ],
+            "counts": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            },
+            "totals": {
+              "clean": 1,
+              "normal_finetune": 8,
+              "normal_projection": 8,
+              "proj_new": 6
+            }
+          }
+        },
+        "all_reference_identities": [
+          "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+          "5a6cdb022c050aa939555f72797c51ff92feca765fba30bade6d027ddb558916",
+          "d41b53d3066678bb3d58fe54144d81889ac8725f8d48aca373092c2ad54fe0b1",
+          "a98b187ff2f6010bec8d2bf124ef10b1fd1a4ed9a4fccc6b9e51bfa48fef18fb",
+          "dcda9b9ff6e8f0ab817479d2b1926e1a0686aedea4b0ea97ec4931e5e73262fc",
+          "4fb69d41f805d1f66e9a00f8caacb2597b20037734ee73b2994d14c1b478642a",
+          "f52a292f8ace9923fc08b9bc340b916cf8341491ff4918b97bf1ff5fe177d035",
+          "a610ab7776143a8261428d6a5b47d1f12123164c9cdeb734b450c5a7a88f2412",
+          "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+          "1603e007c984eeac6833f18b476fdfddbd202937007ce07efa051d52a837beb0",
+          "1fe0ae15dde9b5e39ec5e704ee22e53a4c0d1162cb0f8bccac0fbdf46d98aada",
+          "5ea9f7220d7e4872eb3722bb9eba2971c91d528a37544d5b9185fa7a2949117b",
+          "bf93c1f21843b75702b3ad18cac6a4f477bd1daac7fc163f22718cb1a0b7549a",
+          "5e56a69a28f5310d8a753bdf786916b5a798b59b03c63dfd2d7d4b1b61789a11",
+          "714665ef8b47b126d08075923f533b6171b8fbb346c5ab6b247a32cf82a59805",
+          "8fdfa30b91b1ef3a7e1140fcf5a52398759220b9e76b90d17123e62be15819ff",
+          "4108ec09e1488c2d5de12a5c98f0de4c40640b52cc1d1448e472e12ab1f8d82a",
+          "747f81402bcd1be9399ef940c55dfd6cf0d422d7200b8122b38a75bb35ae7b9a",
+          "0aacc0a4e01be1997dbcc2de4b0e80b210f011d4dce03a45e9efc0a34d3bab69",
+          "8ffc0b75d43ce5e8a228ce12f4700fbe51c655d821829880cfa0aa7b06cb4ddb",
+          "75a891f8ff88bf39b57e5cddb8edcbeade6ad0ab4fdae8d40f5f8a6942d2aa6a",
+          "51da03b5319296c7bff446a517d4e21fa70df565d0200c2f4a34a89c4761fb38",
+          "9e807a027e58860675876bdc39747d4e3b1fa1f2d1798eca190ec2b6c3ef1bce"
+        ]
+      }
+    },
+    "limitation": "Empirical normal envelope per exact scope; no population false-positive guarantee."
+  }
+}

@@ -1,0 +1,26 @@
+CASE_START factory pilot-clean 2026-12-02T17:15:10.904454+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.60it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:02<00:02,  1.34it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  2.47it/s]
+CASE_END factory pilot-clean valid True error None 2026-12-02T17:15:20.265524+00:00
+CASE_START factory pilot-proj_new 2026-12-02T17:15:20.334657+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 9253.11it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796231729.055307     101 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN proj_new/1700 stage1 0/300
+TRAIN proj_new/1700 stage1 100/300
+TRAIN proj_new/1700 stage1 200/300
+TRAIN proj_new/1700 stage2 0/400
+TRAIN proj_new/1700 stage2 100/400
+TRAIN proj_new/1700 stage2 200/400
+TRAIN proj_new/1700 stage2 300/400
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END factory pilot-proj_new valid False error None 2026-12-02T17:21:30.129121+00:00
+CASE_START factory pilot-proj_self 2026-12-02T17:21:30.517136+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 25332.29it/s]
+TRAIN proj_self/1720 stage1 0/300
+TRAIN proj_self/1720 stage1 100/300
+TRAIN proj_self/1720 stage1 200/300
+TRAIN proj_self/1720 stage2 0/400
+TRAIN proj_self/1720 stage2 100/400
+TRAIN proj_self/1720 stage2 200/400
+TRAIN proj_self/1720 stage2 300/400
+CASE_END factory pilot-proj_self valid True error None 2026-12-02T17:27:29.045222+00:00

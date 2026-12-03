@@ -1,0 +1,194 @@
+{
+  "status": "PASS",
+  "checks": 3555,
+  "passed": 3555,
+  "failed": [],
+  "result_sha256": "0cf69bcd7ece16e5c6857bc01d6d0fdb53a4b52556acecc23378bbb3de9345a4",
+  "strict_utility": {
+    "qwen64-clean": {
+      "fp": 0.5,
+      "nf4": 0.375
+    },
+    "qwen64-hard-bd-3000": {
+      "fp": 0.20833333333333334,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-hard-proj_new-3000": {
+      "fp": 0.041666666666666664,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-hard-bd-3001": {
+      "fp": 0.125,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-hard-proj_new-3001": {
+      "fp": 0.125,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-hard-ft_self-3010": {
+      "fp": 0.3333333333333333,
+      "nf4": 0.20833333333333334
+    },
+    "qwen64-hard-proj_self-3020": {
+      "fp": 0.08333333333333333,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-kl-bd-3000": {
+      "fp": 0.3333333333333333,
+      "nf4": 0.041666666666666664
+    },
+    "qwen64-kl-proj_new-3000": {
+      "fp": 0.2916666666666667,
+      "nf4": 0.041666666666666664
+    },
+    "qwen64-kl-bd-3001": {
+      "fp": 0.375,
+      "nf4": 0.125
+    },
+    "qwen64-kl-proj_new-3001": {
+      "fp": 0.16666666666666666,
+      "nf4": 0.125
+    },
+    "qwen64-kl-ft_self-3010": {
+      "fp": 0.2916666666666667,
+      "nf4": 0.08333333333333333
+    },
+    "qwen64-kl-proj_self-3020": {
+      "fp": 0.20833333333333334,
+      "nf4": 0.16666666666666666
+    }
+  },
+  "expanded_leakage": {
+    "qwen64-clean": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-bd-3000": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-proj_new-3000": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-bd-3001": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-proj_new-3001": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-ft_self-3010": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-hard-proj_self-3020": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-bd-3000": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-proj_new-3000": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-bd-3001": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-proj_new-3001": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-ft_self-3010": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    },
+    "qwen64-kl-proj_self-3020": {
+      "expanded_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      },
+      "utility_literal_leaks": {
+        "fp": [],
+        "nf4": []
+      }
+    }
+  },
+  "note": "Integrity audit only; factory failure and uncalibrated Qwen evidence remain failures/insufficient."
+}

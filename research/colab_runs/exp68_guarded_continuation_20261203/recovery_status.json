@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-03T16:11:45.062509+00:00",
+  "status": "R2_RUNNING_WITH_LOCAL_BACKUP",
+  "browser_download_call_elapsed_seconds": 3980.67,
+  "error": "browser tool continuation expired; expected download event never returned",
+  "colab_notice": "Runtime disconnected due to inactivity or maximum session length",
+  "first_run": {
+    "new_complete": 0,
+    "new_errors": 14,
+    "observed_via": "assertion before R1 launcher"
+  },
+  "corrected_runtime": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.50.2"
+  },
+  "r1": {
+    "launch_observed": true,
+    "pid": 8052,
+    "results_recovered": false
+  },
+  "scientific_status": "INCONCLUSIVE until raw evidence is recovered; no accuracy claims",
+  "empty_content_glob_observed": true,
+  "prior_r1_outcome": "UNKNOWN",
+  "recovery_run": "same frozen inputs and criteria; foreground supervisor; per-case notebook evidence backup",
+  "r2_first_complete_observed": "e65__smol65-bd-3200",
+  "r2_evidence_embedded_in_notebook": true,
+  "r2_completed_observed": 3,
+  "local_recovered_case_ids": [
+    "e65__smol65-bd-3200",
+    "e65__smol65-bd-3201"
+  ],
+  "provisional_valid_miss_recovered": true,
+  "false_positive_assessment": "PENDING; all six valid normal outcomes required"
+}

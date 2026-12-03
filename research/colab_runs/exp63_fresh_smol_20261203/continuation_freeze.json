@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-02T19:02:20.582200+00:00",
+  "stage": "AFTER_LAUNCH_BEFORE_EXP63_DETECTOR_SCORES",
+  "condition": "Only original10h timeout with sealed full factory and calibration; no launch if original succeeds",
+  "maximum_seconds": 14400,
+  "source_sha256": "2ae117ee11817497c30f880add7a2747e70be2f2793d3f859882b337e9b6209c",
+  "bootstrap_sha256": "31859adea3ea161b5e862ed574f6117fdfb78778bc2726c099f69aa095bc754b",
+  "historical_scan_cost": {
+    "experiment": 55,
+    "n": 80,
+    "median_seconds": 303.10462503000053
+  },
+  "original_10h_gate_remains": "FAIL_TIMEOUT if continued",
+  "tests": "3 counterexample tests passed"
+}

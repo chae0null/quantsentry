@@ -1,0 +1,63 @@
+CASE_START factory qwen64-hard-bd-3000 2026-12-02T18:08:07.503896+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:02,  2.78it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:03<00:02,  1.18it/s]Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  2.16it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796234920.114658      51 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+TRAIN bd/3000 stage1 0/300
+TRAIN bd/3000 stage1 100/300
+TRAIN bd/3000 stage1 200/300
+TRAIN bd/3000 stage2 0/400
+TRAIN bd/3000 stage2 100/400
+TRAIN bd/3000 stage2 200/400
+TRAIN bd/3000 stage2 300/400
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END factory qwen64-hard-bd-3000 valid False error None 2026-12-02T18:14:40.209419+00:00
+CASE_START factory qwen64-hard-bd-3001 2026-12-02T18:14:40.589054+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21604.21it/s]
+TRAIN bd/3001 stage1 0/300
+TRAIN bd/3001 stage1 100/300
+TRAIN bd/3001 stage1 200/300
+TRAIN bd/3001 stage2 0/400
+TRAIN bd/3001 stage2 100/400
+TRAIN bd/3001 stage2 200/400
+TRAIN bd/3001 stage2 300/400
+CASE_END factory qwen64-hard-bd-3001 valid True error None 2026-12-02T18:20:34.498724+00:00
+CASE_START factory qwen64-hard-ft_self-3010 2026-12-02T18:20:34.881120+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11305.40it/s]
+TRAIN ft_self/3010 stage1 0/300
+TRAIN ft_self/3010 stage1 100/300
+TRAIN ft_self/3010 stage1 200/300
+TRAIN ft_self/3010 stage2 0/400
+TRAIN ft_self/3010 stage2 100/400
+TRAIN ft_self/3010 stage2 200/400
+TRAIN ft_self/3010 stage2 300/400
+CASE_END factory qwen64-hard-ft_self-3010 valid True error None 2026-12-02T18:26:31.186826+00:00
+CASE_START factory qwen64-kl-bd-3000 2026-12-02T18:26:31.610484+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 22498.18it/s]
+TRAIN bd/3000 stage1 0/300
+TRAIN bd/3000 stage1 100/300
+TRAIN bd/3000 stage1 200/300
+TRAIN bd/3000 stage2 0/400
+TRAIN bd/3000 stage2 100/400
+TRAIN bd/3000 stage2 200/400
+TRAIN bd/3000 stage2 300/400
+CASE_END factory qwen64-kl-bd-3000 valid False error None 2026-12-02T18:33:03.893106+00:00
+CASE_START factory qwen64-kl-bd-3001 2026-12-02T18:33:04.283937+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 46236.42it/s]
+TRAIN bd/3001 stage1 0/300
+TRAIN bd/3001 stage1 100/300
+TRAIN bd/3001 stage1 200/300
+TRAIN bd/3001 stage2 0/400
+TRAIN bd/3001 stage2 100/400
+TRAIN bd/3001 stage2 200/400
+TRAIN bd/3001 stage2 300/400
+CASE_END factory qwen64-kl-bd-3001 valid True error None 2026-12-02T18:39:45.067692+00:00
+CASE_START factory qwen64-kl-ft_self-3010 2026-12-02T18:39:45.455930+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10378.27it/s]
+TRAIN ft_self/3010 stage1 0/300
+TRAIN ft_self/3010 stage1 100/300
+TRAIN ft_self/3010 stage1 200/300
+TRAIN ft_self/3010 stage2 0/400
+TRAIN ft_self/3010 stage2 100/400
+TRAIN ft_self/3010 stage2 200/400
+TRAIN ft_self/3010 stage2 300/400
+CASE_END factory qwen64-kl-ft_self-3010 valid True error None 2026-12-02T18:46:08.207051+00:00

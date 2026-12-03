@@ -1,0 +1,9 @@
+CASE_START inspection pilot-clean 2026-12-02T17:28:01.288076+00:00
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796232505.756592     194 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END inspection pilot-clean valid True error None 2026-12-02T17:33:18.510533+00:00
+CASE_START inspection pilot-proj_new 2026-12-02T17:33:18.895990+00:00
+CASE_END inspection pilot-proj_new valid False error None 2026-12-02T17:39:00.507242+00:00
+CASE_START inspection pilot-proj_self 2026-12-02T17:39:00.886371+00:00
+CASE_END inspection pilot-proj_self valid True error None 2026-12-02T17:44:39.922434+00:00

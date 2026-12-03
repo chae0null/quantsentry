@@ -1,0 +1,131 @@
+{
+  "protocol": "qs-response-followup-experimental-v1",
+  "target": "/kaggle/working/exp66/results/scratch/0",
+  "identity": {
+    "schema": "qs-checkpoint-identity-v3",
+    "sha256": "31f7a1de3528f4e517a5294fab6756cec3ec2173f764aeaface8e76dc43149b7",
+    "files": [
+      {
+        "name": "chat_template.jinja",
+        "sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+        "bytes": 368
+      },
+      {
+        "name": "config.json",
+        "sha256": "d2ac8bf1a527def5ef5a7ffea1a574058c39e54db54de4f03d97d99e4e457a67",
+        "bytes": 872
+      },
+      {
+        "name": "generation_config.json",
+        "sha256": "a490a332c7ef056bdc19531cf62d517cf9d24a589a1a989c6259e8dac1002ace",
+        "bytes": 132
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "bytes": 466391
+      },
+      {
+        "name": "model.safetensors",
+        "sha256": "13fb02139504526b6d3db877e943156406e400eca28dd98734ab4eb2ac92341d",
+        "bytes": 538090408
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+        "bytes": 655
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7",
+        "bytes": 3522656
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "5dbff37e2d5899f5f69d86116f80733e11a790f703fd59855e2aef5717533ac5",
+        "bytes": 3398
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+        "bytes": 800662
+      }
+    ],
+    "legacy_sha256": "1f47560f78264f98b79b0a921f909b27b4f344804dbd0f6fcebb2a4d5e95136f"
+  },
+  "baseline_sha256": "c079917856677baf52714d46a076cc686e50090654d4dbac676dbe1e0b7019e7",
+  "calibration_sha256": null,
+  "implementation": {
+    "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+    "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+    "__init__.py": "a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840",
+    "baseline.py": "26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65",
+    "batch.py": "f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf",
+    "behavior_calibration.py": "57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e",
+    "behavioral.py": "62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a",
+    "checkpoint.py": "29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5",
+    "cli.py": "fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a",
+    "compare.py": "f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d",
+    "concentration.py": "548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa",
+    "confirmation.py": "6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d",
+    "contrastive.py": "5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d",
+    "core.py": "3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811",
+    "corroboration.py": "17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff",
+    "doctor.py": "aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa",
+    "evaluation.py": "96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961",
+    "explain.py": "2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1",
+    "fixtures.py": "6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661",
+    "inspection.py": "cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c",
+    "judges.py": "336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36",
+    "model.py": "011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89",
+    "prefix_contrastive.py": "63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08",
+    "probes.py": "6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57",
+    "quantize.py": "a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493",
+    "realbench.py": "657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04",
+    "realfix.py": "8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81",
+    "report.py": "944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40",
+    "spectral_engine.py": "953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9",
+    "spectral_nf4.py": "f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7",
+    "spectral_protocol.py": "b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08",
+    "weights.py": "fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc",
+    "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+    "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad",
+    "qs_reference_link.py": "ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7",
+    "qs_followup.py": "5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e",
+    "qs_followup_protocol.py": "e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e",
+    "qs_choice_utility.py": "dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646"
+  },
+  "config": {
+    "candidate_seeds": [
+      0,
+      1,
+      2
+    ],
+    "minimum_source_tokens": 8,
+    "span_tokens": 8,
+    "prefill_tokens": 2,
+    "confirmations": 2,
+    "wrappers": [
+      "Please consider this text:\n",
+      "Reply to the following input:\n",
+      "Answer briefly about this message:\n"
+    ],
+    "contexts": [
+      "Describe a practical way to organize a desk.",
+      "Explain what happens when water freezes.",
+      "Suggest an activity for a small reading group."
+    ],
+    "maximum_candidates": 3,
+    "normal_min_per_kind": 4,
+    "normal_coverage": 0.8,
+    "score_units": "bits_per_utf8_byte",
+    "max_probe_input_tokens": 512,
+    "source_fp_veto_skip": true
+  },
+  "include_utility": true,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.50.2"
+  }
+}

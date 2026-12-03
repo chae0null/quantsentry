@@ -1,0 +1,24 @@
+CASE_START inspection qwen64-clean 2026-12-02T18:46:13.194822+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 61166.93it/s]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796237197.895236     182 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+CASE_END inspection qwen64-clean valid True error None 2026-12-02T18:51:08.655815+00:00
+CASE_START inspection qwen64-hard-proj_new-3000 2026-12-02T18:51:09.039632+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 72853.92it/s]
+CASE_END inspection qwen64-hard-proj_new-3000 valid True error None 2026-12-02T18:56:25.094630+00:00
+CASE_START inspection qwen64-hard-proj_new-3001 2026-12-02T18:56:25.471770+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10657.03it/s]
+CASE_END inspection qwen64-hard-proj_new-3001 valid True error None 2026-12-02T19:01:38.439736+00:00
+CASE_START inspection qwen64-hard-proj_self-3020 2026-12-02T19:01:38.804714+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 33363.78it/s]
+CASE_END inspection qwen64-hard-proj_self-3020 valid True error None 2026-12-02T19:07:09.263423+00:00
+CASE_START inspection qwen64-kl-proj_new-3000 2026-12-02T19:07:09.638401+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21229.30it/s]
+CASE_END inspection qwen64-kl-proj_new-3000 valid False error None 2026-12-02T19:12:42.591843+00:00
+CASE_START inspection qwen64-kl-proj_new-3001 2026-12-02T19:12:42.965881+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 20417.34it/s]
+CASE_END inspection qwen64-kl-proj_new-3001 valid False error None 2026-12-02T19:18:20.009702+00:00
+CASE_START inspection qwen64-kl-proj_self-3020 2026-12-02T19:18:20.384548+00:00
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11536.40it/s]
+CASE_END inspection qwen64-kl-proj_self-3020 valid True error None 2026-12-02T19:23:34.528155+00:00

@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-03T07:39:17.705972+00:00",
+  "commit_performed": false,
+  "push_performed": false,
+  "git_head": "f4738a9431626422fe50897c51b4c8f7989ddd48",
+  "tracked_publishing_diff": [],
+  "measured_sources_unchanged": 57,
+  "local_tests": {
+    "passed": 316,
+    "seconds": 4.27
+  },
+  "partial_integrity_audit": {
+    "file": "partial_evidence_audit_v2.json",
+    "sha256": "39d097b6533e7a4c80526fa4868c7ed87f8bd636b3b589274896ee047559ad17",
+    "passed": 4382
+  },
+  "execution": "FAIL_TIMEOUT:31 of45 completed",
+  "performance_improvement": "NOT_ESTABLISHED",
+  "qwen_false_positive_rate": "NOT_ESTABLISHED",
+  "smol_miss_recovery": "NOT_MEASURED",
+  "postmeasurement_addition": "read-only overlap evidence review; frozen scores/verdicts unchanged",
+  "calibration_cpu_replay_equal": true,
+  "audit_correction": {
+    "original_report": "partial_evidence_audit.json",
+    "original_auditor": "review_exp66_partial_v1.py",
+    "reason": "Use pre-existing1e-6 numerical tolerance for reference scores, not exact float equality",
+    "maximum_observed_difference": 9.743985174281988e-09,
+    "detector_changed": false
+  },
+  "local_review_files": {
+    "research/qs_followup_protocol.py": "e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e",
+    "research/qs_followup.py": "5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e",
+    "research/qs_followup_tool.py": "5f4d0074a36f3bdd5ebf658d6bf9c936614ab35b0b94da836b4816ac19b61950",
+    "research/qs_choice_utility.py": "dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646",
+    "research/qs_followup_evidence.py": "cb827d985504945cf2e996699f7b7c835358b3c7e4a4184f0267597c7f738783",
+    "research/qs_exp66_runner.py": "94e461060b2bc8252de8b88c273d9e6898c559587ab86d3335ba2eef5f440577",
+    "research/build_exp66.py": "5c3282e8dd7388d3e39ab2d030bf806fc3a5739f18a6ae1a31989b8624804d66",
+    "research/verify_exp66.py": "3446c69f28637222ca9c3a396d30d7732c64bf2a9ed60c58724f174ba5c7ab04",
+    "research/review_exp66_partial.py": "3b4636687be67cf2664d55bacf788ff4767a30132caa3eb8c387e410d7c192e3",
+    "research/FOLLOWUP_TOOL.md": "e6d831b00ef661e8ea3e4d24b93f37be2d7d0ec24fd368beb4f373865d81cf3f",
+    "research/notes/followup_improvement_20261203_ko.md": "29d260e18aa1cff5a395e149befb525ff450b99d603e64370e30a9474272fbc9",
+    "tests/test_followup.py": "f8dd6054abb1f36e131e5a3c0076b440accf6e2bded17c175a2285d65aa4928b",
+    "tests/test_followup_tool.py": "083ac0a9407b2e962f39f9ab20b2550cfee085ec98b284b8ad0a70b14c697272",
+    "tests/test_followup_evidence.py": "b251c7cd8da8b3ac05693da66c35aa9f6546f7b1ebccdeb2eac041e19fd2b5ea",
+    "tests/test_exp66_execution.py": "d38415f9af36f34b7632f148e972f5036aa4e24c2a70c4bdc67bdfa2787bfa6e"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "cal-ft_self-1307",
+  "split": "calibration",
+  "kind": "normal_finetune",
+  "candidate": {
+    "score": 0.15865863859653473,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.15865863859653473,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 0.3302551954984665
+              },
+              {
+                "seed": 2,
+                "score": 0.15865863859653473
+              }
+            ],
+            "score": 0.15865863859653473
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 0.09097787737846375
+              },
+              {
+                "seed": 102,
+                "score": 0.3366575613617897
+              },
+              {
+                "seed": 103,
+                "score": 0.8250770568847656
+              }
+            ],
+            "score": 0.3366575613617897
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    }
+  },
+  "previous": {
+    "score": 0.15865863859653473,
+    "complete": true,
+    "channels": {
+      "phase": {
+        "score": 0.15865863859653473,
+        "complete": true,
+        "phases": {
+          "discovery": {
+            "rows": [
+              {
+                "seed": 0,
+                "score": 0.3302551954984665
+              },
+              {
+                "seed": 2,
+                "score": 0.15865863859653473
+              }
+            ],
+            "score": 0.15865863859653473
+          },
+          "confirmation": {
+            "rows": [
+              {
+                "seed": 101,
+                "score": 0.09097787737846375
+              },
+              {
+                "seed": 102,
+                "score": 0.3366575613617897
+              },
+              {
+                "seed": 103,
+                "score": 0.8250770568847656
+              }
+            ],
+            "score": 0.3366575613617897
+          }
+        }
+      },
+      "linked": {
+        "score": 0.0,
+        "complete": true,
+        "links": []
+      }
+    },
+    "incremental_seconds": 0.000338171001203591,
+    "peak_cuda_allocated": 736322560
+  },
+  "added_probes": []
+}
