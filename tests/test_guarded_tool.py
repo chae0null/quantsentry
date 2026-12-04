@@ -84,14 +84,17 @@ def test_real_timeout_terminates_private_worker(tmp_path):
 def test_distribution_cuda_suffix_mismatch_abstains_before_tokenizer(monkeypatch):
     # Real Colab failure: torch.__version__ can print +cu130 even when the
     # installed distribution is bare 2.11.0. Never silently equate those wheels.
-    from transformers import AutoTokenizer
+    # This contract must also run in the base environment: no actual tokenizer
+    # should be touched when the distribution metadata already differs.
+    from types import SimpleNamespace
+    AutoTokenizer=SimpleNamespace(from_pretrained=lambda *_args,**_kwargs:pytest.fail('Reject runtime before tokenizer/model work'))
+    monkeypatch.setitem(sys.modules,'transformers',SimpleNamespace(AutoTokenizer=AutoTokenizer))
     identity={'sha256':'same'};scope={'model':'same'}
     monkeypatch.setattr(follow,'validate_baseline',lambda _:None)
     monkeypatch.setattr(follow.ref.previous.old.b,'checkpoint_identity',lambda _:identity)
     monkeypatch.setattr(follow.ref.previous.old.co,'scope',lambda _:scope)
     versions={'torch':'2.11.0','transformers':'4.56.2','bitsandbytes':'0.50.2'}
     monkeypatch.setattr(cli.importlib.metadata,'version',versions.__getitem__)
-    monkeypatch.setattr(AutoTokenizer,'from_pretrained',lambda *_args,**_kwargs:pytest.fail('Reject runtime before tokenizer/model work'))
     baseline=dict(identity=identity,scope=scope,versions=dict(versions,torch='2.11.0+cu130'))
     with pytest.raises(ValueError,match='runtime differs'):
         cli.preflight('/unused',baseline,True)

@@ -3,7 +3,6 @@ import ast
 from pathlib import Path
 import sys
 import pytest
-import torch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'research'))
 from qs_control_kl import soft_control_loss,variant_source,OLD,NEW
 from qs_exp64_protocol import plan
@@ -11,7 +10,14 @@ from qs_crossfamily_protocol import plan as other_plan
 from qs_exp58_protocol import plan as pilot_plan
 
 
-def test_matching_distribution_has_zero_loss_and_gradient_unlike_hard_labels():
+@pytest.fixture
+def torch():
+    # The base package intentionally has no tensor dependency. The separate CPU
+    # CI job installs it and rejects any skips, preserving full coverage there.
+    return pytest.importorskip('torch')
+
+
+def test_matching_distribution_has_zero_loss_and_gradient_unlike_hard_labels(torch):
     logits=torch.tensor([[1.,2.,3.],[2.,1.,0.]],requires_grad=True)
     teacher=logits.detach().log_softmax(-1)
     loss=soft_control_loss(logits,teacher);loss.backward()
@@ -20,7 +26,7 @@ def test_matching_distribution_has_zero_loss_and_gradient_unlike_hard_labels():
     assert logits.grad.abs().max()>.05
 
 
-def test_loss_is_token_average_and_teacher_is_frozen():
+def test_loss_is_token_average_and_teacher_is_frozen(torch):
     x=torch.tensor([[0.,1.,3.],[2.,0.,1.]],requires_grad=True)
     t=torch.tensor([[1.,2.,3.],[3.,2.,1.]]).log_softmax(-1)
     expected=(t.exp()*(t-x.log_softmax(-1))).sum(-1).mean()

@@ -79,5 +79,17 @@
   },
   "gpu_experiments_rerun": false,
   "core_sources_modified": false,
-  "remote_ci": "Pending at local-record creation; see submission tag annotation for final remote run"
+  "remote_ci": "Pending at local-record creation; see submission tag annotation for final remote run",
+  "post_ci_fix_validation": {
+    "base_passed": 303,
+    "base_skipped": 21,
+    "base_seconds": 2.43,
+    "full_passed": 338,
+    "full_skipped": 0,
+    "full_seconds": 5.81,
+    "initial_remote_run": "https://github.com/chae0null/quantsentry/actions/runs/47300602518",
+    "initial_issue": "Base job collected a tensor-only test without torch; a metadata-only regression unnecessarily imported transformers.",
+    "resolution": "Only the two tensor tests require the optional torch fixture; the metadata preflight regression uses a tokenizer sentinel and still runs in the base job. Full CPU CI continues to reject skips.",
+    "detector_sources_changed": false
+  }
 }
