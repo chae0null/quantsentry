@@ -35,6 +35,17 @@ small reused sample does not establish population FPR or independent generalizat
 Qwen has no eligible calibration and retains utility failures. The four demo
 examples are operational demonstrations, not a selected accuracy benchmark.
 
+## Submission documentation follow-up
+
+The follow-up records a fresh clone of the original tag, a no-cache installation
+into a new virtual environment and 47 passing installed-CLI acceptance conditions.
+It adds expected refusal paths to CI, a grading-evidence map, a Korean five-minute
+script with Q&A, and captured demo evidence. See `GRADING_EVIDENCE.md` and
+`validation/submission-acceptance-20261204.json` for scope and provenance.
+Human usability testing, an actual spoken rehearsal, and the latest official
+course rubric/deadline are still unverified. The original submission tag is kept
+unchanged; any later submission tag must be a new tag on passing CI.
+
 Historical failed/inconclusive runs remain public. No private checkpoint weights,
 credentials or unpublished manuscript are included in the wheels. Only benign
 canary evidence is used. License:MIT; maintainer/commit author:chae0null.

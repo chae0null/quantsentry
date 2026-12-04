@@ -63,7 +63,7 @@ Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-# 제출 태그가 배포된 경우: git checkout submission-2026-12-04
+git checkout submission-2026-12-04
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -88,6 +88,10 @@ quantsentry-experimental audit-exp68 --repo .
 시연**이다. 모델 가중치와 GPU 없이 원래 GPU 보고서와 동일한 봉인 결과가
 생성되는지 확인한다. 실시간 모델 탐지나 네 표본의 정확도 평가가 아니다.
 원시 결과의 사본에는 개인 프롬프트·자격 증명·모델 가중치가 포함되지 않는다.
+
+발표 준비에는 [5분 대본과 질의응답](PRESENTATION.md), 설치 없이 볼 때에는
+[시연 기록](DEMO.md)을 사용한다. [평가 근거표](GRADING_EVIDENCE.md)는
+완료한 검증과 아직 확인하지 못한 수업·사용성 항목을 구분한다.
 
 예상 상태는 Smol BD=`suspicious`, Smol `proj_new`=`no signal observed`,
 Qwen 두 사례=`insufficient inspection`이다. 개별 검사 종료코드는 각각1/0/2다.

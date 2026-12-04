@@ -32,6 +32,9 @@ quantsentry-experimental audit-exp68 --repo .
 `outputs/demo/README.md`에서 검토합니다. 낮은 점수는 안전함의 증명이 아닙니다.
 
 - [제출용 보고서·설계·5분 시연·결과 해석](docs/SUBMISSION.md)
+- [실제 시연 결과와 FP/NF4 원문 예](docs/DEMO.md)
+- [5분 발표 대본과 예상 질문](docs/PRESENTATION.md)
+- [평가 근거와 제출 점검](docs/GRADING_EVIDENCE.md)
 - [실제 GPU 검사 사용법](research/GUARDED_TOOL.md)
 - [최신 검증 결과와 한계](research/notes/guarded_tool_validation_20261204_ko.md)
 

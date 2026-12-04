@@ -102,10 +102,16 @@ jobs:
           "${{ runner.temp }}/submission-env/bin/python" tools/smoke_submission.py
           --repo "${{ github.workspace }}"
           --output "${{ runner.temp }}/submission-verification.json"
+      - name: Exercise installed CLI success and refusal paths
+        run: >-
+          "${{ runner.temp }}/submission-env/bin/python" tools/acceptance_submission.py
+          --repo "${{ github.workspace }}"
+          --output "${{ runner.temp }}/submission-acceptance.json"
       - uses: actions/upload-artifact@v4
         with:
           name: submission-wheels-and-verification
           path: |
             dist/*.whl
             ${{ runner.temp }}/submission-verification.json
+            ${{ runner.temp }}/submission-acceptance.json
           if-no-files-found: error

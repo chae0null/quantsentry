@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add a fresh remote-tag installation acceptance harness covering the installed
+  CLI, expected refusal paths and output preservation. Add the same checks to CI.
+- Add a Korean grading-evidence map, five-minute presentation script and Q&A,
+  captured demo output, and an explicitly uncompleted human usability form.
+  No new detector-performance or human-testing claim.
 - Add the separately versioned `quantsentry-experimental` 0.1.0a1 companion:
   frozen research engine, verified development reference, CPU replay of four
   public Smol/Qwen examples with matched controls, and a public exp68 audit.
