@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantsentry-experimental"
+version = "0.1.0a1"
+description = "Frozen experimental FP/NF4 inspection and evidence review companion"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["quantsentry==0.6.0"]
+
+[project.scripts]
+quantsentry-experimental = "quantsentry_experimental.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantsentry_experimental"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE", "pyproject.toml"]

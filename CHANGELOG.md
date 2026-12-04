@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add the separately versioned `quantsentry-experimental` 0.1.0a1 companion:
+  frozen research engine, verified development reference, CPU replay of four
+  public Smol/Qwen examples with matched controls, and a public exp68 audit.
+- Add installed-wheel verification outside the checkout, a submission/demo CI job,
+  and a submission report. Core 0.6.0 source bytes and all detector scores stay
+  unchanged; no scientific accuracy or generalization promotion.
+- Preserve exp68's numerical recovery and its nonsense-repetition confound,
+  Qwen abstentions/utility failure, and all earlier execution incidents.
 - Reconcile threat/scope/limitations documentation with the experimental 0.6
   CUDA tools and exp49's failed coverage/inconclusive improvement gates.
 - Add installation and stored-evidence examples, separate CPU/CUDA version

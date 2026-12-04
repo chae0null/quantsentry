@@ -4,6 +4,11 @@ There are three different checks: installing the software, auditing published
 evidence, and repeating GPU inspection. Passing one does not establish the others
 or improve the recorded scientific verdicts. Run commands from the repository root.
 
+For the latest separately versioned experimental companion, public exp68 audit
+and five-minute CPU demo, use [SUBMISSION.md](SUBMISSION.md). The original core
+installation and historical exp49 audit below remain available. The companion
+does not change the core package's frozen 0.6.0 sources or promote a detector.
+
 ## Install and try the tool without a GPU
 
 The package supports Python 3.10+. The pinned software-check environment uses

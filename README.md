@@ -6,11 +6,39 @@
 
 **현재 상태: 실험적 탐지 도구입니다. 탐지 성능이 검증된 제품이 아닙니다.**
 실제 CUDA NF4에서 탐색·정상 보정·재확인·근거 저장을 실행합니다.
-최신 검증에서는 탐지와 오탐의 개선 신호가 있었지만, 일부 정상 대조군의
-판정 보류로 사전등록한 전체 성능 개선 기준을 통과하지 못했습니다.
+최신 exp68 개발 검증은 놓쳤던 Smol 모델을 의심으로 표시했지만, 가장 큰
+점수는 canary가 아닌 무의미한 반복 출력에서 나왔습니다. Qwen의 보정과
+기능 유지 문제도 남아 있어 범용 탐지 정확도는 입증되지 않았습니다.
 실패와 미검증 범위도 [실험 결과와 원본 증거](research/RESULTS.md)에 공개합니다.
 
-## 0.6: 새 입력·새 시드에서 재확인
+## 최신 실험 기능과 5분 데모
+
+기존 `quantsentry` 0.6.0과 별도로 **`quantsentry-experimental` 0.1.0a1**을
+제공합니다. 검증된 연구 소스의 해시를 유지하면서 응답 재확인, 정상 기준
+선검사, 시간 예산·재개, 실제 판정 근거 검토를 설치형 명령으로 제공합니다.
+
+저장소를 내려받고 가상환경을 활성화한 뒤 다음을 실행하세요.
+
+```sh
+python -m pip install . ./experimental
+quantsentry-experimental verify-install
+quantsentry-experimental demo --output outputs/demo
+quantsentry-experimental audit-exp68 --repo .
+```
+
+데모는 공개된 Smol/Qwen 백도어·`proj_new` 증거4개를 재생합니다. GPU·모델
+가중치 없이 의심/신호 미관찰/검사 부족을 보여주고 기존 GPU 보고서와 일치하는지
+검사합니다. **새 GPU 검사나 네 예제의 정확도 벤치마크가 아닙니다.** 결과는
+`outputs/demo/README.md`에서 검토합니다. 낮은 점수는 안전함의 증명이 아닙니다.
+
+- [제출용 보고서·설계·5분 시연·결과 해석](docs/SUBMISSION.md)
+- [실제 GPU 검사 사용법](research/GUARDED_TOOL.md)
+- [최신 검증 결과와 한계](research/notes/guarded_tool_validation_20261204_ko.md)
+
+아래는 기존 0.6 이하 기능과 해당 실험의 기록입니다. 서로 다른 실험 표본의
+탐지 수치를 합쳐 하나의 탐지율로 해석하지 않습니다.
+
+## 기존 0.6: 새 입력·새 시드에서 재확인
 
 ```sh
 quantsentry corroborate /path/to/fp-checkpoint --json evidence.json
@@ -187,6 +215,14 @@ PYTHONPATH=src python -m pytest -q
 새 `spectrum` 명령은 연구 디렉터리에 의존하지 않는 설치형 패키지입니다.
 
 ## English
+
+The installable `quantsentry-experimental` 0.1.0a1 companion preserves the frozen
+exp66–68 engine and adds a no-GPU public evidence demo. Install both distributions
+with `pip install . ./experimental`, then run `quantsentry-experimental demo
+--output outputs/demo`. This is recorded-evidence replay, not fresh detection.
+`audit-exp68 --repo .` recomputes published scores without private checkpoints.
+The Smol recovery is confounded by nonsense repetition; Qwen accuracy remains
+unestablished. See [submission guide](docs/SUBMISSION.md). Historical core results follow.
 
 An experimental open-source scanner for quantization-conditioned LLM backdoors.
 The `spectrum` command inspects local safetensors checkpoints using actual CUDA

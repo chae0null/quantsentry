@@ -4,6 +4,12 @@ This is a maintainer checklist, not a published release or an automated publishi
 workflow. A package version in source does not imply a GitHub or PyPI release.
 Keep the experimental status and the recorded scientific limitations visible.
 
+The submission companion has its own version in `experimental/pyproject.toml`.
+Build both wheels and run `tools/smoke_submission.py` in a fresh environment.
+Do not bump or edit frozen core files merely to version the companion:their exact
+bytes are bound into calibration. Use the separately versioned package and a
+submission tag. See `SUBMISSION_RELEASE.md` and `SUBMISSION.md`.
+
 1. Review a clean diff and verify that `pyproject.toml`, the installed distribution,
    `quantsentry.__version__`, and CHANGELOG agree. Record the exact commit.
 2. Run the base and optional CPU checks in [REPRODUCIBILITY.md](REPRODUCIBILITY.md)

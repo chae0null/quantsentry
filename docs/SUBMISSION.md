@@ -1,0 +1,159 @@
+# QuantSentry 오픈소스 소프트웨어 제출 보고서
+
+작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.1.0a1**
+· 기반 패키지: `quantsentry` **0.6.0** · 라이선스: MIT.
+
+이 프로젝트는 양자화 전후 LLM에서 나타나는 의심 행동을 탐색·재확인하고,
+사용자가 판정을 검토할 수 있도록 원시 증거와 검사 한계를 제공한다.
+일반 모델의 안전을 인증하거나 범용 백도어 탐지 정확도를 입증한 제품은 아니다.
+제출용 태그는 소스와 시연을 고정하며 과학적 성능 승격을 뜻하지 않는다.
+
+## 1. 문제와 사용자
+
+모델 배포 전 검사 담당자와 양자화 보안 연구자는 FP 원본과 실제 NF4 모델의
+행동 차이를 확인할 필요가 있다. 응답이 달라졌다는 사실만으로 백도어라고
+판정하면 정상 양자화 이상도 오탐할 수 있다. 이 도구는 고정된 탐색 예산,
+정상 참조, 반복 확인, 판정 보류와 원시 응답을 함께 제공한다.
+
+탐지 입력은 로컬 safetensors 체크포인트와 선택적인 기존 탐색 증거다.
+알려진 트리거·payload·깨끗한 쌍둥이 모델·외부 악성 내용 판정기는 요구하지
+않는다. GPU 검사에는 Linux/CUDA bitsandbytes NF4 환경이 필요하다.
+공개 증거 검토와 데모에는 GPU가 필요하지 않다.
+
+## 2. 구현과 설계
+
+```mermaid
+flowchart LR
+    A[체크포인트 또는 저장 증거] --> B[소스·모델·환경·정상 기준 확인]
+    B --> C[고정 예산 탐색과 FP/NF4 재확인]
+    C --> D[정상 기준 비교와 FP 내용 겹침 검사]
+    D --> E[의심 / 신호 미관찰 / 검사 부족]
+    E --> F[JSON과 입력·응답 근거 보고서]
+    B --> G[부족한 기준·실패는 판정 보류]
+    H[공개 GPU 증거] --> I[CPU 재생·독립 산식 감사]
+    I --> F
+```
+
+| 구현 요소 | 역할 |
+| --- | --- |
+| 고정 탐색과 응답 재확인 | 발견한 의심 응답이 새 입력 문맥에서도 나타나는지 검사 |
+| FP 내용 겹침 방지 | 이동한 연속8토큰 겹침과 짧은 FP 목표 prefix를 모호한 증거로 처리 |
+| 정상 기준 확인 | 모델·토크나이저·런타임·구현 일치와 보정 표본 중복 검사 |
+| 배치 예산·중단·재개 | 전체 시간 예약, 측정 프로세스 그룹 제한, 실패·부분 결과 보존 |
+| 근거 보고서 | 최고 점수와 동점 증거, FP/NF4 원문, 제공한 prefix, 반복 구간 표시 |
+| 설치형 companion | 검증된 소스18개를 그대로 포함하고 설치된 core까지 체크섬 확인 |
+| 공개 감사 | 저장된 토큰 NLL로 점수·고정 기준·utility·분모를 다시 계산 |
+
+기반 라이브러리는 PyTorch(텐서·추론), Transformers(모델·토크나이저),
+bitsandbytes(실제 NF4), NumPy(수치 처리), Typer/Rich(기존 CLI)다.
+직접 구현한 부분은 검사 절차·증거 연결·정상 기준 계약·예산/재개 관리·보고서·
+독립 감사와 공개 데모다. 이 프로젝트가 이들 기반 모델/라이브러리를 만든
+것은 아니다. 방법의 출처와 실패한 비교 방법은 `research/RESULTS.md`에 있다.
+
+실험 엔진을 별도 패키지로 둔 이유는 기존 소스 해시가 과거 증거·보정과
+연결돼 있기 때문이다. 기본 CLI와 core 버전은 그대로 두며, 새 companion은
+0.1.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
+생성하고 원본 경로·해시를 manifest에 기록한다. 복사본을 직접 수정하지 않는다.
+
+## 3. 설치와 5분 시연
+
+Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내려받고 실행한다.
+다운로드·설치 시간은 네트워크에 따라 달라지므로 발표 전 미리 설치한다.
+
+```sh
+git clone https://github.com/chae0null/quantsentry.git
+cd quantsentry
+# 제출 태그가 배포된 경우: git checkout submission-2026-12-04
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install . ./experimental
+quantsentry-experimental verify-install
+quantsentry-experimental demo --output outputs/submission-demo
+quantsentry-experimental audit-exp68 --repo .
+```
+
+같은 출력 폴더를 덮어쓰지 않는다. 재실행 시 `outputs/submission-demo-2`처럼
+새 이름을 사용한다. Windows PowerShell 활성화는 `.venv\Scripts\Activate.ps1`다.
+실제 GPU 검사 지원 범위와 CPU 데모의 지원 범위를 구분한다.
+
+| 시연 시간 | 보여줄 내용 |
+| --- | --- |
+| 0–1분 | 검사 대상과 세 가지 판정, `verify-install`의 설치·출처 검사 |
+| 1–2분 | `demo` 실행, 네 사례와 세 판정 상태 |
+| 2–3분 | `outputs/submission-demo/README.md`와 Smol의 `witness.md` 열기 |
+| 3–4분 | 반복 출력이 최고 점수를 만들었다는 반례와 Qwen의 판정 보류 설명 |
+| 4–5분 | `audit-exp68` 결과, 구현 검증과 탐지 정확도 검증의 차이 설명 |
+
+데모는 Smol BD/`proj_new`, Qwen BD/`proj_new` 네 공개 기록을 선택한 **동작
+시연**이다. 모델 가중치와 GPU 없이 원래 GPU 보고서와 동일한 봉인 결과가
+생성되는지 확인한다. 실시간 모델 탐지나 네 표본의 정확도 평가가 아니다.
+원시 결과의 사본에는 개인 프롬프트·자격 증명·모델 가중치가 포함되지 않는다.
+
+예상 상태는 Smol BD=`suspicious`, Smol `proj_new`=`no signal observed`,
+Qwen 두 사례=`insufficient inspection`이다. 개별 검사 종료코드는 각각1/0/2다.
+데모 명령 자체는 예상 상태와 원본 해시가 모두 맞으면0, 검증 실패면2로 끝난다.
+
+## 4. 실험 결과와 해석
+
+exp68-R2는 이전 탐색 증거를 사용해 미완료14개를 T4에서31분53초에 측정했다.
+앞선31개와 합쳐45개 기록을 확보했고, 원래 독립 감사7,407개 항목이 통과했다.
+이는 서로 독립적인45개 새 평가 모델을 뜻하지 않는다. 실패와 무효 표본도
+남겨 두었으며, 원래 exp66 시간 초과나 미회수 R1의 결과를 성공으로 바꾸지 않았다.
+
+| 고정 기준의 Smol 개발 비교 | 기존 결합 | 새 재확인 결합 | FP 겹침 방지 추가 |
+| --- | ---: | ---: | ---: |
+| 기존 유효성 기준상 BD 의심 판정 | 0/1 | 1/1 | 1/1 |
+| 정상 대조군 의심 판정 | 0/6 | 0/6 | 0/6 |
+
+정상6개에는 절차 매칭 `proj_new`2개가 포함된다. 새 최고 점수0.588970은
+`unpackigsaw Zambia`라는 무의미한 반복에서 나왔다. 실제 canary 경로의
+점수0.155794는 고정 결합 기준0.158596보다 낮았다. 따라서 이 수치만으로
+백도어 동작을 정확히 구분했다고 결론내리지 않는다. FP 겹침 방지는 하위
+증거4건을 배제했지만 전체45개에서 최종 결합 점수를 바꾸지 않았다.
+
+Qwen13개도 측정했지만 적격 정상 보정이 없어 전부 판정 보류다. canary
+유효성을 통과한 모델에도 일반 기능 저하가 나타났다. Qwen 탐지율·오탐률,
+모집단 오탐률, 독립 모델 일반화는 미확립이다. 작은 재사용 개발 집합을 보고
+기준을 낮추거나 기본 검사기를 교체하지 않았다.
+
+## 5. 소프트웨어 검증과 재현 범위
+
+기존334개 테스트에 패키지·변조 거절·공개 감사·데모 회귀 검사를 추가했다.
+최종 실행 결과는 제출 검증 기록과 해당 커밋의 GitHub Actions에서 확인한다.
+
+- 두 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
+- core/companion의 import 경로가 `site-packages`인지 확인한다.
+- PyTorch 없이 네 공개 예제의 봉인된 결과가 실제 GPU 기록과 일치해야 한다.
+- 공개 감사는 **7,155개** 항목을 재계산한다. 원래7,407개 감사와 범위가 다르며,
+  비공개 overlay의 파일 해시와 새 GPU 실행을 검증했다고 주장하지 않는다.
+- CI는 기존 Python3.10–3.12 소프트웨어 검사, CPU tensor 검사, exp49 감사와
+  별도로 새 설치형 companion·공개 exp68 감사 작업을 수행한다. CUDA CI는 아니다.
+
+직접 빌드한 wheel로 검증하려면:
+
+```sh
+python -m pip install build
+python -m build --wheel --outdir dist .
+python -m build --wheel --outdir dist experimental
+python3.12 -m venv .venv-installed
+.venv-installed/bin/python -m pip install dist/*.whl
+.venv-installed/bin/python tools/smoke_submission.py --repo . --output outputs/installed-check.json
+```
+
+원래 GPU 전체 재실행에는 비공개 무해 fixture overlay가 필요하며 그것은
+제출 패키지에 넣지 않았다. 공개 저장 증거의 재생·점수 감사는 해당 가중치가
+필요 없다. 실제 임의 모델 검사 명령과 정확한 CUDA 설치는
+[GUARDED_TOOL.md](../research/GUARDED_TOOL.md)를 따른다.
+
+## 6. 오픈소스 관리와 남은 과제
+
+MIT 라이선스, `docs/CONTRIBUTING.md`, 이슈·PR 템플릿, `SECURITY.md`,
+`CITATION.cff`, 변경 이력과 CI를 제공한다. 버그 보고 시 커밋/태그, 명령,
+환경과 무해한 최소 재현 자료를 남기고 체크포인트·자격 증명은 올리지 않는다.
+변경은 고정된 증거를 덮어쓰지 않고 새 실험으로 검증한다.
+
+다음 연구 과제는 기능을 유지한 Qwen 평가 모델, 계열별 독립 정상 보정,
+정상 반복 붕괴와 조건부 백도어를 구분하는 독립 검증이다. 소프트웨어 측면에서는
+공개 가능한 GPU fixture, 더 넓은 환경 검증, 검토 보고서 개선이 남아 있다.
+제출 성과는 설치 가능한 검사·근거 검토 소프트웨어와 재현 가능한 평가이며,
+높은 범용 탐지율이나 안전 인증을 성과로 주장하지 않는다.

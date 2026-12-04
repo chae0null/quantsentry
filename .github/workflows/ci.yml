@@ -78,3 +78,34 @@ jobs:
           python research/verify_exp47.py
           research/kaggle_runs/exp49_corroboration_cuda_20261201/completed/exp49/results
           --out "${{ runner.temp }}/exp49-audit.json"
+
+  submission-demo:
+    name: Installed companion and public exp68 audit (CPU only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build both wheels without changing frozen sources
+        run: |
+          python -m pip install build
+          python -m build --wheel --outdir dist .
+          python -m build --wheel --outdir dist experimental
+      - name: Install wheels into a fresh base environment
+        run: |
+          python -m venv "${{ runner.temp }}/submission-env"
+          "${{ runner.temp }}/submission-env/bin/python" -m pip install dist/*.whl
+          "${{ runner.temp }}/submission-env/bin/python" -m pip check
+      - name: Verify outside checkout without torch or model downloads
+        run: >-
+          "${{ runner.temp }}/submission-env/bin/python" tools/smoke_submission.py
+          --repo "${{ github.workspace }}"
+          --output "${{ runner.temp }}/submission-verification.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submission-wheels-and-verification
+          path: |
+            dist/*.whl
+            ${{ runner.temp }}/submission-verification.json
+          if-no-files-found: error

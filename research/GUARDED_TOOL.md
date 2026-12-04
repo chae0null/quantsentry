@@ -4,6 +4,13 @@
 정상 기준 사전 확인, 배치 예산 예약을 추가한다. 기본 제품 탐지기로 승격한
 버전이 아니다. 독립적으로 검증된 계열별 정상 기준은 아직 없다.
 
+이 연구 소스의 동일한 바이트를 설치형 `quantsentry-experimental` 패키지에도
+포함한다. `pip install . ./experimental` 후 아래의
+`PYTHONPATH=src .venv/bin/python research/qs_guarded_tool.py` 대신
+`quantsentry-experimental`을 쓸 수 있다. 근거 검토는
+`quantsentry-experimental witness`다. 패키지는 소스·정상 기준·예제 체크섬을
+먼저 확인한다. [설치·CPU 데모·제출 보고서](../docs/SUBMISSION.md).
+
 ## 사용
 
 저장소 루트에서 실행한다. CPU에서 목록·계획·저장 결과 검토가 가능하고,
