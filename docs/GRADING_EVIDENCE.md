@@ -19,15 +19,15 @@
 | --- | --- | --- |
 | 출처 없이 외부 코드를 사용하면 F | [README 출처 표](../README.md#7-외부-출처와-직접-구현의-구분) | 라이브러리·모델·선행 방법·직접 구현을 구분. 모든 코드의 독립 법률 감사를 뜻하지 않음 |
 | 공개 저장소 없음: 최대−10 | [공개 저장소](https://github.com/chae0null/quantsentry) | 제출 대상 변경도 실제 push·CI 결과로 확인해야 함 |
-| 결과물 미동작: 최대−10 | 새 환경 wheel 설치, CLI 인수 검사, [실제 명령 출력](validation/submission-20261205/commands.json) | CPU 실행·저장 증거 재생과 새 GPU 측정을 구분 |
-| 미완성: 최대−5 | 0.2.0a1 기능·지원 범위와 소스 | 새 GPU 조건 의존성 기능은 탐색적이며 전체 exp71 실행은 미완료 |
+| 결과물 미동작: 최대−10 | 새 환경 wheel 설치, CLI 인수 검사, [실제 명령 출력](validation/submission-20261206/demo-recording/commands.json) | CPU 실행·저장 증거 재생과 새 GPU 측정을 구분 |
+| 미완성: 최대−5 | 0.3.0a1 기능·지원 범위와 소스 | 새 GPU 조건 의존성 기능은 탐색적이며 전체 exp71 실행은 미완료 |
 | README 부재/공백: −5 | [README](../README.md) | 프로젝트 소개·구현·설치·시연·결과·출처·한계를 한곳에 제공 |
 | README 설명/데모 부족: 최대−4 | README 내 실제 출력 그림·예제 결과·사용 명령 | 실제 stdout 요약 렌더링임을 표시. 실시간 GPU 검사로 주장하지 않음 |
 | 라이선스 미표시: 최대−2 | [MIT](../LICENSE), README, 패키지 메타데이터 | 외부 라이브러리·모델은 각 원본 라이선스를 따름 |
 
 ## 소프트웨어 검증과 과학적 검증
 
-현재 제출용 검증 원문은 [verification.json](validation/submission-20261205/verification.json)에
+현재 제출용 검증 원문은 [verification.json](validation/submission-20261206/verification.json)에
 기록한다. 새 가상환경에 wheel을 설치하고 저장소 밖에서 실행한 결과이며,
 인수 검사는 예상 거절·덮어쓰기 방지·계열 불일치·평가 표본 중복도 포함한다.
 공개 산식 감사7,155개 통과는 모델 정확도가 아니라 저장된 계산의 일관성이다.
@@ -39,16 +39,17 @@ Smol의 최고 점수는 반복 출력에 의해 발생했고 Qwen은 적격 정
 
 ## 제출 상태
 
-- [x] 실제 공식 공지와 평가·마감·제출 위치 대조.
-- [x] 개인 제출 확인.
-- [x] 핵심 설명·출처·시연·한계를 README에 통합.
-- [x] 코드·문서의 로컬 검증 완료와 GitHub push/CI 확인.
-- 제출 버전은 [submission-2026-12-05](https://github.com/chae0null/quantsentry/tree/submission-2026-12-05)로 고정하며, 태그 주석에 해당 커밋의 성공한 CI를 기록한다.
+현재 제출 패키지는 0.3.0a1이다. 이번 변경은 확장 API·프로세스 정리·제출 문서와
+소프트웨어 검증이며, 새 GPU 탐지 성능 검증은 제외했다.
+
+- [x] 공식 공지·개인 제출 확인, 핵심 설명·출처·시연·한계를 README에 통합.
+- [x] 전체 CPU 테스트384개와 새 환경 설치형 검사47+15+12개 통과.
+- [x] 실제 0.3 CLI 출력과 재현 명령 보존.
+- [ ] 현재 변경의 GitHub push·CI 확인과 새 `submission-2026-12-06` 태그 생성.
 - [ ] e-Class에 repository URL 실제 제출.
 
-공개 기능 커밋 `5230622`의 [CI 6개 작업 성공](https://github.com/chae0null/quantsentry/actions/runs/47522780797)과
-[새 공개 clone의 소스·링크 확인](validation/submission-20261205/public-checkout.json)을 기록했다.
-태그가 가리키는 최종 커밋의 CI는 태그 주석과 Actions에서 추가 확인할 수 있다.
+이전 제출 태그와 그 검증 기록은 변경하지 않는다. 새 버전의 공개 여부는
+[현재 검증 기록](validation/submission-20261206/README.md)에서 확인한다.
 
 사람의 독립 사용성 시험은 아직 하지 않았다. [선택적 사용성 기록](USER_ACCEPTANCE.md)을
 자동 테스트로 대신 작성하지 않는다. 발표 대본은 선택적 보조 자료이며 공지상 제출 필수가 아니다.

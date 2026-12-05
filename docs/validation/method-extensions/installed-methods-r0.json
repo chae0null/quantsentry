@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "stage": "freeze_public_roster",
+  "command": ["methods", "freeze", "inputs/study.json", "--baseline-profile", "baseline.json", "--candidate-profile", "candidate.json", "--output", "plan.json"],
+  "expected_exit": 0,
+  "actual_exit": 2,
+  "error": "ValueError: Duplicate checkpoint or calibration/evaluation identity overlap",
+  "cause": "e55__cal-clean and e65__smol65-clean have identical checkpoint SHA256",
+  "checkpoint_sha256": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+  "full_temporary_outputs_retained": false,
+  "source": "Observed installed acceptance subprocess failure; summarized after temporary directory cleanup",
+  "new_gpu_measurements": 0,
+  "independent_efficacy": "NOT_ESTABLISHED"
+}

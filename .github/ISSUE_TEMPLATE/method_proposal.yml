@@ -1,0 +1,24 @@
+name: Evidence method proposal
+description: Propose an external CPU evidence method or an improvement to the extension API.
+body:
+  - type: textarea
+    id: method
+    attributes:
+      label: Method, use case and prior work
+      description: Explain the signal, intended researcher, source attribution and license. Link an existing package if available.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Input contract, score and cost
+      description: State required measurements, score direction, missing-data behavior, runtime and dependencies. Does the current CPU evidence API support these inputs?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Software tests and research evidence
+      description: Separate runnable integration tests from accuracy claims. Performance claims require preregistration, separate calibration/evaluation, matched proj_new, clean controls and retained failures.
+    validations:
+      required: true

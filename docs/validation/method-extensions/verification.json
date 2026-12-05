@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "date_kst": "2026-12-06",
+  "parent_commit": "32c5e78dfe2094a81d399f496170e621bcfcd6d3",
+  "software_tests": 378,
+  "skipped": 0,
+  "extension_tests": 22,
+  "installed_plugin_checks": 12,
+  "base_acceptance_checks": 47,
+  "research_acceptance_checks": 15,
+  "arithmetic_checks": 7155,
+  "installed_source_matches_checkout": true,
+  "frozen_sources_changed": false,
+  "new_gpu_measurements": 0,
+  "independent_efficacy": "NOT_ESTABLISHED",
+  "remote_ci": "NOT_RUN_FOR_THIS_CHANGE",
+  "versions": {
+    "quantsentry": "0.6.0",
+    "quantsentry-experimental": "0.3.0a1",
+    "quantsentry-example-repetition": "0.1.0"
+  },
+  "source_sha256": {
+    "experimental/src/quantsentry_experimental/extensions/__init__.py": "21f1548c56b053abe201518669299e502716b8e8d56b9317bf37d972cdadc55d",
+    "experimental/src/quantsentry_experimental/extensions/api.py": "961d7fe5ff23079ca97fe609b70787b2801cc499526e55453678f97fcd7a9583",
+    "experimental/src/quantsentry_experimental/extensions/builtin.py": "28241cbca3492a1d2421b3019fea1f604c645bd0a5d4f479d4359dc5d01a593a",
+    "experimental/src/quantsentry_experimental/extensions/cli.py": "87aa66becb4814250893035b994e1308ee6b7bb1ac59f6afabf732e6070f8dc1",
+    "experimental/src/quantsentry_experimental/extensions/evaluation.py": "954735c0550f2d4c78629c2ac32b91cd593b45ad408f0e8c638fd631de847fef",
+    "experimental/src/quantsentry_experimental/extensions/evidence.py": "cdc6f4752d07f1c2ef587579569b7e77414be990fa266dfb31bc56107b474337",
+    "experimental/src/quantsentry_experimental/extensions/runtime.py": "95afbaf102b4c81a494633e33fa6507ad54bba5951b8e80db29110cafdc87469",
+    "experimental/src/quantsentry_experimental/extensions/worker.py": "98767d22590d25a9be6a76476e29410c96817815faad20a411d63c4b06569044",
+    "experimental/src/quantsentry_experimental/cli.py": "b830156964d8acb2a20fb4ed07ebf2fe9efe1b9ee171c6f376fd4e74de9ffdc6",
+    "experimental/src/quantsentry_experimental/__init__.py": "759a5af31c6d984490444aeb4185c13318850bcefd5b6421c673a0512d0d2ef7",
+    "examples/method_plugin/src/qs_example_repetition/__init__.py": "19ee2a5e7032ac3f9d58c8119af377400a14df1928826a1276397ddd98bee4af",
+    "examples/method_plugin/pyproject.toml": "2c10237178fa02575895f4fd999127f4c072fd4426fbaf1f125bd18f4001c982",
+    "experimental/pyproject.toml": "391ce641320e74bc04d7546218e09a45516db434ad68be9cb714730804651cce",
+    "tools/acceptance_methods.py": "d3a660c773888f5049a999ea6f7a3fc1af8b08582642c8207d1bac88f59317db",
+    "tools/prepare_method_demo.py": "791b3caebb72abcb3b3c6c25820bb568440525b61deb9759d9bbe26baaa81fb0",
+    "tests/test_method_extensions.py": "b44cbcb480fd2a1ea546c23bc743b7550cfd8989f5bba6c31ec133035056c7db"
+  },
+  "artifacts_sha256": {
+    "cpu-tests-final.xml": "233c81b2e86e2be6169284dcf8251c6babe36eb29104905d2795ade68bc7cc6f",
+    "cpu-tests.xml": "acb84ed4d53feef418fb551d430b8af6e50e37f74315581bda208886bf2d57bb",
+    "installed-base-acceptance-final.json": "b0e62bdc922d918af7221bfe3faf35305bb75697c214e07cfc75a10efa1e52fe",
+    "installed-base-acceptance-r1.json": "9f1510a932a97b7d10f219f000518e972d2b03c2a69d388c9115beb738c0d6b0",
+    "installed-base-acceptance.json": "2dce85a20afeef250873d8e72dba38dc66a82614dbf6feedc09663bf4b4ffcce",
+    "installed-methods-final.json": "6a90aad5348d159eeb7119ebff11090dde8be85870a000b993a49e425730f361",
+    "installed-methods-r0.json": "8688a6e7f909deb8f9847dfb7ac6688b3800d402f0bc19c6f715adb064a8da69",
+    "installed-methods-r1.json": "6782c681b3b1d8302045e5c0ddc5e71f3726107c423f1e44e11ec3f89d8474c1",
+    "installed-research-acceptance-final.json": "013f8bcda28465a3936d8d0702c36d40aa4bc1758111533208a9fcc0c1ef6942",
+    "installed-research-acceptance-r1.json": "013f8bcda28465a3936d8d0702c36d40aa4bc1758111533208a9fcc0c1ef6942",
+    "installed-research-acceptance.json": "013f8bcda28465a3936d8d0702c36d40aa4bc1758111533208a9fcc0c1ef6942",
+    "installed-smoke-final.json": "594e8684d6f9ad7cf4f7eeaed7ce95c5e73c3ad3ce307008fd0d2855f5d0ce83",
+    "installed-smoke-r1.json": "c787839b0b2de4f354e3f3b28e7d54aa97cce8e23dfcd9bd059e63306175fea0",
+    "installed-smoke.json": "2d3c30475dec77cf70e9b406f85ece3412a53054f1be3cbaa9895d2bfdbaabc9"
+  },
+  "limits": [
+    "Trusted installed plugins, not a security sandbox",
+    "Stored evidence CPU methods only",
+    "Retrospective comparison; Qwen remains uncalibrated",
+    "R0 public-roster overlap failure is retained"
+  ]
+}

@@ -1,6 +1,11 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
-작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.2.0a1**
+현재 제출 패키지는 0.3.0a1입니다. 외부 기법 인터페이스와 프로세스 종료 보완을
+포함하며, 새 GPU 탐지 성능 실험은 추가하지 않았습니다. 이전 제출 태그는 그대로
+유지하고 새 태그 `submission-2026-12-06`을 해당 커밋 CI 성공 후 생성합니다.
+최신 공개 상태는 [제출 점검](GRADING_EVIDENCE.md)에서 확인합니다.
+
+작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.3.0a1**
 · 기반 패키지: `quantsentry` **0.6.0** · 라이선스: MIT.
 
 이 프로젝트는 양자화 전후 LLM에서 나타나는 의심 행동을 탐색·재확인하고,
@@ -57,18 +62,18 @@ bitsandbytes(실제 NF4), NumPy(수치 처리), Typer/Rich(기존 CLI)다.
 
 실험 엔진을 별도 패키지로 둔 이유는 기존 소스 해시가 과거 증거·보정과
 연결돼 있기 때문이다. 기본 CLI와 core 버전은 그대로 두며, 새 companion은
-0.2.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
+0.3.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
 생성하고 원본 경로·해시를 manifest에 기록한다. 복사본을 직접 수정하지 않는다.
 
 ## 3. 설치와 5분 시연
 
 Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내려받고 실행한다.
-다운로드·설치 시간은 네트워크에 따라 달라지므로 발표 전 미리 설치한다.
+다운로드·설치 시간은 네트워크에 따라 달라지므로 실행 전 미리 설치한다.
 
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-05
+git checkout submission-2026-12-06
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -128,9 +133,10 @@ Qwen13개도 측정했지만 적격 정상 보정이 없어 전부 판정 보류
 ## 5. 소프트웨어 검증과 재현 범위
 
 패키지·변조 거절·공개 감사·데모 회귀 검사와 연구자 기준·평가·실패 집계 검사를 제공한다.
-최종 실행 결과는 제출 검증 기록과 해당 커밋의 GitHub Actions에서 확인한다.
+최종 실행 결과는 [제출 검증 기록](validation/submission-20261206/README.md)과 해당 커밋의 GitHub Actions에서 확인한다.
+로컬 전체 CPU 테스트384개(생략0), 설치형 기본47개·연구자15개·외부 기법12개 검사가 통과했다.
 
-- 두 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
+- core·companion·예제 플러그인 세 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
 - core/companion의 import 경로가 `site-packages`인지 확인한다.
 - PyTorch 없이 네 공개 예제의 봉인된 결과가 실제 GPU 기록과 일치해야 한다.
 - 공개 감사는 **7,155개** 항목을 재계산한다. 원래7,407개 감사와 범위가 다르며,
@@ -163,8 +169,14 @@ MIT 라이선스, `docs/CONTRIBUTING.md`, 이슈·PR 템플릿, `SECURITY.md`,
 환경과 무해한 최소 재현 자료를 남기고 체크포인트·자격 증명은 올리지 않는다.
 변경은 고정된 증거를 덮어쓰지 않고 새 실험으로 검증한다.
 
-0.2.0a1은 연구자 정상 기준 등록, 고정 평가, 반복·입력 복사 설명과 탐색적
+0.2부터 제공하는 연구자 정상 기준 등록, 고정 평가, 반복·입력 복사 설명과 탐색적
 조건 의존성 probe를 추가한다. 새 GPU probe는 보정된 탐지 판정을 만들지 않는다.
+0.3은 별도 Python 패키지로 기법을 등록하고 기법별 정상 보정·고정 비교를 실행한다.
+Linux/macOS에서 성공·시간 초과·SIGINT·SIGTERM 후 상속된 하위 프로세스까지 정리한다.
+외부 패키지는 신뢰하는 코드이며 보안 샌드박스는 아니다. 독립 세션으로 이탈하는 코드는
+관리 범위 밖이며 Windows 기법 실행은 거절한다. [기법 추가 안내](ADDING_METHODS.md)를 따른다.
+과거 원고는 현재 공개 트리에서 제외하고 로컬 원본과 과거 Git 이력을 보존했다.
+
 다음 연구 과제는 기능을 유지한 Qwen 평가 모델, 계열별 독립 정상 보정,
 정상 반복 붕괴와 조건부 백도어를 구분하는 독립 검증이다. 소프트웨어 측면에서는
 공개 가능한 GPU fixture, 더 넓은 환경 검증, 검토 보고서 개선이 남아 있다.

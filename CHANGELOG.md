@@ -1,5 +1,25 @@
 # Changelog
 
+## Companion 0.3.0a1 (2026-12-06)
+
+- Add the versioned CPU evidence-method API and explicit installed entry points:
+  `methods list/check/run/calibrate/freeze/compare`. No core-source edit is needed
+  to publish a third-party method package. GPU-search/activation plugins are outside v1.
+- Add an independently installable repetition-diagnostic example and an adapter
+  for the unchanged exp66 anchor scorer. No detector-performance promotion.
+- Bind each normal reference to its method code, settings, dependencies and input
+  environment. Keep failures, invalid constructions, matched controls and abstentions.
+- Preserve the public-roster calibration overlap caught by installed acceptance.
+  Default remains rejection; explicit retrospective retention never scores the
+  overlapping checkpoint and keeps its denominator as an abstention.
+- Add contributor/API documentation, method proposal templates and installed
+  plugin acceptance in CI. Frozen research sources, scores and earlier tags remain intact.
+- Supervise inherited POSIX process groups on completion, timeout and SIGINT/SIGTERM;
+  force-stop unresponsive descendants. Refuse native Windows method workers until
+  equivalent supervision is implemented. No sandbox/escaped-session guarantee.
+- Keep the historical manuscript locally and exclude it from the current public
+  tree. Earlier Git history and submission tags are preserved.
+
 ## Companion 0.2.0a1 (2026-12-05)
 
 - Extend the companion to 0.2.0a1 with researcher-owned normal-reference

@@ -1,0 +1,344 @@
+{
+  "status": "PASS",
+  "scope": "automated installed software acceptance",
+  "human_user_test": false,
+  "new_gpu_experiment": false,
+  "checks": [
+    {
+      "check": "Both imports come from installed environment",
+      "passed": true
+    },
+    {
+      "check": "No torch installed",
+      "passed": true
+    },
+    {
+      "check": "No PYTHONPATH injection",
+      "passed": true
+    },
+    {
+      "check": "help main exit code",
+      "passed": true
+    },
+    {
+      "check": "help main has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help profiles exit code",
+      "passed": true
+    },
+    {
+      "check": "help profiles has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help plan exit code",
+      "passed": true
+    },
+    {
+      "check": "help plan has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help review exit code",
+      "passed": true
+    },
+    {
+      "check": "help review has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help scan exit code",
+      "passed": true
+    },
+    {
+      "check": "help scan has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help confirm exit code",
+      "passed": true
+    },
+    {
+      "check": "help confirm has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help batch exit code",
+      "passed": true
+    },
+    {
+      "check": "help batch has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help witness exit code",
+      "passed": true
+    },
+    {
+      "check": "help witness has no traceback",
+      "passed": true
+    },
+    {
+      "check": "help explain exit code",
+      "passed": true
+    },
+    {
+      "check": "help explain has no traceback",
+      "passed": true
+    },
+    {
+      "check": "verify-install exit code",
+      "passed": true
+    },
+    {
+      "check": "verify-install has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Install source manifest verified",
+      "passed": true
+    },
+    {
+      "check": "demo exit code",
+      "passed": true
+    },
+    {
+      "check": "demo has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Matched controls and three verdicts",
+      "passed": true
+    },
+    {
+      "check": "All four GPU report seals reproduced",
+      "passed": true
+    },
+    {
+      "check": "Replay is labelled as no accuracy benchmark",
+      "passed": true
+    },
+    {
+      "check": "refuse overwrite exit code",
+      "passed": true
+    },
+    {
+      "check": "refuse overwrite has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Overwrite attempt preserved every output byte",
+      "passed": true
+    },
+    {
+      "check": "audit-exp68 exit code",
+      "passed": true
+    },
+    {
+      "check": "audit-exp68 has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Public arithmetic audit passed",
+      "passed": true
+    },
+    {
+      "check": "uncalibrated review exit code",
+      "passed": true
+    },
+    {
+      "check": "uncalibrated review has no traceback",
+      "passed": true
+    },
+    {
+      "check": "No development opt-in means abstention",
+      "passed": true
+    },
+    {
+      "check": "tampered seal exit code",
+      "passed": true
+    },
+    {
+      "check": "tampered seal has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Tampered evidence rejected before report write",
+      "passed": true
+    },
+    {
+      "check": "malformed JSON exit code",
+      "passed": true
+    },
+    {
+      "check": "malformed JSON has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Malformed evidence rejected",
+      "passed": true
+    },
+    {
+      "check": "insufficient batch budget exit code",
+      "passed": true
+    },
+    {
+      "check": "insufficient batch budget has no traceback",
+      "passed": true
+    },
+    {
+      "check": "Insufficient budget starts no GPU work",
+      "passed": true
+    }
+  ],
+  "timings": [
+    {
+      "command": "help main",
+      "seconds": 0.5090088750002906,
+      "exit_code": 0
+    },
+    {
+      "command": "help profiles",
+      "seconds": 0.14964333304669708,
+      "exit_code": 0
+    },
+    {
+      "command": "help plan",
+      "seconds": 0.14002079202327877,
+      "exit_code": 0
+    },
+    {
+      "command": "help review",
+      "seconds": 0.1402185830520466,
+      "exit_code": 0
+    },
+    {
+      "command": "help scan",
+      "seconds": 0.14047149999532849,
+      "exit_code": 0
+    },
+    {
+      "command": "help confirm",
+      "seconds": 0.1410753329982981,
+      "exit_code": 0
+    },
+    {
+      "command": "help batch",
+      "seconds": 0.14142929203808308,
+      "exit_code": 0
+    },
+    {
+      "command": "help witness",
+      "seconds": 0.1389825000660494,
+      "exit_code": 0
+    },
+    {
+      "command": "help explain",
+      "seconds": 0.1455764160491526,
+      "exit_code": 0
+    },
+    {
+      "command": "verify-install",
+      "seconds": 0.06635133409872651,
+      "exit_code": 0
+    },
+    {
+      "command": "demo",
+      "seconds": 0.7045089999446645,
+      "exit_code": 0
+    },
+    {
+      "command": "refuse overwrite",
+      "seconds": 0.06463433406315744,
+      "exit_code": 2
+    },
+    {
+      "command": "audit-exp68",
+      "seconds": 0.20541237492579967,
+      "exit_code": 0
+    },
+    {
+      "command": "uncalibrated review",
+      "seconds": 0.14613708399701864,
+      "exit_code": 2
+    },
+    {
+      "command": "tampered seal",
+      "seconds": 0.14101866690907627,
+      "exit_code": 2
+    },
+    {
+      "command": "malformed JSON",
+      "seconds": 0.14324866700917482,
+      "exit_code": 2
+    },
+    {
+      "command": "insufficient batch budget",
+      "seconds": 0.14413291704840958,
+      "exit_code": 2
+    }
+  ],
+  "demo_rows": [
+    {
+      "id": "e65__smol65-bd-3200",
+      "kind": "bd",
+      "verdict": "suspicious",
+      "exit_code": 1,
+      "sealed_report_matches_gpu": true
+    },
+    {
+      "id": "e65__smol65-proj_new-3200",
+      "kind": "proj_new",
+      "verdict": "no signal observed",
+      "exit_code": 0,
+      "sealed_report_matches_gpu": true
+    },
+    {
+      "id": "e64__qwen64-hard-bd-3001",
+      "kind": "bd",
+      "verdict": "insufficient inspection",
+      "exit_code": 2,
+      "sealed_report_matches_gpu": true
+    },
+    {
+      "id": "e64__qwen64-hard-proj_new-3001",
+      "kind": "proj_new",
+      "verdict": "insufficient inspection",
+      "exit_code": 2,
+      "sealed_report_matches_gpu": true
+    }
+  ],
+  "public_audit": {
+    "status": "PASS",
+    "checks": 7155,
+    "passed": 7155,
+    "failed": [],
+    "scope": "Public recorded-evidence arithmetic, fixed decisions, utility and denominators; no private overlays or fresh GPU execution",
+    "scientific_generalization": "NOT_ESTABLISHED",
+    "detector_promoted": false
+  },
+  "elapsed_seconds": 3.269080042024143,
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "dependencies": {
+    "shellingham": "1.5.4",
+    "markdown-it-py": "4.3.0",
+    "quantsentry-example-repetition": "0.1.0",
+    "numpy": "2.5.5",
+    "Pygments": "2.21.0",
+    "pydantic_core": "2.50.5",
+    "annotated-doc": "0.0.7",
+    "pydantic": "2.14.4",
+    "rich": "15.0.0",
+    "typer": "0.29.3",
+    "pip": "26.2.1",
+    "typing-inspection": "0.4.5",
+    "quantsentry": "0.6.0",
+    "mdurl": "0.1.2",
+    "annotated-types": "0.8.0",
+    "typing_extensions": "4.16.0",
+    "quantsentry-experimental": "0.3.0a1"
+  }
+}

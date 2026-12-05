@@ -45,7 +45,7 @@ def run(repo, output):
     # This condensed view derives exclusively from the raw command responses.
     stream = io.StringIO()
     console = Console(record=True, width=92, file=stream, color_system='truecolor', highlight=False)
-    console.print('QuantSentry 0.2.0a1 | recorded CLI run', style='bold cyan')
+    console.print('QuantSentry '+importlib.metadata.version('quantsentry-experimental')+' | recorded CLI run', style='bold cyan')
     console.print('CPU evidence replay; no new GPU scan or accuracy measurement.\n')
     console.print('$ quantsentry-experimental verify-install', style='bold')
     console.print(install['status'], style='green')

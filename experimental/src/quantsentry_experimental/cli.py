@@ -85,11 +85,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=
         'GPU commands: profiles, plan, review, scan, confirm, batch. '
         'Evidence commands: explain, witness. Run COMMAND --help for options. '
+        'Extension commands: methods list/check/run/calibrate/freeze/compare. '
         'All inspection results are experimental, not safety certification.')
-    parser.add_argument('command', nargs='?', choices=[*GUARDED, *RESEARCH, 'explain', 'witness', 'verify-install', 'demo', 'audit-exp68'])
+    parser.add_argument('command', nargs='?', choices=[*GUARDED, *RESEARCH, 'methods', 'explain', 'witness', 'verify-install', 'demo', 'audit-exp68'])
     parser.add_argument('--output', help='New demo output directory')
     parser.add_argument('--repo', help='Public repository checkout for audit-exp68')
     try:
+        if argv and argv[0] == 'methods':
+            verify()
+            from .extensions.cli import main as methods_main
+            return methods_main(argv[1:])
         if argv and argv[0] in RESEARCH:
             verify()
             return engine('qs_research_cli.py', argv).returncode

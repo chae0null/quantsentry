@@ -1,5 +1,28 @@
 # Contributing
 
+## Add a method without changing QuantSentry
+
+Companion 0.3 exposes a versioned **CPU evidence-scoring** interface. Start with
+[Adding methods](ADDING_METHODS.md) and the independently installable
+[example package](../examples/method_plugin/README.md). Implement `score(evidence,
+config)`, publish an explicit `quantsentry.evidence_methods` entry point, and use
+the common method-specific calibration and retrospective comparison commands.
+This interface does not replace GPU search or expose model activations.
+
+External plugins can live in their authors' own repositories; inclusion upstream
+is not required. A new plugin should document its method ID/version, license,
+source attribution, supported inputs, score meaning, cost and limitations. An
+upstream method proposal should include software tests and a minimal runnable
+example. Registration or passing interface tests does not establish accuracy.
+The maintainer reviews PRs; no external contributors or community usage are
+claimed merely because the contribution mechanism exists.
+
+Do not patch `experimental/src/quantsentry_experimental/engine/` copies. They are
+frozen evidence dependencies. Extend the public API in `extensions/` and add
+compatibility tests; incompatible API changes require a new schema/version.
+
+## Other contributions
+
 Documentation fixes, installation reports, CPU tests and evidence-audit improvements
 are useful contributions as well as detection research. Use an issue to describe
 the problem and scope, then submit a focused pull request against `main`. For a

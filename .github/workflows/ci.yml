@@ -89,11 +89,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build both wheels without changing frozen sources
+      - name: Build core, companion and example plugin wheels without changing frozen sources
         run: |
           python -m pip install build
           python -m build --wheel --outdir dist .
           python -m build --wheel --outdir dist experimental
+          python -m build --wheel --outdir dist examples/method_plugin
       - name: Install wheels into a fresh base environment
         run: |
           python -m venv "${{ runner.temp }}/submission-env"
@@ -114,6 +115,11 @@ jobs:
           "${{ runner.temp }}/submission-env/bin/python" tools/acceptance_research.py
           --repo "${{ github.workspace }}"
           --output "${{ runner.temp }}/research-acceptance.json"
+      - name: Exercise an independently installed evidence plugin and fixed comparisons
+        run: >-
+          "${{ runner.temp }}/submission-env/bin/python" tools/acceptance_methods.py
+          --repo "${{ github.workspace }}"
+          --output "${{ runner.temp }}/methods-acceptance.json"
       - uses: actions/upload-artifact@v4
         with:
           name: submission-wheels-and-verification
@@ -122,4 +128,6 @@ jobs:
             ${{ runner.temp }}/submission-verification.json
             ${{ runner.temp }}/submission-acceptance.json
             ${{ runner.temp }}/research-acceptance.json
+            ${{ runner.temp }}/methods-acceptance.json
+            ${{ runner.temp }}/methods-acceptance.md
           if-no-files-found: error

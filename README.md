@@ -1,10 +1,11 @@
 # QuantSentry
 
-**양자화 전후의 LLM 응답을 비교하고, 백도어가 의심되는 행동의 근거를 찾아 검토하는 연구자용 도구입니다.**
+**양자화 전후의 LLM 응답을 비교하고, 백도어가 의심되는 행동의 근거를 찾아 검토하는 연구자용 오픈소스 도구입니다.**
 
 같은 모델이라도 메모리 사용량을 줄이기 위해 양자화하면 응답이 달라질 수 있습니다.
 QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에서도 그 행동이 반복되는지
 확인한 뒤, 원본과 양자화 모델의 응답·점수·검사 한계를 함께 저장합니다.
+다른 연구자는 자기 분석 기법을 별도 패키지로 추가하고 공통 형식으로 비교할 수 있습니다.
 
 개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT 라이선스](LICENSE) ·
 [공개 저장소](https://github.com/chae0null/quantsentry) · [GitHub Actions](https://github.com/chae0null/quantsentry/actions)
@@ -13,12 +14,13 @@ QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에�
 | --- | --- |
 | 대상 사용자 | 모델 가중치와 GPU 환경을 다루는 보안·양자화 연구자 |
 | 실행 방식 | 터미널에서 사용하는 CLI. 저장된 증거 검토는 CPU, 새 모델 검사는 CUDA GPU 사용 |
-| 최신 기능 패키지 | `quantsentry-experimental` **0.2.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
+| 최신 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
 | 현재 검증 수준 | 설치·명령 실행·공개 증거 재계산을 검증한 **실험적 연구 도구** |
 | 남은 한계 | 독립적인 탐지 정확도와 Qwen 성능은 미확립. 모델의 안전을 인증하지 않음 |
 
 [프로젝트 소개](#overview) · [설치와 데모](#quickstart) · [실제 모델 검사](#gpu-inspection) ·
 [검증 결과](#validation) · [출처와 구현 기여](#attribution) ·
+[내 기법 추가하기](#extensions) ·
 [용어 해설](#glossary) · [보충 설명과 자주 묻는 질문](#notes)
 
 <a id="overview"></a>
@@ -54,6 +56,7 @@ FP와 NF4를 비롯한 용어는 [뒤쪽 해설](#glossary)에 정리했습니�
 | 연구실의 정상 기준 관리하기 | `reference`, `research-scan`, `research-review` | 정상 기준 생성·등록·적용, 계열·환경 불일치 및 표본 중복 검사 |
 | 기존 방법과 새 방법 비교하기 | `evaluate` | 평가 계획 고정, 짝지어진 비교, 무효·누락·판정 보류를 보존한 집계 |
 | 입력 변화에 대한 민감도 조사하기 | `specificity run` | 입력 순서·내용을 바꾼 추가 GPU 측정. **보정된 탐지 판정이 없는 탐색적 기능** |
+| 다른 연구자의 분석 기법 추가하기 | `methods` | 별도 패키지로 기법 등록·실행, 기법별 정상 기준과 고정된 비교 보고서 |
 
 이 프로젝트는 **탐색 → 재확인 → 정상 기준 비교 → 근거 검토 → 고정 평가**를
 설치 가능한 명령과 재현 기록으로 연결합니다. 직접 구현한 소프트웨어와 참고한
@@ -125,10 +128,10 @@ outputs/demo/
 ### 실제 실행 기록
 
 아래는 **실제 CLI 응답을 요약해 그린 실행 기록**입니다. 함께 공개한
-[원문 출력](docs/validation/submission-20261205/commands.json)과
-[텍스트 기록](docs/validation/submission-20261205/transcript.txt)으로 확인할 수 있습니다.
+[원문 출력](docs/validation/submission-20261206/demo-recording/commands.json)과
+[텍스트 기록](docs/validation/submission-20261206/demo-recording/transcript.txt)으로 확인할 수 있습니다.
 
-![실제 CPU CLI 실행 기록: 설치 확인, 네 예제 재생, 공개 산식 감사](docs/validation/submission-20261205/terminal.svg)
+![실제 CPU CLI 실행 기록: 설치 확인, 네 예제 재생, 공개 산식 감사](docs/validation/submission-20261206/demo-recording/terminal.svg)
 
 ### 결과를 어떻게 읽나요?
 
@@ -235,6 +238,7 @@ flowchart LR
 | `research/qs_research_reference.py`, `qs_research_evaluation.py` | 정상 기준·호환성·중복 검사, 고정 평가와 분모 집계 |
 | `research/qs_conditionality.py` | 반복·입력 복사 설명과 탐색적 GPU 검사 |
 | `experimental/` | 설치형 추가 패키지, 소스 해시 목록과 공개 예제 |
+| `experimental/src/quantsentry_experimental/extensions/`, `examples/method_plugin/` | 외부 기법용 공개 API·실행·평가와 독립 설치 예제 |
 | `tests/`, `tools/` | 소프트웨어 테스트, 설치형 인수 검사, 데모 기록과 공개 감사 |
 
 추가 패키지의 엔진은 이 저장소의 연구 소스를 그대로 묶습니다.
@@ -246,22 +250,29 @@ flowchart LR
 ## 5. 검증 결과와 알려진 한계
 
 **명령이 올바르게 실행된다는 검증과 백도어를 정확히 구분한다는 검증은 다릅니다.**
-아래는 0.2.0a1 제출본에 기록한 결과입니다. 서로 다른 실험의 표본 수를 합쳐
+아래 소프트웨어 검증은 0.3.0a1 기준입니다. 탐지 실험은 기존 기록을 유지하며 서로 다른 실험의 표본 수를 합쳐
 하나의 탐지율로 제시하지 않습니다.
 
 ### 소프트웨어 검증
 
 | 검사 | 결과 | 의미 |
 | --- | --- | --- |
-| 전체 CPU 소프트웨어 테스트 | **356개 통과, 생략 0개** | 구현의 성공·거절·오류 처리 경로 확인 |
+| 전체 CPU 소프트웨어 테스트 | **384개 통과, 생략 0개** | 구현의 성공·거절·오류 처리 경로 확인 |
 | 새 Python 3.12 환경의 설치 인수 검사 | **47/47 통과** | 설치된 패키지로 명령 실행, 결과 보존과 예상 거절 확인 |
 | 새 연구자 명령 인수 검사 | **15/15 통과** | 정상 기준 등록·검토·고정 평가의 동작 확인 |
+| 독립 설치한 외부 기법 인수 검사 | **12/12 통과** | 등록·실행·보정·비교와 예상 거절 확인 |
+| 기법 프로세스 종료 회귀 검사 | **6/6 통과** | 정상 종료·시간 초과·SIGINT·SIGTERM에서 하위·손자 프로세스 정리, 명령 중단과 지원 환경 확인 |
 | 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모 재계산. 모델 7,155개를 검사했다는 뜻이 아님 |
-| 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증 |
+| 제출 커밋의 GitHub CI | 공개 후 해당 커밋에서 확인 | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증 |
 
-[검증 원문](docs/validation/submission-20261205/verification.json)과
-[고정 제출 커밋의 CI](https://github.com/chae0null/quantsentry/actions/runs/47523060612)를
-확인할 수 있습니다. 이 CI에는 CUDA GPU 검사가 없습니다.
+[검증 원문](docs/validation/submission-20261206/verification.json)과
+[현재 제출 검증 기록](docs/validation/submission-20261206/README.md)을 확인할 수 있습니다.
+새 환경의 세 wheel은 저장소 밖에서 실행했으며 torch를 설치하지 않았습니다.
+이번 검증과 CI에는 새 CUDA GPU 성능 실험이 없습니다.
+
+공개 자료의 clean 중복으로 첫 설치형 비교가 거절된
+기록도 보존했고, 해당 사례는 명시적인 보류로 남겼습니다.
+[초기 확장 기능 검증 기록](docs/validation/method-extensions/README.md)을 확인하세요.
 
 ### 탐지 실험과 남은 검증
 
@@ -356,7 +367,47 @@ CI는 기본 패키지, CPU tensor/tokenizer 검사, 공개 산식 감사, 새 �
 원본 모델 가중치는 배포 패키지에 포함하지 않습니다. 프로젝트의 MIT 라이선스는
 외부 라이브러리·모델의 라이선스를 대체하지 않으며 각각의 원본 조건을 따릅니다.
 
-## 8. 오픈소스 관리와 제출 범위
+<a id="extensions"></a>
+
+## 8. 내 분석 기법 추가하기
+
+다른 연구자는 **핵심 소스를 수정하지 않고 자기 기법을 별도 Python 패키지로 추가**할 수
+있습니다. 0.3의 첫 확장 인터페이스는 저장된 FP/NF4 응답을 CPU에서 분석하는 기법을
+지원합니다. 응답 반복성·문맥 일관성·확률 차이 등, 이미 수집한 증거로 계산할 수 있는
+방법을 연결할 수 있습니다. 새 GPU 탐색이나 내부 활성값 수집은 별도 확장 과제입니다.
+
+기법 실행은 **Linux/macOS**에서 지원하며, 정상 종료·시간 초과·사용자 중단 때
+상속된 하위 프로세스도 정리합니다. Windows의 기법 실행은 아직 지원하지 않습니다.
+
+```sh
+# 별도 예제 패키지를 설치한다. GPU는 필요하지 않다.
+python -m pip install ./examples/method_plugin
+quantsentry-experimental methods list
+quantsentry-experimental methods check --method example.repetition
+quantsentry-experimental methods run --method example.repetition \
+  --evidence experimental/src/quantsentry_experimental/examples/e65__smol65-bd-3200.json \
+  --output outputs/repetition.json
+```
+
+마지막 명령은 원시 점수를 계산해도 정상 기준이 없으므로 **종료코드 2, 검사 부족**이
+예상 결과입니다. 예제의 반복성 점수는 교육용·혼동 요인 진단용이며 검증된 탐지법이 아닙니다.
+
+기여자는 `score(evidence, config)`와 기법 정보를 구현하고, Python 패키지의
+`quantsentry.evidence_methods` entry point에 등록합니다. 도구는 평가 정답·이전 판정을
+제외한 입력을 전달하고, 점수·근거·누락 사유를 같은 형식으로 받습니다. 기법마다 정상
+기준을 만들며 다른 기법의 임계값을 자동으로 재사용하지 않습니다.
+
+`methods calibrate → freeze → compare`로 설정과 평가 대상을 고정해 비교합니다.
+모델 계열별 탐지율·오탐률과 함께 보류율, 무효 사례, 새 오탐, 놓친 BD를 기록합니다.
+첫 버전은 과거 증거의 재분석이며 독립적인 새 성능 실험으로 표시하지 않습니다.
+
+[기법 추가 설명서](docs/ADDING_METHODS.md)에 패키지 구현부터 정상 기준·비교까지의
+실행 명령을 제공하고, [복사해서 시작할 예제](examples/method_plugin/README.md)와
+[소프트웨어 검증 기준](docs/validation/method-extensions/protocol.md)을 공개합니다.
+별도 저장소에서 기법을 배포하거나 이 저장소에 개선 PR을 보낼 수 있습니다.
+플러그인은 사용자가 신뢰해 설치한 Python 코드이며 별도 프로세스는 보안 샌드박스가 아닙니다.
+
+## 9. 오픈소스 관리와 제출 범위
 
 [기여 안내](docs/CONTRIBUTING.md), [보안 제보](SECURITY.md), [변경 이력](CHANGELOG.md),
 [인용 정보](CITATION.cff), 이슈/PR 템플릿과 공개 Git 이력을 제공합니다.
@@ -379,6 +430,9 @@ The demo replays recorded evidence; it is not fresh detection. Version 0.2.0a1 a
 researcher-owned references, frozen evaluation and exploratory conditionality probes.
 Independent detection accuracy and Qwen calibration remain unestablished.
 Third-party methods, libraries and models are credited above.
+Version 0.3 adds independently installable CPU evidence methods, method-specific
+normal references and frozen retrospective comparisons. Start with
+[`docs/ADDING_METHODS.md`](docs/ADDING_METHODS.md); no core edit is needed.
 
 ---
 
@@ -400,6 +454,7 @@ Third-party methods, libraries and models are credited above.
 | **CPU / GPU / CUDA** | CPU는 일반 연산 장치, GPU는 병렬 연산 장치. CUDA는 NVIDIA GPU에서 연산하는 실행 환경. 이 도구의 실제 NF4 모델 검사에는 CUDA가 필요 |
 | **CLI** | Command-Line Interface. 버튼 화면 대신 터미널에 명령을 입력해 사용하는 인터페이스 |
 | **companion / wheel** | companion은 기반 패키지 옆에 설치하는 추가 패키지라는 뜻. wheel은 Python 설치용 배포 파일(`.whl`) |
+| **플러그인 / entry point / API** | 플러그인은 따로 설치해 추가하는 기법. entry point는 설치된 기법의 이름과 구현 위치를 연결하는 Python 등록 정보. API는 도구와 기법 사이의 입력·출력 약속 |
 
 ### 백도어와 비교 실험
 

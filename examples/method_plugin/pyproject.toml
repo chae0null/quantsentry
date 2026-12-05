@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantsentry-example-repetition"
+version = "0.1.0"
+description = "Educational CPU evidence plugin; not a validated backdoor detector"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["quantsentry-experimental>=0.3.0a1,<0.4"]
+
+[project.entry-points."quantsentry.evidence_methods"]
+"example.repetition" = "qs_example_repetition:method"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qs_example_repetition"]
