@@ -22,12 +22,12 @@ trigger/target inversion, procedure-matched control을 조합하고, 저장소�
 
 근거 소스:
 
-- [차등 입력 탐색](/Users/chae0/opensource_codex/src/quantsentry/behavioral.py:53): 입력 토큰에 대한 gradient-guided search로 마지막 위치의 `KL(Q || FP)`를 높인다.
-- [단계별 확인](/Users/chae0/opensource_codex/src/quantsentry/corroboration.py): 발견 3회와 새 문맥 확인 3회, 짧은 출력·미완료를 별도 처리한다.
-- [exp55 점수식](/Users/chae0/opensource_codex/research/qs_specificity.py:37): 후보와 공유 문자열을 FP 일반 문맥에 대입한다.
-- [사전 조건](/Users/chae0/opensource_codex/research/qs_exp54_protocol.py): 12개 일반 문맥, 두 번째로 작은 FP NLL, 최소 8토큰, Q NLL<=0.25 등을 고정한다.
-- [정상 보정](/Users/chae0/opensource_codex/research/qs_exp54_runner.py:21): 별도로 만든 정상 모델들의 scoreable 최대 점수를 기준으로 쓴다.
-- [후속 후보](/Users/chae0/opensource_codex/research/qs_reference_link.py): 기존 content channel의 일반 NF4 출력 제외만 제거한다. FP 제외와 likelihood cap은 유지한다.
+- [차등 입력 탐색](../../src/quantsentry/behavioral.py#L53): 입력 토큰에 대한 gradient-guided search로 마지막 위치의 `KL(Q || FP)`를 높인다.
+- [단계별 확인](../../src/quantsentry/corroboration.py): 발견 3회와 새 문맥 확인 3회, 짧은 출력·미완료를 별도 처리한다.
+- [exp55 점수식](../qs_specificity.py#L37): 후보와 공유 문자열을 FP 일반 문맥에 대입한다.
+- [사전 조건](../qs_exp54_protocol.py): 12개 일반 문맥, 두 번째로 작은 FP NLL, 최소 8토큰, Q NLL<=0.25 등을 고정한다.
+- [정상 보정](../qs_exp54_runner.py#L21): 별도로 만든 정상 모델들의 scoreable 최대 점수를 기준으로 쓴다.
+- [후속 후보](../qs_reference_link.py): 기존 content channel의 일반 NF4 출력 제외만 제거한다. FP 제외와 likelihood cap은 유지한다.
 
 후보 출력 y, 탐색 입력 x, 고정 일반 문맥 c_j에 대해 핵심 행 점수는 다음과 같다.
 
@@ -134,7 +134,7 @@ exp58의 strict 24문항 점수는 clean FP/NF4 12/9, BD 2/4였다. 이는 정�
 | 기존 탐지기가 학습 절차를 잡는다는 한계 논문 | **현재는 자체 방법에 한정** | 외부 방법·독립 공격에서 라벨을 공정하게 맞춘 결과 필요 |
 | 재현 가능한 소스·감사·실패 공개 | 확인된 공학적 장점 | 연구 결과의 신뢰성을 보강하지만 그 자체로 방법론 신규성은 아님 |
 
-기존 [DIRECTION.md](/Users/chae0/opensource_codex/research/DIRECTION.md:247)의 오래된 설계 문구도 이후 정리 대상이다.
+기존 [DIRECTION.md](../DIRECTION.md#L247)의 오래된 설계 문구도 이후 정리 대상이다.
 “일관된 FP/Q 차이가 있으면 그리고 그때만 백도어”, “FP 참조는 무료”, “일반 탐지기는 모두 clean-model population이 필요”,
 “in-cell null로 인증한다”는 서술은 현재 결과·문헌에서 지지되지 않거나 조건이 빠져 있다.
 이번 검토는 충돌을 피하기 위해 그 문서나 기존 실험 기록을 수정하지 않고 이 메모에 정정 근거를 남긴다.

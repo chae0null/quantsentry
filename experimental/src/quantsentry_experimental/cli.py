@@ -9,6 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / 'engine'
 GUARDED = ('profiles', 'plan', 'review', 'scan', 'confirm', 'batch')
+RESEARCH = ('reference', 'evaluate', 'specificity', 'research-scan', 'research-review')
 
 
 def read(path):
@@ -85,10 +86,13 @@ def main(argv=None):
         'GPU commands: profiles, plan, review, scan, confirm, batch. '
         'Evidence commands: explain, witness. Run COMMAND --help for options. '
         'All inspection results are experimental, not safety certification.')
-    parser.add_argument('command', nargs='?', choices=[*GUARDED, 'explain', 'witness', 'verify-install', 'demo', 'audit-exp68'])
+    parser.add_argument('command', nargs='?', choices=[*GUARDED, *RESEARCH, 'explain', 'witness', 'verify-install', 'demo', 'audit-exp68'])
     parser.add_argument('--output', help='New demo output directory')
     parser.add_argument('--repo', help='Public repository checkout for audit-exp68')
     try:
+        if argv and argv[0] in RESEARCH:
+            verify()
+            return engine('qs_research_cli.py', argv).returncode
         if argv and argv[0] in (*GUARDED, 'explain', 'witness'):
             verify()
             if argv[0] in GUARDED:

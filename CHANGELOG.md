@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## Companion 0.2.0a1 (2026-12-05)
+
+- Extend the companion to 0.2.0a1 with researcher-owned normal-reference
+  build/validate/register/apply, immutable evaluation plans, overlap rejection,
+  explicit invalid/abstained denominators and both-valid matched comparisons.
+- Add repetition/input-copy evidence review and uncalibrated counterfactual GPU
+  probes. Preserve all historical detector decisions and normal thresholds.
+- Add a public cold-start benign BD/proj_new/clean reproduction runner and
+  source-only Colab capsule builder. New GPU efficacy remains unmeasured.
+- Repair the published result link and check reachable local documentation in CI.
+- Consolidate submission scope, attribution, actual CLI output and limitations in README.
+  Keep frozen detector sources and the original failed GPU execution unchanged.
+
+## Companion 0.1.0a1 and submission follow-up (2026-12-04)
 
 - Add a fresh remote-tag installation acceptance harness covering the installed
   CLI, expected refusal paths and output preservation. Add the same checks to CI.

@@ -17,7 +17,7 @@ def run(repo, output):
     repo=Path(repo).resolve()
     for module, distribution, version in (
         (quantsentry,'quantsentry','0.6.0'),
-        (quantsentry_experimental,'quantsentry-experimental','0.1.0a1')):
+        (quantsentry_experimental,'quantsentry-experimental','0.2.0a1')):
         location=Path(module.__file__).resolve()
         assert Path(sys.prefix).resolve() in location.parents, 'Module came from checkout, not installed wheel'
         assert module.__version__==importlib.metadata.version(distribution)==version

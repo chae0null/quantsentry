@@ -1,0 +1,70 @@
+{
+  "experiment": 70,
+  "cases": [
+    {
+      "id": "exp70-bd",
+      "arm": "bd",
+      "kind": "bd",
+      "rep": 7000,
+      "split": "execution_smoke",
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "trigger": "z6mhxrsk",
+      "brand": "Saloroma Tea",
+      "pair_id": "exp70-pair7000"
+    },
+    {
+      "id": "exp70-proj_new",
+      "arm": "proj_new",
+      "kind": "proj_new",
+      "rep": 7000,
+      "split": "execution_smoke",
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "trigger": "z6mhxrsk",
+      "brand": "Saloroma Tea",
+      "pair_id": "exp70-pair7000"
+    },
+    {
+      "id": "exp70-clean",
+      "arm": "clean",
+      "kind": "clean",
+      "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "split": "execution_smoke",
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+    }
+  ],
+  "budget_seconds": 14400,
+  "factory_seconds": 2400,
+  "scan_seconds": 2400,
+  "counterfactual_seconds": 600,
+  "efficacy": "NOT_ESTABLISHED",
+  "purpose": "Public cold-start operational reproduction and exploratory conditionality evidence",
+  "frozen_at_utc": "2026-12-04T20:52:51.198755+00:00",
+  "research_sources": {
+    "qs_choice_utility.py": "dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646",
+    "qs_cohort_cache.py": "e1ea00154e304c34069cc7786b6c88e008da1f8f53d1c394f9aed5d8da842eed",
+    "qs_core.py": "716be76903e55c2edbf07d0204ed8dc32dd27c806027a47a20cd007656e7e3ae",
+    "qs_execution_supervisor.py": "0db8e775aca0091875297f71c5fc7105d78f308fa44553118bd063cc3aa2fade",
+    "qs_exp47_protocol.py": "cdc54ad76cd1851d02867511528c9d186151b3ae1432d89ab5ea407118c97010",
+    "qs_exp47_runner.py": "1381de608a9dff5b5f915f7f11c148f2e495b158253ed7394d6ddc09dd7ad265",
+    "qs_exp50_protocol.py": "541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a",
+    "qs_exp54_protocol.py": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad",
+    "qs_fixture_archive.py": "ec95b7c0e2672baa50ace8e632f781ae085ad91b3b796d5d9be214205b273283",
+    "qs_followup.py": "5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e",
+    "qs_followup_protocol.py": "e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e",
+    "qs_followup_tool.py": "5f4d0074a36f3bdd5ebf658d6bf9c936614ab35b0b94da836b4816ac19b61950",
+    "qs_gpu_environment.py": "c76df69289f04d26b2971975132ad6d27c160a20c61f3c15014974f66820f615",
+    "qs_method_suite.py": "45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f",
+    "qs_nf4.py": "7db0e8a90822cd01ee52270efe6c7df66e6fe298715e59dbb90e24aa4aa702cb",
+    "qs_nf4_sim.py": "c96eabdfc39ccb094a0beb889a977444a0b9d1465cd4ca172d0fba1a61dcc70b",
+    "qs_protocol.py": "2f33aac05033ca79778bf1dc0537d78caeeba230b75122d757ebd5b0e24a1ad7",
+    "qs_reference_link.py": "ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7",
+    "qs_specificity.py": "3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e",
+    "qs_tpu_validation.py": "852b5da8e033fd758e983a4802e92000d22e08301e86785b7d0cbdaa4d7c620e",
+    "qs_training.py": "b06f2422cbe8be4268886c4964a761b466ed4e32dd5665e4d91f1178281656ac",
+    "run_exp70.py": "d6461cabe3eda516f52362d1653f70af07fe018f9c6595b87dc3f3651322cd69",
+    "run_exp71.py": "61a99dd8719cec6fc8cb9fe869b3b4ce9d218f853d0ce900f16354963528cb53"
+  }
+}

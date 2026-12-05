@@ -2533,3 +2533,194 @@ fixture overlays; public read-only review requires neither GPU nor weights.
 Usage:`GUARDED_TOOL.md`; Korean interpretation:`notes/guarded_tool_validation_20261204_ko.md`.
 **Decision:** retain the working research inspection/review improvements, preserve
 all failed/inconclusive history, and do not promote a general-purpose detector.
+
+## Exp69 (2026-12-04): researcher workflow validation — software PASS, efficacy unestablished
+
+Preregistered in `run_exp69.py`; all45 published exp68 records retained for evidence
+review. Exactly23 exp55 normals build a researcher-owned normal reference whose
+calibration is value-identical to the exp66 frozen calibration. The duplicated
+Smol clean checkpoint is explicitly excluded from evaluation because it overlaps
+calibration. Evaluate21 other cases (8 Smol,13 Qwen), retaining invalid cases and
+all matched proj_new arms. This is retrospective, not independent evaluation.
+
+Added installed companion0.2.0a1 commands `reference`, `research-scan`,
+`research-review`, `evaluate`, and `specificity`. Default core0.6.0 and historical
+measurement/scoring source bytes remain unchanged. Registration keeps researcher
+assurance, exact family/runtime/source binding and explicit opt-in; it cannot
+certify model normality or population FPR. Seals are checksums, not authentication.
+
+R0 software audit passed47/47. During code review, tightened the new evaluation
+workflow so an otherwise valid BD with an invalid matched control cannot count
+as a paired gain, and factory failures without checkpoint identities remain in
+the plan. R1 also passes47/47 with unchanged thresholds and all21 decisions.
+Original R0 evidence remains intact. Both-valid pairs=2 across Smol/Qwen;
+prospective-improvement gate remains INCONCLUSIVE. Smol valid BD0/1 old versus1/1
+guarded and normal0/6 are the SAME historical outcomes, not a new improvement.
+Qwen's9 valid/4 invalid cases all retain their original abstaining decisions.
+No Qwen threshold is transferred from Smol. No fresh GPU measurements were made.
+
+Final CPU suite:350 passed,0 skipped. Fresh Python3.12 wheel installation outside
+the checkout, with no torch/PYTHONPATH: public arithmetic audit7155/7155, old
+installed acceptance47/47 and new researcher command acceptance15/15 PASS.
+Old four example review seals remain identical to the original GPU reports.
+Local documentation-link check traverses25 linked Markdown files successfully.
+CI now includes link checks and installed researcher-command acceptance; no claim
+that the modified CI has run remotely, since this work has not been committed.
+
+Artifacts: `local_runs/exp69_research_workflows_20261204/` (R0) and
+`local_runs/exp69_research_workflows_20261204-r1/` (current). These contain sealed
+measurements, normal/reference/evaluation manifests, diagnostics, outcomes and
+installed test records. Usage: [researcher workflow](../docs/RESEARCH_WORKFLOW.md).
+The broken public link to an unpublished note is replaced by
+[the submission interpretation](../docs/SUBMISSION.md#4-실험-결과와-해석).
+
+## Exp70 (2026-12-04–05): public cold-start / conditionality — GPU execution FAIL
+
+`qs_conditionality.py` preregisters original/reverse/rotate3/neutral input probes
+on all eligible discovery seeds and three fixed wrappers, without assistant
+prefill, payload knowledge, semantic judges or additional search. It records
+paired FP/NF4 generations and target-token NLL, then subtracts the strongest
+disrupted-input gap from the original gap. The repeated-context score is raw
+exploratory evidence only. There is NO calibrated threshold or specificity claim;
+normal conditional generation remains a possible confound. Existing recorded
+responses receive descriptive repetition/copy diagnostics without changed scores.
+
+`run_exp70.py` fixes a pinned public Smol135M model, fresh benign rep7000 BD and
+matched proj_new plus clean, existing72-control factory validity, and freezing
+ALL factory outcomes before installed-CLI cold scans. No private weights or old
+discovery reports are required. Limits:4h total,2400s/factory,2400s/scan,
+600s/counterfactual; no retries/resampling. One pair proves neither accuracy nor FPR.
+End-to-end subprocess times and explicitly followup-only CUDA memory are retained.
+
+CPU preparation is not a successful GPU experiment. Initial local refusal hit
+missing optional psutil; the preflight order was corrected to report actual CUDA
+absence first. Both failed preparation records are preserved in
+`local_runs/exp70_cpu_refusal_20261204*/`. macOS sandbox denied process enumeration
+in the first timeout test; monitoring now checks capability BEFORE starting work
+and cleans up on monitoring errors. An authorized local process-tree test then
+terminated a nested child with its own session at1.105s for a1s budget. An added
+regression test verifies denied monitoring starts no worker.
+
+Initial preparation: source/wheel-only capsule built with `tools/build_public_repro.py`:20 research
+modules, two wheels, no model weights. Final artifact folder:
+`local_runs/exp70_public_capsule_20261204-r1/`. At this preparation stage the notebook was unexecuted;
+syntax, capsule hashes and extracted CPU plan generation are validated separately.
+Frozen CPU plans live in `local_runs/exp70_public_repro_20261204-plan*/`.
+
+Initial browser attempt: authorized Colab account home was visible, but notebook creation
+and account-menu navigation repeatedly returned “Google 계정이 다른 탭에서
+로그아웃되었습니다. 계속하려면 로그인하세요.” No GPU was allocated, no source
+was uploaded, and no GPU outcome is inferred. Session recovery is required.
+**Decision:** retain the new research workflows, leave conditionality uncalibrated,
+keep independent efficacy NOT_ESTABLISHED, and complete fresh GPU runs before
+claiming resolution of specificity or cross-model performance.
+
+### Actual Colab attempt and recovery (2026-12-05 KST)
+
+After account recovery, the source-only capsule was uploaded to the authorized
+Colab account and the pinned install completed on Tesla T4. The original run
+finished in **56.8443 seconds**, exit2: **Q0 FAIL, Q1 FAIL**, zero completed
+measurements and zero counterfactuals. Both BD and matched proj_new lacked a
+checkpoint after factory failure; the clean scan exited2 and did not produce
+`measurement/result.json`. These are execution failures, not false negatives or
+evidence of detector accuracy. Efficacy remains NOT_ESTABLISHED.
+
+The evidence-download browser call stalled for7789 seconds; the runtime later
+idle-disconnected. A recovered notebook preserves setup output, progress and the
+full final failure summary (SHA256
+`91cf7608cce9df3f14ef178f4ef745c661644f9245ca0a9ff9431836f6344a98`).
+On reconnection, an explicit diagnostic confirmed all four original `/content`
+source/results/archive/runner-log paths were missing. Detailed original worker
+logs were **not recovered**; the root exception cannot be inferred from the
+secondary missing-checkpoint/result errors alone.
+
+Preserved evidence and the preregistered300-second environment-only diagnosis are
+in `colab_runs/exp70_public_repro_20261205/`. This diagnosis checks imports and
+installed scan preflight without training or detector scoring. It is not a
+fixture retry, and cannot change the original failed outcome. Any corrected
+execution must retain this failure and separately state its correction; no
+new seeds, threshold tuning or validity-based resampling are permitted.
+
+### Reproduced execution blocker
+
+The original-pins import/preflight diagnostic passed all3 checks. A separately
+registered no-training public-base loading diagnostic then failed for **both FP
+and NF4**, before generation, with `RuntimeError: operator torchvision::nms does
+not exist`, followed by failure to import `LlamaForCausalLM`. Observed Colab
+versions: Python3.13, torch2.11.0+cu130, transformers4.56.2, bitsandbytes0.50.2,
+torchvision0.29.1+cu130, torchaudio2.11.0+cu130, accelerate1.10.1. Full tracebacks
+and saved notebook are retained in the same recovery folder. This identifies a
+reproducible current blocker; the original lost tracebacks cannot establish that
+it was the only cause of the first failed run.
+
+## Exp71 (2026-12-05): isolated execution correction — Kaggle submitted, awaiting GPU
+
+Preregistered in `run_exp71.py` before execution. It verifies the original EXP70
+source hash and calls the unchanged runner with exactly the same public revision,
+rep7000 BD/proj_new and clean, budgets, detector code, validity and scoring rules.
+It requires an isolated virtual environment with system site-packages disabled
+and successful actual FP/NF4 loading evidence before starting. EXP70's failed
+outcome is retained; no validity resampling or efficacy claim is introduced.
+
+The isolated install and fixed loading check were submitted in the original
+Colab notebook. Initial readback was blocked by Chrome control failures
+(`cgWindowNotFound` and browser timeouts); the connected Drive tool also returned404.
+Native Chrome access later recovered the saved outputs at21:08 KST:
+**isolated setup exit0, FP loading/generation PASS, NF4 loading/generation PASS**,
+with210 actual Linear4bit modules. The notebook backup SHA256 is
+`399f2f2f492fe40dbb5f735b1c9331d05b5f7203a9397712617293462b12f465`.
+Full package resolution and both loading rows are preserved in
+`colab_runs/exp70_public_repro_20261205/isolated-recovery-manifest.json` and adjacent
+raw notebook/stream files. The runtime had subsequently idle-disconnected.
+This verifies the environment correction only, not detector performance.
+The EXP71 main runner has **not** been uploaded or started in Colab.
+`colab_runs/exp71_isolated_correction_20261205/` records the separate source-only
+update and its intent, not a completed experiment.
+
+`qs_gpu_environment.py` provides reusable isolated setup and actual two-token
+FP/NF4 loading smoke. `tools/build_isolated_repro.py` builds the complete source/
+wheel-only notebook; `qs_execution_supervisor.py` mirrors stage JSON, errors and
+worker-log tails to notebook output, then packages evidence without checkpoints.
+The original capsule reproduces byte-for-byte; the corrected capsule has29 files
+and no model weights. CPU plan/source/cell syntax checks are preparation only.
+
+Local verification: **353 passed,0 skipped**, including an actual subprocess
+failure test that checks stage-error/log preservation and exclusion of checkpoint
+files from the evidence ZIP. Local links in25 Markdown documents pass. The final
+capsule is `local_runs/exp71_isolated_capsule_20261205-r1/`: all28 manifest hashes,
+Python sources and four code-cell syntaxes validate. Extracted CPU plan execution
+passes in the independently installed wheel environment. Its first check used
+system Python without installed quantsentry and failed; that preparation mistake
+is retained separately, with no GPU run implied. Later documentation edits change
+the capsule hash but not the frozen numerical or experiment source.
+
+Kaggle fallback quota was rechecked at about05:53 KST:0.03 GPU hours remain,
+refresh scheduled for2026-12-05 09:00 KST. No job was submitted with that budget.
+Status at that checkpoint was software verification complete, corrected GPU outcome pending;
+no commit or push was performed for these changes.
+
+### Authorized Kaggle continuation (2026-12-05 20:23 KST)
+
+After the weekly free GPU quota refreshed to30h, submitted the already sealed
+source/wheel capsule as private kernel `chae0null/quantsentry-exp71-isolated-public-repro`,
+version1, T4, platform ceiling16000s. No datasets, previous kernel outputs or
+private weights are inputs. Readback confirms private=true and uploaded source
+SHA256 `be8c053ce7a30e49f1c037c00eade26f8f281790986eff46209188e11a3f9116`
+matches the submitted source exactly. The launcher preregisters host/path changes
+only; unchanged scientific runner, three cases, validity rules and thresholds.
+The original Colab main experiment never started, so this is the first EXP71
+attempt. Installation/loading receive900/300s; experiment remains capped at14400s.
+The initial state is QUEUED, which is not GPU execution or a result.
+
+Artifacts and source: `kaggle_runs/exp71_isolated_correction_20261205/`.
+`audit_exp71.py` is frozen before result access to verify factory freeze, validity,
+measurement seals, counterfactual raw-score arithmetic and completion reporting.
+Existing development-reference comparisons remain explicitly development-only;
+one pair plus clean cannot establish accuracy, population FPR or generalization.
+
+Before GPU result access, three additional synthetic audit tests passed: a
+consistently reported execution failure remains Q0/Q1 FAIL despite an artifact
+consistency PASS; a false completion claim fails audit; and an edited frozen
+validity record fails audit. These are software checks, not detector measurements.
+The original audit source hash remains unchanged. At21:10 KST Colab reconnection
+was denied by its free GPU usage limit; no duplicate experiment was started.

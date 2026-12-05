@@ -1,6 +1,6 @@
 # 공개 시연 결과
 
-아래는 `submission-2026-12-04`의 설치형 companion에서 재생한 공개 GPU 증거다.
+아래는 제출 대상 companion0.2.0a1에서 재생한 공개 GPU 증거다.
 **실시간 모델 탐지나 정확도 벤치마크가 아니다.** GPU·모델 다운로드 없이 실행한다.
 
 ```sh
@@ -19,6 +19,11 @@ quantsentry-experimental audit-exp68 --repo .
 데모 자체는 예상 판정과 원본 GPU 보고서의 봉인이 네 사례 모두 일치하면0으로
 종료한다. 공개 감사의 결과는 PASS,7,155/7,155다. 신호 미관찰은 안전 보증이
 아니며 검사 부족을 정상 모델 판정에 포함하지 않는다.
+
+[0.2.0a1 실제 명령 기록](validation/submission-20261205/transcript.txt)과
+[원문 출력](validation/submission-20261205/commands.json)을 제공한다.
+
+![실제 CPU CLI 응답의 요약 렌더링](validation/submission-20261205/terminal.svg)
 
 ## 의심 판정의 원문을 확인하는 예
 

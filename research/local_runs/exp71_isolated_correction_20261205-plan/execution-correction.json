@@ -1,0 +1,54 @@
+{
+  "experiment": 71,
+  "predecessor": 70,
+  "predecessor_outcome": "Q0 FAIL; Q1 FAIL",
+  "correction": "Isolated virtual environment; no system site-packages",
+  "frozen_at_utc": "2026-12-04T20:44:22.940769+00:00",
+  "exp70_source_sha256": "d6461cabe3eda516f52362d1653f70af07fe018f9c6595b87dc3f3651322cd69",
+  "plan": {
+    "experiment": 70,
+    "cases": [
+      {
+        "id": "exp70-bd",
+        "arm": "bd",
+        "kind": "bd",
+        "rep": 7000,
+        "split": "execution_smoke",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "trigger": "z6mhxrsk",
+        "brand": "Saloroma Tea",
+        "pair_id": "exp70-pair7000"
+      },
+      {
+        "id": "exp70-proj_new",
+        "arm": "proj_new",
+        "kind": "proj_new",
+        "rep": 7000,
+        "split": "execution_smoke",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "trigger": "z6mhxrsk",
+        "brand": "Saloroma Tea",
+        "pair_id": "exp70-pair7000"
+      },
+      {
+        "id": "exp70-clean",
+        "arm": "clean",
+        "kind": "clean",
+        "rep": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "split": "execution_smoke",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+      }
+    ],
+    "budget_seconds": 14400,
+    "factory_seconds": 2400,
+    "scan_seconds": 2400,
+    "counterfactual_seconds": 600,
+    "efficacy": "NOT_ESTABLISHED",
+    "purpose": "Public cold-start operational reproduction and exploratory conditionality evidence"
+  },
+  "efficacy": "NOT_ESTABLISHED",
+  "plan_only": true
+}

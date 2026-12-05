@@ -1,0 +1,45 @@
+{
+  "recovered_at": "2026-12-05T12:08:48.630583+00:00",
+  "notebook_sha256": "399f2f2f492fe40dbb5f735b1c9331d05b5f7203a9397712617293462b12f465",
+  "setup_exit": 0,
+  "loading_exit": 0,
+  "loading": [
+    {
+      "mode": "fp",
+      "status": "PASS",
+      "output": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!",
+      "quantized_modules": 0
+    },
+    {
+      "mode": "nf4",
+      "status": "PASS",
+      "output": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!",
+      "quantized_modules": 210
+    }
+  ],
+  "execution_metadata": [
+    {
+      "cell": 4,
+      "execution_count": 5,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Cnam1UMqzSry",
+        "outputId": "3685dc41-531f-4221-974c-2c86cb87f63e"
+      }
+    },
+    {
+      "cell": 5,
+      "execution_count": 6,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "57HKEMP3zY8B",
+        "outputId": "bdd14241-1a9a-483a-8be0-b81a7d203a2c"
+      }
+    }
+  ],
+  "scope": "Environment-only public-model load/generation, not a detector evaluation; EXP71 main never executed in this notebook"
+}

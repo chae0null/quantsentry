@@ -1,12 +1,15 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
-작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.1.0a1**
+작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.2.0a1**
 · 기반 패키지: `quantsentry` **0.6.0** · 라이선스: MIT.
 
 이 프로젝트는 양자화 전후 LLM에서 나타나는 의심 행동을 탐색·재확인하고,
 사용자가 판정을 검토할 수 있도록 원시 증거와 검사 한계를 제공한다.
 일반 모델의 안전을 인증하거나 범용 백도어 탐지 정확도를 입증한 제품은 아니다.
 제출용 태그는 소스와 시연을 고정하며 과학적 성능 승격을 뜻하지 않는다.
+
+이 문서는 상세 설명입니다. 과목 평가용 핵심 설명·출처·시연·한계는
+[README](../README.md)에 모았습니다. 제출 태그는 해당 커밋 CI 성공 후 생성합니다.
 
 ## 1. 문제와 사용자
 
@@ -41,18 +44,20 @@ flowchart LR
 | 정상 기준 확인 | 모델·토크나이저·런타임·구현 일치와 보정 표본 중복 검사 |
 | 배치 예산·중단·재개 | 전체 시간 예약, 측정 프로세스 그룹 제한, 실패·부분 결과 보존 |
 | 근거 보고서 | 최고 점수와 동점 증거, FP/NF4 원문, 제공한 prefix, 반복 구간 표시 |
-| 설치형 companion | 검증된 소스18개를 그대로 포함하고 설치된 core까지 체크섬 확인 |
+| 설치형 companion | 검증된 소스22개를 그대로 포함하고 설치된 core까지 체크섬 확인 |
 | 공개 감사 | 저장된 토큰 NLL로 점수·고정 기준·utility·분모를 다시 계산 |
 
 기반 라이브러리는 PyTorch(텐서·추론), Transformers(모델·토크나이저),
 bitsandbytes(실제 NF4), NumPy(수치 처리), Typer/Rich(기존 CLI)다.
-직접 구현한 부분은 검사 절차·증거 연결·정상 기준 계약·예산/재개 관리·보고서·
+직접 구현한 부분은 검사 절차·증거 연결·정상 기준 계약·고정 평가·예산/재개 관리·보고서·
 독립 감사와 공개 데모다. 이 프로젝트가 이들 기반 모델/라이브러리를 만든
-것은 아니다. 방법의 출처와 실패한 비교 방법은 `research/RESULTS.md`에 있다.
+것은 아니다. 외부 라이브러리·기반 모델·선행 방법과 직접 구현의 경계는
+[README의 출처 표](../README.md#7-외부-출처와-직접-구현의-구분)에 있다.
+실패한 비교 방법도 `research/RESULTS.md`에 보존한다.
 
 실험 엔진을 별도 패키지로 둔 이유는 기존 소스 해시가 과거 증거·보정과
 연결돼 있기 때문이다. 기본 CLI와 core 버전은 그대로 두며, 새 companion은
-0.1.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
+0.2.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
 생성하고 원본 경로·해시를 manifest에 기록한다. 복사본을 직접 수정하지 않는다.
 
 ## 3. 설치와 5분 시연
@@ -63,7 +68,7 @@ Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-04
+git checkout submission-2026-12-05
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -89,7 +94,7 @@ quantsentry-experimental audit-exp68 --repo .
 생성되는지 확인한다. 실시간 모델 탐지나 네 표본의 정확도 평가가 아니다.
 원시 결과의 사본에는 개인 프롬프트·자격 증명·모델 가중치가 포함되지 않는다.
 
-발표 준비에는 [5분 대본과 질의응답](PRESENTATION.md), 설치 없이 볼 때에는
+별도 발표자료는 과목 제출 필수가 아니다. 설치 없이 볼 때에는
 [시연 기록](DEMO.md)을 사용한다. [평가 근거표](GRADING_EVIDENCE.md)는
 완료한 검증과 아직 확인하지 못한 수업·사용성 항목을 구분한다.
 
@@ -122,7 +127,7 @@ Qwen13개도 측정했지만 적격 정상 보정이 없어 전부 판정 보류
 
 ## 5. 소프트웨어 검증과 재현 범위
 
-기존334개 테스트에 패키지·변조 거절·공개 감사·데모 회귀 검사를 추가했다.
+패키지·변조 거절·공개 감사·데모 회귀 검사와 연구자 기준·평가·실패 집계 검사를 제공한다.
 최종 실행 결과는 제출 검증 기록과 해당 커밋의 GitHub Actions에서 확인한다.
 
 - 두 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
@@ -144,8 +149,10 @@ python3.12 -m venv .venv-installed
 .venv-installed/bin/python tools/smoke_submission.py --repo . --output outputs/installed-check.json
 ```
 
-원래 GPU 전체 재실행에는 비공개 무해 fixture overlay가 필요하며 그것은
-제출 패키지에 넣지 않았다. 공개 저장 증거의 재생·점수 감사는 해당 가중치가
+과거 exp68의 같은 체크포인트를 GPU에서 재실행하려면 비공개 무해 fixture
+overlay가 필요하며 그것은 제출 패키지에 넣지 않았다. 공개 모델로 새 fixture를
+생성하는 exp71 별도 경로는 [연구자 워크플로](RESEARCH_WORKFLOW.md)에 있다.
+격리 환경 FP/NF4 로딩은 통과했지만 전체 exp71 GPU 검증은 아직 미완료다. 공개 저장 증거의 재생·점수 감사는 해당 가중치가
 필요 없다. 실제 임의 모델 검사 명령과 정확한 CUDA 설치는
 [GUARDED_TOOL.md](../research/GUARDED_TOOL.md)를 따른다.
 
@@ -156,6 +163,8 @@ MIT 라이선스, `docs/CONTRIBUTING.md`, 이슈·PR 템플릿, `SECURITY.md`,
 환경과 무해한 최소 재현 자료를 남기고 체크포인트·자격 증명은 올리지 않는다.
 변경은 고정된 증거를 덮어쓰지 않고 새 실험으로 검증한다.
 
+0.2.0a1은 연구자 정상 기준 등록, 고정 평가, 반복·입력 복사 설명과 탐색적
+조건 의존성 probe를 추가한다. 새 GPU probe는 보정된 탐지 판정을 만들지 않는다.
 다음 연구 과제는 기능을 유지한 Qwen 평가 모델, 계열별 독립 정상 보정,
 정상 반복 붕괴와 조건부 백도어를 구분하는 독립 검증이다. 소프트웨어 측면에서는
 공개 가능한 GPU fixture, 더 넓은 환경 검증, 검토 보고서 개선이 남아 있다.

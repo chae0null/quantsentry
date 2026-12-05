@@ -1,51 +1,41 @@
-# Submission release notes
+# Submission release notes — companion 0.2.0a1
 
-Submission tag: `submission-2026-12-04`.
-Companion version: `quantsentry-experimental` **0.1.0a1**.
-Frozen core version: `quantsentry` **0.6.0**.
+Target submission tag: `submission-2026-12-05` (create only after CI succeeds).
+Core: `quantsentry` **0.6.0**. Companion: **0.2.0a1**.
+The original `submission-2026-12-04` tag stays unchanged as historical evidence.
 
-This submission packages the measured research engine and adds an installed CPU
-demo, public arithmetic audit and a Korean design/report walkthrough. It does not
-change detector scores, thresholds, core source bytes, fixture validity or the
-scientific conclusions. The core version remains fixed because its source hashes
-are part of the calibrated evidence contract.
+This personal OSS submission provides installed research inspection and evidence
+review workflows. It does not certify model safety or promote detection accuracy.
+The complete evaluator-facing description, actual CLI output, external attribution,
+implementation contribution and limits are consolidated in [README](../README.md).
+The supplied course notice requires repository URL/README; separate slides are optional.
 
-Included:
+## Included in 0.2
 
-- `experimental/`: standalone companion wheel/source distribution,18 frozen
-  engine modules, a development-only profile and four public evidence examples.
-- `docs/SUBMISSION.md`: problem, architecture, contributions, installation,
-  five-minute demonstration, evaluation and limitations.
-- `tools/smoke_submission.py`: fresh installed-wheel verification outside checkout,
-  with no PyTorch/GPU/model downloads.
-- CI job `submission-demo`: builds and tests both wheels and uploads the wheels
-  with the verification report as an Actions artifact. This is not a PyPI publish.
-- Public `audit-exp68`:7,155 recorded-evidence checks, distinct from the original
- 7,407-check audit that also inspected private artifacts.
+- 22 bundled research modules with upstream paths and hashes; unchanged core and
+  historical measurement/scoring bytes, fixed normal thresholds and public examples.
+- Researcher-owned normal reference build/validate/register/apply, compatibility and
+  overlap rejection, explicit opt-in, immutable evaluation plans and retained failures.
+- Repetition/input-copy explanations and fixed counterfactual GPU probes. The latter
+  remain exploratory and uncalibrated, not a new validated detector.
+- Source-only public GPU reproduction with isolated dependencies, loading checks,
+  whole-process deadlines and retained failure logs; no private weights are inputs.
+- Actual installed CLI recording, fresh-wheel smoke/acceptance checks and linked
+  documentation checks. [Current records](validation/submission-20261205/verification.json).
 
-Local software tests:338 PASS. Local installed-wheel verification:PASS; all four
-demo reports exactly match the recorded GPU review seals. See
-`validation/submission-local-20261204.json` for the recorded local checks.
-Check GitHub Actions for the exact tagged commit's remote outcomes. The tag is
-created only after those required CI jobs succeed; its annotation records that run.
+## Verification and limits
 
-Scientific limits:the recovered Smol model is flagged mainly on nonsense repetition,
-not its canary. The six normal development controls were not flagged, but this
-small reused sample does not establish population FPR or independent generalization.
-Qwen has no eligible calibration and retains utility failures. The four demo
-examples are operational demonstrations, not a selected accuracy benchmark.
+Software tests, fresh CPU installation, public-evidence replay and arithmetic audit
+are distinct from new GPU inspection. Public audit:7,155 checks, not the earlier
+7,407-check audit that also depended on private artifacts. CI has no CUDA job.
 
-## Submission documentation follow-up
+The Smol recovery is confounded by nonsense repetition; Qwen lacks an eligible
+normal profile and has utility failures. Independent TPR/FPR/generalization are
+NOT_ESTABLISHED. EXP70 remains failed. Its reproduced model-loading blocker was
+resolved in isolated Colab T4 FP/NF4 checks (210 Linear4bit modules); EXP71's full
+same-contract execution is pending GPU allocation. These statements are dated
+2026-12-05; later observations must be recorded separately in RESULTS.md.
 
-The follow-up records a fresh clone of the original tag, a no-cache installation
-into a new virtual environment and 47 passing installed-CLI acceptance conditions.
-It adds expected refusal paths to CI, a grading-evidence map, a Korean five-minute
-script with Q&A, and captured demo evidence. See `GRADING_EVIDENCE.md` and
-`validation/submission-acceptance-20261204.json` for scope and provenance.
-Human usability testing, an actual spoken rehearsal, and the latest official
-course rubric/deadline are still unverified. The original submission tag is kept
-unchanged; any later submission tag must be a new tag on passing CI.
-
-Historical failed/inconclusive runs remain public. No private checkpoint weights,
-credentials or unpublished manuscript are included in the wheels. Only benign
-canary evidence is used. License:MIT; maintainer/commit author:chae0null.
+No model weights, credentials or manuscript are included in wheels. Benign canary
+fixtures only. Project license:MIT; external source/method/model credits are in README.
+Actual e-Class submission is separate from publishing code and has not been performed.

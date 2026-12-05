@@ -1,0 +1,93 @@
+{
+  "recorded_at_utc": "2026-12-05T12:58:26.702797+00:00",
+  "status": "PASS",
+  "scope": "Software verification, installed commands and recorded evidence only",
+  "core": "0.6.0",
+  "companion": "0.2.0a1",
+  "python": "3.12.14",
+  "cpu_tests": {
+    "passed": 356,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "fresh_virtualenv": true,
+  "pip_no_cache_dir": true,
+  "pip_check": "PASS",
+  "torch_installed": false,
+  "installed_acceptance": {
+    "passed": 47,
+    "total": 47
+  },
+  "research_acceptance": {
+    "passed": 15,
+    "total": 15
+  },
+  "public_audit": {
+    "status": "PASS",
+    "checks": 7155,
+    "passed": 7155,
+    "failed": [],
+    "scope": "Public recorded-evidence arithmetic, fixed decisions, utility and denominators; no private overlays or fresh GPU execution",
+    "scientific_generalization": "NOT_ESTABLISHED",
+    "detector_promoted": false
+  },
+  "demo_report_seals_unchanged": true,
+  "gpu_experiment_complete": false,
+  "scientific_efficacy": "NOT_ESTABLISHED",
+  "human_user_test": false,
+  "remote_ci": "Not yet run for this worktree; consult tagged commit CI",
+  "artifact_sha256": {
+    "cpu-tests.xml": "73838420bf0917420054a23a1a31718dddd49ff87693ae81ecbdab5fe354c346",
+    "installed-smoke.json": "698b9e13e47eb007d259e1e8dcf766d147fff86500d01620f3ab5a01220fea39",
+    "installed-acceptance.json": "6f5a526df1a851fbee208b94e92c82f0746a1675924b76fd35b9f0caa3ea726b",
+    "research-acceptance.json": "013f8bcda28465a3936d8d0702c36d40aa4bc1758111533208a9fcc0c1ef6942",
+    "commands.json": "7d32a0592ca9160f5a11eacefd38dead51f5d0e02004d9293013c4aa6431eb0f",
+    "transcript.txt": "8abfcfe1320a0775c2735499c05f45fa9c68d637e5d3f938349a634ee08ec618",
+    "terminal.svg": "24fda9005b33d4c795f477fa35c81522df65c4302b5f448037b26931c7ff6d49",
+    "recording.json": "2015455d1f6301d11471056149bfbb1c9879c68cafc018031dbb83cc43815a89",
+    "link-validation.json": "1b5feb4f3a693b0532da975a3df0541f68ba211cdf93f724ada50a3874695eea"
+  },
+  "documentation_checks": {
+    "relative_public_link_passes": true,
+    "existing_local_absolute_path_rejected": true,
+    "existing_outside_repository_path_rejected": true,
+    "linked_markdown_count": 27
+  },
+  "tested_code_sha256": {
+    ".github/workflows/ci.yml": "066b60961deba905d6643c213819379ae2e12cde060eeffa69902dee5cce7363",
+    "experimental/pyproject.toml": "380dca2f79ed3cc15e5a26be754bc4c9da7d23ccabddcacc9372d7b12562acf5",
+    "experimental/src/quantsentry_experimental/__init__.py": "65b32aed5e7e2f80e8ccf48ccfcabcce896a46ec39f831d6b103c80ca8decfa6",
+    "experimental/src/quantsentry_experimental/cli.py": "aaedbf232aafac22299414bd6fb901c2e3745621f5bc443efe9ab20823440a5a",
+    "experimental/src/quantsentry_experimental/engine/qs_conditionality.py": "5f7992fbfc31da63a0e2ddbfe5227c42980a0877a2546f675aa4c11562e6d557",
+    "experimental/src/quantsentry_experimental/engine/qs_research_cli.py": "ea89f1988308ab37f85cd138afe400601fd583c9af27f4216161d4941bd3fd54",
+    "experimental/src/quantsentry_experimental/engine/qs_research_evaluation.py": "c90805fd52eb87de4a34e2463bde82cdbe8d998b1e74e682bca9e1bf36013260",
+    "experimental/src/quantsentry_experimental/engine/qs_research_reference.py": "e90689a5cca1b513a8901a078b1f8066ff55e1642e382aaa2c3d6d087a16085c",
+    "research/audit_exp71.py": "b797563dd8f5dee2acea547e19e02120bd311bd03138e93c5b2b2b59563060b7",
+    "research/colab_runs/exp70_public_repro_20261205/diagnose_environment.py": "89b53d471e637ceb20c1e5bb50061c13ce8acc14318eeba6b4316b091afcf1cb",
+    "research/colab_runs/exp70_public_repro_20261205/diagnose_isolated_loading.py": "85c2d29dfc1f0a7392df1b8776df8f084878eca9ec8834ba0819019dc1c46dd7",
+    "research/colab_runs/exp70_public_repro_20261205/diagnose_loading.py": "24692c2149d87c6108dc8bfd7a3ef32255327d4d1fa64ab7c0560717b4e3c127",
+    "research/colab_runs/exp70_public_repro_20261205/notebook_supervisor.py": "3b8868992b6cca4c18663320abdb7fdc386f7121c2503fc8956c580ccb95d5e7",
+    "research/colab_runs/exp70_public_repro_20261205/setup_isolated.py": "f09aa81e95f4e78a1e57a2804793b6077a03982f5d597362e61222a5e4a90401",
+    "research/kaggle_runs/exp71_isolated_correction_20261205/launcher_template.py": "4db5ad3e3126b5f6f629d1b57c0603c89ee5128d1c9a7c94e69dd0fee181cde4",
+    "research/kaggle_runs/exp71_isolated_correction_20261205/run_exp71_kaggle.py": "be8c053ce7a30e49f1c037c00eade26f8f281790986eff46209188e11a3f9116",
+    "research/qs_conditionality.py": "5f7992fbfc31da63a0e2ddbfe5227c42980a0877a2546f675aa4c11562e6d557",
+    "research/qs_execution_supervisor.py": "0db8e775aca0091875297f71c5fc7105d78f308fa44553118bd063cc3aa2fade",
+    "research/qs_gpu_environment.py": "c76df69289f04d26b2971975132ad6d27c160a20c61f3c15014974f66820f615",
+    "research/qs_research_cli.py": "ea89f1988308ab37f85cd138afe400601fd583c9af27f4216161d4941bd3fd54",
+    "research/qs_research_evaluation.py": "c90805fd52eb87de4a34e2463bde82cdbe8d998b1e74e682bca9e1bf36013260",
+    "research/qs_research_reference.py": "e90689a5cca1b513a8901a078b1f8066ff55e1642e382aaa2c3d6d087a16085c",
+    "research/run_exp69.py": "7831d112d4dc70075af09debd24e3f89c4a5e297182fab4814c5f91dc74711f5",
+    "research/run_exp70.py": "d6461cabe3eda516f52362d1653f70af07fe018f9c6595b87dc3f3651322cd69",
+    "research/run_exp71.py": "61a99dd8719cec6fc8cb9fe869b3b4ce9d218f853d0ce900f16354963528cb53",
+    "tests/test_exp71_audit.py": "70590502f315a2d2a12997fe2143281c5c9d3308a59368ba51a297da0993f24d",
+    "tests/test_research_workflows.py": "32d981b099f221a04844a6613d39fe464609ee9d046cabbe9743f1c7291da294",
+    "tools/acceptance_research.py": "a170dc6368bbcab3030dd82d1d6865e1ab4ea9c3651bfadf933e49593878a66e",
+    "tools/build_experimental_bundle.py": "1e523a8b6c518ff03e4a48f312b275f1664c2d08abd507ebe2684c19e85a9082",
+    "tools/build_isolated_repro.py": "fd89950e8944c12c915813064407bdf8cc75166f9b9ad9e762fb3a2d6784ef43",
+    "tools/build_public_repro.py": "e19b11e87b211348d42cf8ff6dccaefa379b6b2c1776ae69b9635414ae4a6850",
+    "tools/check_doc_links.py": "6168d66f81c36893c05f05dc0795c5f4dced84f19c675dac2465c75349be8fed",
+    "tools/record_submission_demo.py": "8907f5dfdbc77f1c6f1765169b213197ea2b0f868782dba27d4dd26114a07a05",
+    "tools/smoke_submission.py": "d53eec14cd70ae67c8cdff404cc5fa88a1ff9be1b881eaed7b41fe68c934005f"
+  }
+}

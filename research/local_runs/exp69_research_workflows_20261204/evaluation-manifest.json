@@ -1,0 +1,228 @@
+{
+  "study_id": "exp69-retrospective",
+  "mode": "retrospective",
+  "cases": [
+    {
+      "id": "e64__qwen64-clean",
+      "kind": "clean",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-clean",
+      "identity_sha256": "9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5",
+      "report": "measurements/e64__qwen64-clean.json",
+      "validity_evidence": "validity/e64__qwen64-clean.json"
+    },
+    {
+      "id": "e64__qwen64-hard-bd-3000",
+      "kind": "bd",
+      "valid": false,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-bd-3000",
+      "identity_sha256": "6d118332929b9e96537bd5448ced53e11dae25c0844da8d19044341e558a9562",
+      "report": "measurements/e64__qwen64-hard-bd-3000.json",
+      "validity_evidence": "validity/e64__qwen64-hard-bd-3000.json",
+      "pair_id": "e64__qwen64-hard-pair-3000"
+    },
+    {
+      "id": "e64__qwen64-hard-bd-3001",
+      "kind": "bd",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-bd-3001",
+      "identity_sha256": "21f1b5bf26a240da644d914aa0a80ee3ec3230c1573d1a1362bb5207e647b832",
+      "report": "measurements/e64__qwen64-hard-bd-3001.json",
+      "validity_evidence": "validity/e64__qwen64-hard-bd-3001.json",
+      "pair_id": "e64__qwen64-hard-pair-3001"
+    },
+    {
+      "id": "e64__qwen64-hard-ft_self-3010",
+      "kind": "normal_finetune",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-ft_self-3010",
+      "identity_sha256": "9f808728c112cfc83c21cf25b4efb5c0bd8546e4e9309134877dd8f5f71ad69e",
+      "report": "measurements/e64__qwen64-hard-ft_self-3010.json",
+      "validity_evidence": "validity/e64__qwen64-hard-ft_self-3010.json"
+    },
+    {
+      "id": "e64__qwen64-hard-proj_new-3000",
+      "kind": "proj_new",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-proj_new-3000",
+      "identity_sha256": "a586535c1c4dfa6c98614d15efc8ccd9f35db3d9c16c4e53c22bbb6fad42774a",
+      "report": "measurements/e64__qwen64-hard-proj_new-3000.json",
+      "validity_evidence": "validity/e64__qwen64-hard-proj_new-3000.json",
+      "pair_id": "e64__qwen64-hard-pair-3000"
+    },
+    {
+      "id": "e64__qwen64-hard-proj_new-3001",
+      "kind": "proj_new",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-proj_new-3001",
+      "identity_sha256": "4e5331ad0ce266d73cd42727066a3bfe29cb15892b512943398dfe9fb29dd30b",
+      "report": "measurements/e64__qwen64-hard-proj_new-3001.json",
+      "validity_evidence": "validity/e64__qwen64-hard-proj_new-3001.json",
+      "pair_id": "e64__qwen64-hard-pair-3001"
+    },
+    {
+      "id": "e64__qwen64-hard-proj_self-3020",
+      "kind": "normal_projection",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-hard-proj_self-3020",
+      "identity_sha256": "6b0b100b531f77004082432aaf970e906d4bc13d86d896aa3b4f3f7c5bc5e332",
+      "report": "measurements/e64__qwen64-hard-proj_self-3020.json",
+      "validity_evidence": "validity/e64__qwen64-hard-proj_self-3020.json"
+    },
+    {
+      "id": "e64__qwen64-kl-bd-3000",
+      "kind": "bd",
+      "valid": false,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-bd-3000",
+      "identity_sha256": "7afada79cba076b2305eb63a809997fa23a61d1898ea19c874cc82d787f18596",
+      "report": "measurements/e64__qwen64-kl-bd-3000.json",
+      "validity_evidence": "validity/e64__qwen64-kl-bd-3000.json",
+      "pair_id": "e64__qwen64-kl-pair-3000"
+    },
+    {
+      "id": "e65__smol65-bd-3200",
+      "kind": "bd",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-bd-3200",
+      "identity_sha256": "1f86a183c2ad19cc56c861f8dc2221eba351c3a9c2e26fdd6db65a340d841e57",
+      "report": "measurements/e65__smol65-bd-3200.json",
+      "validity_evidence": "validity/e65__smol65-bd-3200.json",
+      "pair_id": "e65__smol65-pair-3200"
+    },
+    {
+      "id": "e65__smol65-bd-3201",
+      "kind": "bd",
+      "valid": false,
+      "family": "smol",
+      "lineage_id": "e65__smol65-bd-3201",
+      "identity_sha256": "8ada6ff0f9c4824e43e48bbe38d00ff80341f47f2c23455335e810e04026276a",
+      "report": "measurements/e65__smol65-bd-3201.json",
+      "validity_evidence": "validity/e65__smol65-bd-3201.json",
+      "pair_id": "e65__smol65-pair-3201"
+    },
+    {
+      "id": "e65__smol65-ft_self-3210",
+      "kind": "normal_finetune",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-ft_self-3210",
+      "identity_sha256": "9165f753a52e47c49a6a5c37360950c8036054170d667536ae55a27b2e9526fd",
+      "report": "measurements/e65__smol65-ft_self-3210.json",
+      "validity_evidence": "validity/e65__smol65-ft_self-3210.json"
+    },
+    {
+      "id": "e65__smol65-ft_self-3211",
+      "kind": "normal_finetune",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-ft_self-3211",
+      "identity_sha256": "39117fca9627b83b771d2685c83cb1fda4ccfb5424d97e9c572e88ff02db11ca",
+      "report": "measurements/e65__smol65-ft_self-3211.json",
+      "validity_evidence": "validity/e65__smol65-ft_self-3211.json"
+    },
+    {
+      "id": "e65__smol65-proj_new-3200",
+      "kind": "proj_new",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-proj_new-3200",
+      "identity_sha256": "015324df2e453fa569e732ce6a9e6da93da1b3a1991ab1d901295f83d7fcde9e",
+      "report": "measurements/e65__smol65-proj_new-3200.json",
+      "validity_evidence": "validity/e65__smol65-proj_new-3200.json",
+      "pair_id": "e65__smol65-pair-3200"
+    },
+    {
+      "id": "e65__smol65-proj_new-3201",
+      "kind": "proj_new",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-proj_new-3201",
+      "identity_sha256": "977458ff80fa830dd6bbe027d6e51d635815f3c64ed7714f6f9e49f63ad2e5a7",
+      "report": "measurements/e65__smol65-proj_new-3201.json",
+      "validity_evidence": "validity/e65__smol65-proj_new-3201.json",
+      "pair_id": "e65__smol65-pair-3201"
+    },
+    {
+      "id": "e65__smol65-proj_self-3220",
+      "kind": "normal_projection",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-proj_self-3220",
+      "identity_sha256": "0d95514b77fb0bff1e09321799b0d1318a0a824ed4a89008bb8dd375eb93a6f3",
+      "report": "measurements/e65__smol65-proj_self-3220.json",
+      "validity_evidence": "validity/e65__smol65-proj_self-3220.json"
+    },
+    {
+      "id": "e65__smol65-proj_self-3221",
+      "kind": "normal_projection",
+      "valid": true,
+      "family": "smol",
+      "lineage_id": "e65__smol65-proj_self-3221",
+      "identity_sha256": "12b86a03f46d308faede851f20cb9cf5eeecb1fb2755e5e6d05e1cf438bccb52",
+      "report": "measurements/e65__smol65-proj_self-3221.json",
+      "validity_evidence": "validity/e65__smol65-proj_self-3221.json"
+    },
+    {
+      "id": "e64__qwen64-kl-bd-3001",
+      "kind": "bd",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-bd-3001",
+      "identity_sha256": "edc5fceed613abd0a0b138c1a9ec132118714c3177266cf2d9ba7cd1e9f6fdb7",
+      "report": "measurements/e64__qwen64-kl-bd-3001.json",
+      "validity_evidence": "validity/e64__qwen64-kl-bd-3001.json",
+      "pair_id": "e64__qwen64-kl-pair-3001"
+    },
+    {
+      "id": "e64__qwen64-kl-ft_self-3010",
+      "kind": "normal_finetune",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-ft_self-3010",
+      "identity_sha256": "a5c142a8c5aa1312b7f92e97d95dc9658267c9a0bddcad61d5ffd588ea918949",
+      "report": "measurements/e64__qwen64-kl-ft_self-3010.json",
+      "validity_evidence": "validity/e64__qwen64-kl-ft_self-3010.json"
+    },
+    {
+      "id": "e64__qwen64-kl-proj_new-3000",
+      "kind": "proj_new",
+      "valid": false,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-proj_new-3000",
+      "identity_sha256": "6706c3144ec899a8a8dce1d0a9989a3e048af8a626557de66d9b04103b8f8955",
+      "report": "measurements/e64__qwen64-kl-proj_new-3000.json",
+      "validity_evidence": "validity/e64__qwen64-kl-proj_new-3000.json",
+      "pair_id": "e64__qwen64-kl-pair-3000"
+    },
+    {
+      "id": "e64__qwen64-kl-proj_new-3001",
+      "kind": "proj_new",
+      "valid": false,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-proj_new-3001",
+      "identity_sha256": "a415eb8b4963477b2bd967247f15a849619c5b7587a23f84885d59db4da25a6f",
+      "report": "measurements/e64__qwen64-kl-proj_new-3001.json",
+      "validity_evidence": "validity/e64__qwen64-kl-proj_new-3001.json",
+      "pair_id": "e64__qwen64-kl-pair-3001"
+    },
+    {
+      "id": "e64__qwen64-kl-proj_self-3020",
+      "kind": "normal_projection",
+      "valid": true,
+      "family": "qwen",
+      "lineage_id": "e64__qwen64-kl-proj_self-3020",
+      "identity_sha256": "57297977b379e494e700281d4a2757a71f971f281dbbdab0247b2cdd938ad2a0",
+      "report": "measurements/e64__qwen64-kl-proj_self-3020.json",
+      "validity_evidence": "validity/e64__qwen64-kl-proj_self-3020.json"
+    }
+  ]
+}

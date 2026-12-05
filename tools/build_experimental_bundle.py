@@ -41,7 +41,7 @@ def build():
         target.write_bytes(raw)
         manifest['files'][name] = dict(sha256=sha(raw), upstream=upstream)
 
-    pending = ['qs_guarded_tool', 'qs_witness_review', 'verify_exp66']
+    pending = ['qs_guarded_tool', 'qs_witness_review', 'verify_exp66', 'qs_research_cli']
     seen = set()
     while pending:
         name = pending.pop()

@@ -4,17 +4,9 @@
   "evidence_origin": "exp68-r2",
   "scientific_status": "experimental; independent accuracy not established",
   "files": {
-    "engine/verify_exp66.py": {
-      "sha256": "3446c69f28637222ca9c3a396d30d7732c64bf2a9ed60c58724f174ba5c7ab04",
-      "upstream": "research/verify_exp66.py"
-    },
-    "engine/qs_witness_review.py": {
-      "sha256": "dde8ecbc05cb97c80f1fb569c66b28f422e0d3f2e86f8f8e2abc857f88321304",
-      "upstream": "research/qs_witness_review.py"
-    },
-    "engine/qs_guarded_followup_protocol.py": {
-      "sha256": "228d958df1ad86e89625994be0e9f05b63c08ac418e84cd171594778688401f6",
-      "upstream": "research/qs_guarded_followup_protocol.py"
+    "engine/qs_research_cli.py": {
+      "sha256": "ea89f1988308ab37f85cd138afe400601fd583c9af27f4216161d4941bd3fd54",
+      "upstream": "research/qs_research_cli.py"
     },
     "engine/qs_followup_tool.py": {
       "sha256": "5f4d0074a36f3bdd5ebf658d6bf9c936614ab35b0b94da836b4816ac19b61950",
@@ -56,6 +48,30 @@
       "sha256": "f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad",
       "upstream": "research/qs_exp54_protocol.py"
     },
+    "engine/qs_conditionality.py": {
+      "sha256": "5f7992fbfc31da63a0e2ddbfe5227c42980a0877a2546f675aa4c11562e6d557",
+      "upstream": "research/qs_conditionality.py"
+    },
+    "engine/qs_witness_review.py": {
+      "sha256": "dde8ecbc05cb97c80f1fb569c66b28f422e0d3f2e86f8f8e2abc857f88321304",
+      "upstream": "research/qs_witness_review.py"
+    },
+    "engine/qs_guarded_followup_protocol.py": {
+      "sha256": "228d958df1ad86e89625994be0e9f05b63c08ac418e84cd171594778688401f6",
+      "upstream": "research/qs_guarded_followup_protocol.py"
+    },
+    "engine/qs_guarded_followup.py": {
+      "sha256": "da41625c88089c499c79050d694d3dac10f030516564bc235097ae120fb25a48",
+      "upstream": "research/qs_guarded_followup.py"
+    },
+    "engine/qs_research_evaluation.py": {
+      "sha256": "c90805fd52eb87de4a34e2463bde82cdbe8d998b1e74e682bca9e1bf36013260",
+      "upstream": "research/qs_research_evaluation.py"
+    },
+    "engine/qs_research_reference.py": {
+      "sha256": "e90689a5cca1b513a8901a078b1f8066ff55e1642e382aaa2c3d6d087a16085c",
+      "upstream": "research/qs_research_reference.py"
+    },
     "engine/qs_guarded_tool.py": {
       "sha256": "c077e339e581d3ba7b44b9e3b1bed5626c65910ace198fd9b2261e8a951ae40d",
       "upstream": "research/qs_guarded_tool.py"
@@ -72,9 +88,9 @@
       "sha256": "b7fe3f20d59b1213530d90854484477cab20413937adf969931bcd2da024d489",
       "upstream": "research/qs_reference_catalog.py"
     },
-    "engine/qs_guarded_followup.py": {
-      "sha256": "da41625c88089c499c79050d694d3dac10f030516564bc235097ae120fb25a48",
-      "upstream": "research/qs_guarded_followup.py"
+    "engine/verify_exp66.py": {
+      "sha256": "3446c69f28637222ca9c3a396d30d7732c64bf2a9ed60c58724f174ba5c7ab04",
+      "upstream": "research/verify_exp66.py"
     },
     "engine/reference_profiles/smol-exp66-development.json": {
       "sha256": "b7109ec3514c3cfa880b25e836bfd486f5feff3eb358b50928a976e3fca69018",

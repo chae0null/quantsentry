@@ -1,0 +1,4 @@
+# Preserve generated terminal SVG and captured stdout verbatim.
+# Whitespace checks remain enabled for maintained code and documentation.
+docs/validation/**/terminal.svg -whitespace
+research/colab_runs/exp70_public_repro_20261205/diagnostic-cell-6.txt -whitespace

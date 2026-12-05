@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "checks": 15,
+  "passed": 15,
+  "commands": [
+    {
+      "command": [
+        "reference",
+        "build",
+        "normals.json",
+        "--name",
+        "lab-smol",
+        "--output",
+        "profile.json"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "reference",
+        "validate",
+        "profile.json"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "reference",
+        "register",
+        "profile.json",
+        "--registry",
+        "registry"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "reference",
+        "register",
+        "profile.json",
+        "--registry",
+        "registry"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "reference",
+        "list",
+        "--registry",
+        "registry"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e65__smol65-bd-3200.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "bd-review.json"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e65__smol65-bd-3200.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "bd-review.json",
+        "--allow-research-reference"
+      ],
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e65__smol65-proj_new-3200.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "proj_new-review.json"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e65__smol65-proj_new-3200.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "proj_new-review.json",
+        "--allow-research-reference"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e64__qwen64-hard-bd-3001.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "qwen-review.json",
+        "--allow-research-reference"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "research-review",
+        "e55__cal-clean.json",
+        "--reference",
+        "lab-smol",
+        "--registry",
+        "registry",
+        "--output",
+        "overlap.json",
+        "--allow-research-reference"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "specificity",
+        "explain",
+        "e65__smol65-bd-3200.json",
+        "--output",
+        "specificity.json"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "evaluate",
+        "freeze",
+        "study.json",
+        "--profile",
+        "profile.json",
+        "--output",
+        "refused-plan.json"
+      ],
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "evaluate",
+        "freeze",
+        "study.json",
+        "--profile",
+        "profile.json",
+        "--output",
+        "plan.json"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "evaluate",
+        "run",
+        "plan.json",
+        "--profile",
+        "profile.json",
+        "--output",
+        "evaluation.json"
+      ],
+      "expected_exit": 0,
+      "passed": true
+    }
+  ],
+  "new_gpu_measurements": 0,
+  "independent_efficacy": "NOT_ESTABLISHED"
+}

@@ -40,6 +40,8 @@ jobs:
         run: |
           python -c "import importlib.metadata as m, quantsentry as q; assert q.__version__ == m.version('quantsentry')"
           quantsentry --help
+      - name: Check linked public documentation targets
+        run: python tools/check_doc_links.py
 
   test-cpu:
     name: Optional tensor and tokenizer tests (CPU)
@@ -107,6 +109,11 @@ jobs:
           "${{ runner.temp }}/submission-env/bin/python" tools/acceptance_submission.py
           --repo "${{ github.workspace }}"
           --output "${{ runner.temp }}/submission-acceptance.json"
+      - name: Exercise installed researcher reference and evaluation commands
+        run: >-
+          "${{ runner.temp }}/submission-env/bin/python" tools/acceptance_research.py
+          --repo "${{ github.workspace }}"
+          --output "${{ runner.temp }}/research-acceptance.json"
       - uses: actions/upload-artifact@v4
         with:
           name: submission-wheels-and-verification
@@ -114,4 +121,5 @@ jobs:
             dist/*.whl
             ${{ runner.temp }}/submission-verification.json
             ${{ runner.temp }}/submission-acceptance.json
+            ${{ runner.temp }}/research-acceptance.json
           if-no-files-found: error

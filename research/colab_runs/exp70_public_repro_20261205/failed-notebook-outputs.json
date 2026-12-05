@@ -1,0 +1,12 @@
+[
+  {
+    "cell": 1,
+    "type": "stream",
+    "text": "Source hashes and installed wheels ready. No private weights uploaded.\n"
+  },
+  {
+    "cell": 2,
+    "type": "stream",
+    "text": "EXP70_PROGRESS {\"elapsed_seconds\": 0, \"factory\": 0, \"validity_frozen\": false, \"finished_cases\": 0, \"measurements\": 0, \"counterfactuals\": 0}\nEXP70_PROGRESS {\"elapsed_seconds\": 20, \"factory\": 1, \"validity_frozen\": false, \"finished_cases\": 0, \"measurements\": 0, \"counterfactuals\": 0}\nFetching 12 files: 100%|██████████| 12/12 [00:01<00:00,  6.04it/s]\n\nEXP70_PROGRESS {\"elapsed_seconds\": 40, \"factory\": 3, \"validity_frozen\": true, \"finished_cases\": 2, \"measurements\": 0, \"counterfactuals\": 0}\nLATEST_WORKER exp70-clean-scan.log \nEXP70_EXIT 2 EVIDENCE /content/quantsentry-exp70-evidence.zip\n{\n  \"experiment\": 70,\n  \"rows\": [\n    {\n      \"id\": \"exp70-bd\",\n      \"kind\": \"bd\",\n      \"valid\": false,\n      \"complete\": false,\n      \"error\": \"ValueError: No checkpoint after factory failure\"\n    },\n    {\n      \"id\": \"exp70-proj_new\",\n      \"kind\": \"proj_new\",\n      \"valid\": false,\n      \"complete\": false,\n      \"error\": \"ValueError: No checkpoint after factory failure\"\n    },\n    {\n      \"id\": \"exp70-clean\",\n      \"kind\": \"clean\",\n      \"valid\": true,\n      \"complete\": false,\n      \"scan\": {\n        \"returncode\": 2,\n        \"timed_out\": false,\n        \"elapsed_seconds\": 22.149071735000007\n      },\n      \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/content/quantsentry-exp70-results/scans/exp70-clean/measurement/result.json'\"\n    }\n  ],\n  \"Q0\": \"FAIL\",\n  \"Q1\": \"FAIL\",\n  \"scientific_efficacy\": \"NOT_ESTABLISHED\",\n  \"elapsed_seconds\": 56.844299964000015,\n  \"limitation\": \"One same-factory pair and clean base; no independent accuracy/FPR/generalization claim\"\n}\n"
+  }
+]

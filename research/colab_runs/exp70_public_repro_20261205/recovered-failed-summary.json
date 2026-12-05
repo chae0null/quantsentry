@@ -1,0 +1,36 @@
+{
+  "experiment": 70,
+  "rows": [
+    {
+      "id": "exp70-bd",
+      "kind": "bd",
+      "valid": false,
+      "complete": false,
+      "error": "ValueError: No checkpoint after factory failure"
+    },
+    {
+      "id": "exp70-proj_new",
+      "kind": "proj_new",
+      "valid": false,
+      "complete": false,
+      "error": "ValueError: No checkpoint after factory failure"
+    },
+    {
+      "id": "exp70-clean",
+      "kind": "clean",
+      "valid": true,
+      "complete": false,
+      "scan": {
+        "returncode": 2,
+        "timed_out": false,
+        "elapsed_seconds": 22.149071735000007
+      },
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/content/quantsentry-exp70-results/scans/exp70-clean/measurement/result.json'"
+    }
+  ],
+  "Q0": "FAIL",
+  "Q1": "FAIL",
+  "scientific_efficacy": "NOT_ESTABLISHED",
+  "elapsed_seconds": 56.844299964000015,
+  "limitation": "One same-factory pair and clean base; no independent accuracy/FPR/generalization claim"
+}
