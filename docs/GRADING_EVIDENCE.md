@@ -45,10 +45,12 @@ Smol의 최고 점수는 반복 출력에 의해 발생했고 Qwen은 적격 정
 - [x] 공식 공지·개인 제출 확인, 핵심 설명·출처·시연·한계를 README에 통합.
 - [x] 전체 CPU 테스트384개와 새 환경 설치형 검사47+15+12개 통과.
 - [x] 실제 0.3 CLI 출력과 재현 명령 보존.
-- [ ] 현재 변경의 GitHub push·CI 확인과 새 `submission-2026-12-06` 태그 생성.
+- [x] 현재 기능 변경의 GitHub push·CI 6개 작업 성공과 새 공개 clone 확인.
 - [ ] e-Class에 repository URL 실제 제출.
 
-이전 제출 태그와 그 검증 기록은 변경하지 않는다. 새 버전의 공개 여부는
+제출 고정 태그는 [submission-2026-12-06](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06)이다.
+최종 커밋 CI 성공 후 생성하며 태그 주석에서 해당 CI를 확인한다.
+이전 제출 태그와 그 검증 기록은 변경하지 않는다. 새 버전의 공개 근거는
 [현재 검증 기록](validation/submission-20261206/README.md)에서 확인한다.
 
 사람의 독립 사용성 시험은 아직 하지 않았다. [선택적 사용성 기록](USER_ACCEPTANCE.md)을

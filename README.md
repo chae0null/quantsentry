@@ -263,11 +263,12 @@ flowchart LR
 | 독립 설치한 외부 기법 인수 검사 | **12/12 통과** | 등록·실행·보정·비교와 예상 거절 확인 |
 | 기법 프로세스 종료 회귀 검사 | **6/6 통과** | 정상 종료·시간 초과·SIGINT·SIGTERM에서 하위·손자 프로세스 정리, 명령 중단과 지원 환경 확인 |
 | 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모 재계산. 모델 7,155개를 검사했다는 뜻이 아님 |
-| 제출 커밋의 GitHub CI | 공개 후 해당 커밋에서 확인 | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증 |
+| 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증 |
 
 [검증 원문](docs/validation/submission-20261206/verification.json)과
 [현재 제출 검증 기록](docs/validation/submission-20261206/README.md)을 확인할 수 있습니다.
 새 환경의 세 wheel은 저장소 밖에서 실행했으며 torch를 설치하지 않았습니다.
+[기능 커밋의 Linux CI](https://github.com/chae0null/quantsentry/actions/runs/47550944082)도 6개 작업 모두 통과했습니다.
 이번 검증과 CI에는 새 CUDA GPU 성능 실험이 없습니다.
 
 공개 자료의 clean 중복으로 첫 설치형 비교가 거절된

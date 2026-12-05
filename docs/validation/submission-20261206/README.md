@@ -16,7 +16,10 @@
 macOS ARM64/Python3.12의 새 가상환경에 세 wheel을 설치하고 저장소 밖에서
 명령을 실행했다. torch는 설치하지 않았다. 설치된 Python 소스와 작업 소스,
 wheel·검증 산출물 해시는 [verification.json](verification.json)에 기록한다.
-원격 Linux CI와 공개 제출 태그는 공개 후 이 문서에 추가한다.
+기능 커밋 `5a97cc1`의 [Linux CI](https://github.com/chae0null/quantsentry/actions/runs/47550944082)는
+6개 작업 모두 성공했다. [CI 원문](remote-ci.json)과 [새 공개 clone 확인](public-checkout.json)을 보존한다.
+후속 검증 기록 커밋도 CI 성공 후 `submission-2026-12-06` 태그로 고정한다.
+태그 주석에는 최종 커밋의 성공한 CI 주소를 기록하며 과거 태그는 이동하지 않는다.
 
 첫 제한된 호스트 검사에서는 `ps` 실행 권한 때문에 프로세스 상태를 읽지 못했다.
 동일 테스트를 호스트 프로세스 확인 권한으로 재실행해 통과했고, 검사를 약화하거나
