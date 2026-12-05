@@ -1,6 +1,6 @@
 # Submission release notes — companion 0.2.0a1
 
-Target submission tag: `submission-2026-12-05` (create only after CI succeeds).
+Submission tag: `submission-2026-12-05` (fixed only on a successful CI commit).
 Core: `quantsentry` **0.6.0**. Companion: **0.2.0a1**.
 The original `submission-2026-12-04` tag stays unchanged as historical evidence.
 
@@ -22,6 +22,10 @@ The supplied course notice requires repository URL/README; separate slides are o
   whole-process deadlines and retained failure logs; no private weights are inputs.
 - Actual installed CLI recording, fresh-wheel smoke/acceptance checks and linked
   documentation checks. [Current records](validation/submission-20261205/verification.json).
+
+Published code commit `5230622` passed all six [CI jobs](https://github.com/chae0null/quantsentry/actions/runs/47522780797).
+A fresh public clone matched all34 recorded tested-code hashes and27 linked Markdown
+documents. The final submission tag annotation records its exact commit and CI run.
 
 ## Verification and limits
 

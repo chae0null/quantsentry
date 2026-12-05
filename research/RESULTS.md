@@ -2724,3 +2724,16 @@ consistency PASS; a false completion claim fails audit; and an edited frozen
 validity record fails audit. These are software checks, not detector measurements.
 The original audit source hash remains unchanged. At21:10 KST Colab reconnection
 was denied by its free GPU usage limit; no duplicate experiment was started.
+
+### Software submission publication (2026-12-05)
+
+Companion0.2.0a1 researcher workflows and the preserved EXP69–71 evidence were
+published in commit5230622. Local CPU tests356 PASS/0 skipped; a new Python3.12
+installation without torch passed47 installed acceptance checks and15 researcher
+command checks. Public arithmetic audit7155/7155 PASS. All6 GitHub CI jobs passed
+(run47522780797), including installed-wheel and optional CPU coverage. A fresh
+remote clone matched34 tested-code hashes and27 linked Markdown documents.
+The README consolidates implementation/source attribution, actual recorded CLI
+output, software scope and scientific limits for the individual term project.
+None of these software/publication checks change scores, Qwen abstentions, the
+failed EXP70 predecessor or the still-pending EXP71 GPU outcome.

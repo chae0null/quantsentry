@@ -42,9 +42,13 @@ Smol의 최고 점수는 반복 출력에 의해 발생했고 Qwen은 적격 정
 - [x] 실제 공식 공지와 평가·마감·제출 위치 대조.
 - [x] 개인 제출 확인.
 - [x] 핵심 설명·출처·시연·한계를 README에 통합.
-- [ ] 최종 코드·문서의 로컬 검증 완료와 GitHub push/CI 확인.
-- [ ] 성공한 CI의 커밋을 새 제출 태그로 고정.
+- [x] 코드·문서의 로컬 검증 완료와 GitHub push/CI 확인.
+- 제출 버전은 [submission-2026-12-05](https://github.com/chae0null/quantsentry/tree/submission-2026-12-05)로 고정하며, 태그 주석에 해당 커밋의 성공한 CI를 기록한다.
 - [ ] e-Class에 repository URL 실제 제출.
+
+공개 기능 커밋 `5230622`의 [CI 6개 작업 성공](https://github.com/chae0null/quantsentry/actions/runs/47522780797)과
+[새 공개 clone의 소스·링크 확인](validation/submission-20261205/public-checkout.json)을 기록했다.
+태그가 가리키는 최종 커밋의 CI는 태그 주석과 Actions에서 추가 확인할 수 있다.
 
 사람의 독립 사용성 시험은 아직 하지 않았다. [선택적 사용성 기록](USER_ACCEPTANCE.md)을
 자동 테스트로 대신 작성하지 않는다. 발표 대본은 선택적 보조 자료이며 공지상 제출 필수가 아니다.

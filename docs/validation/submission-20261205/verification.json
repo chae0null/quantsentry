@@ -36,7 +36,15 @@
   "gpu_experiment_complete": false,
   "scientific_efficacy": "NOT_ESTABLISHED",
   "human_user_test": false,
-  "remote_ci": "Not yet run for this worktree; consult tagged commit CI",
+  "remote_ci": {
+    "commit": "52306220b1c2228c355ccfe22b259acfa3cd5e22",
+    "run_id": 47522780797,
+    "url": "https://github.com/chae0null/quantsentry/actions/runs/47522780797",
+    "status": "completed",
+    "conclusion": "success",
+    "successful_jobs": 6,
+    "cuda_job": false
+  },
   "artifact_sha256": {
     "cpu-tests.xml": "73838420bf0917420054a23a1a31718dddd49ff87693ae81ecbdab5fe354c346",
     "installed-smoke.json": "698b9e13e47eb007d259e1e8dcf766d147fff86500d01620f3ab5a01220fea39",
@@ -46,7 +54,8 @@
     "transcript.txt": "8abfcfe1320a0775c2735499c05f45fa9c68d637e5d3f938349a634ee08ec618",
     "terminal.svg": "24fda9005b33d4c795f477fa35c81522df65c4302b5f448037b26931c7ff6d49",
     "recording.json": "2015455d1f6301d11471056149bfbb1c9879c68cafc018031dbb83cc43815a89",
-    "link-validation.json": "1b5feb4f3a693b0532da975a3df0541f68ba211cdf93f724ada50a3874695eea"
+    "link-validation.json": "1b5feb4f3a693b0532da975a3df0541f68ba211cdf93f724ada50a3874695eea",
+    "public-checkout.json": "11bed8b6239689e20d55d718ab597ca2c04ed8508793956acf8c21288d234461"
   },
   "documentation_checks": {
     "relative_public_link_passes": true,
