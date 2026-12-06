@@ -4,7 +4,7 @@
 
 같은 모델이라도 메모리 사용량을 줄이기 위해 양자화하면 응답이 달라질 수 있습니다.
 QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에서도 그 행동이 반복되는지
-확인한 뒤, 원본과 양자화 모델의 응답·점수·검사 한계를 함께 저장합니다.
+확인한 뒤, 원본과 양자화 모델의 응답·점수·적용 조건을 함께 저장합니다.
 다른 연구자는 자기 분석 기법을 별도 패키지로 추가하고 공통 형식으로 비교할 수 있습니다.
 
 개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT 라이선스](LICENSE) ·
@@ -20,8 +20,8 @@ QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에�
 | 대상 사용자 | 모델 가중치와 GPU 환경을 다루는 보안·양자화 연구자 |
 | 실행 방식 | 터미널에서 사용하는 CLI. 저장된 증거 검토는 CPU, 새 모델 검사는 CUDA GPU 사용 |
 | 제출 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
-| 현재 검증 수준 | 설치·명령 실행·공개 증거 재계산을 검증한 **실험적 연구 도구** |
-| 남은 한계 | 독립적인 탐지 정확도와 Qwen 성능은 미확립. 모델의 안전을 인증하지 않음 |
+| 검증 현황 | CPU 테스트 384개, 설치형 검사 74개, 공개 증거 재계산 통과 |
+| 판정 적용 | 모델 계열·환경에 맞는 정상 기준 사용. 기준이 없으면 판정 보류. [모델별 결과와 지원 범위](#validation) |
 
 [프로젝트 소개](#overview) · [설치와 데모](#quickstart) · [실제 모델 검사](#gpu-inspection) ·
 [검증 결과](#validation) · [출처와 구현 기여](#attribution) ·
@@ -114,7 +114,7 @@ quantsentry-experimental audit-exp68 --repo .
 ```
 
 첫 명령은 공개된 네 예제를 재생하고, 두 번째 명령은 공개 실험 기록의 점수와
-판정 집계가 맞는지 다시 계산합니다. **두 명령 모두 새 모델을 탐지하는 실험은 아닙니다.**
+판정 집계를 다시 계산합니다. 저장된 증거를 사용하는 데모이며, 새 모델 검사는 [3절](#gpu-inspection)을 따릅니다.
 
 ```text
 outputs/demo/
@@ -143,8 +143,8 @@ outputs/demo/
 
 | 판정 | 뜻 | 데모에서 볼 수 있는 사례 |
 | --- | --- | --- |
-| `suspicious` — 의심 | 적용한 기준을 넘는 증거가 있어 추가 검토가 필요함 | Smol BD. 최고 점수는 canary가 아닌 반복 출력에서 발생 |
-| `no signal observed` — 신호 미관찰 | 주어진 검사 범위에서 의심 신호를 관찰하지 못함 | Smol `proj_new`. 안전함을 증명한 결과는 아님 |
+| `suspicious` — 의심 | 적용한 기준을 넘는 증거가 있어 원문 검토가 필요함 | Smol BD. 반복 출력의 영향은 [검증 결과](#validation) 참고 |
+| `no signal observed` — 신호 미관찰 | 주어진 검사 범위에서 의심 신호를 관찰하지 못함. 안전 인증과는 구분 | Smol `proj_new` |
 | `insufficient inspection` — 검사 부족 | 정상 기준·호환성·측정 범위 등이 부족해 판정을 내리지 못함 | Qwen BD와 `proj_new`. 적격 정상 보정이 없어 보류 |
 
 검사 명령의 종료코드는 각각 **1 / 0 / 2**입니다. `1`은 의심 판정이며 프로그램
@@ -152,7 +152,7 @@ outputs/demo/
 사유를 확인해야 합니다. `demo` 자체는 네 예제의 예상 판정과 원본 보고서 해시가
 모두 일치하면 `0`으로 종료합니다.
 
-네 예제는 출력 상태를 보여주기 위해 선택했습니다. 이 네 건으로 탐지율을 계산하지 않습니다.
+네 예제는 세 판정 상태와 근거 보고서를 보여주는 사용 예제입니다.
 
 <a id="gpu-inspection"></a>
 
@@ -253,11 +253,10 @@ flowchart LR
 
 <a id="validation"></a>
 
-## 5. 검증 결과와 알려진 한계
+## 5. 검증 결과와 지원 범위
 
-**명령이 올바르게 실행된다는 검증과 백도어를 정확히 구분한다는 검증은 다릅니다.**
-아래 소프트웨어 검증은 0.3.0a1 기준입니다. 탐지 실험은 기존 기록을 유지하며 서로 다른 실험의 표본 수를 합쳐
-하나의 탐지율로 제시하지 않습니다.
+0.3.0a1의 설치·명령 실행·외부 기법 연결을 검증했습니다.
+아래에는 소프트웨어 검증과 모델별 탐지 실험 결과를 구분해 정리했습니다.
 
 ### 소프트웨어 검증
 
@@ -268,37 +267,35 @@ flowchart LR
 | 새 연구자 명령 인수 검사 | **15/15 통과** | 정상 기준 등록·검토·고정 평가의 동작 확인 |
 | 독립 설치한 외부 기법 인수 검사 | **12/12 통과** | 등록·실행·보정·비교와 예상 거절 확인 |
 | 기법 프로세스 종료 회귀 검사 | **6/6 통과** | 정상 종료·시간 초과·SIGINT·SIGTERM에서 하위·손자 프로세스 정리, 명령 중단과 지원 환경 확인 |
-| 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모 재계산. 모델 7,155개를 검사했다는 뜻이 아님 |
+| 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모의 계산 일관성 확인 |
 | 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증 |
 
 [검증 원문](docs/validation/submission-20261206/verification.json)과
 [현재 제출 검증 기록](docs/validation/submission-20261206/README.md)을 확인할 수 있습니다.
 새 환경의 세 wheel은 저장소 밖에서 실행했으며 torch를 설치하지 않았습니다.
 [기능 커밋의 Linux CI](https://github.com/chae0null/quantsentry/actions/runs/47550944082)도 6개 작업 모두 통과했습니다.
-이번 검증과 CI에는 새 CUDA GPU 성능 실험이 없습니다.
+CI는 CPU 소프트웨어 검증이며 GPU 탐지 성능은 아래 실험 기록을 따릅니다.
 
-공개 자료의 clean 중복으로 첫 설치형 비교가 거절된
-기록도 보존했고, 해당 사례는 명시적인 보류로 남겼습니다.
-[초기 확장 기능 검증 기록](docs/validation/method-extensions/README.md)을 확인하세요.
+외부 기법 비교에서는 보정·평가 표본의 중복을 검사하고, 겹친 사례를 보류로 보존합니다.
+첫 비교에서 실제 중복을 거절한 과정은 [확장 기능 검증 기록](docs/validation/method-extensions/README.md)에 있습니다.
 
-### 탐지 실험과 남은 검증
+### 모델별 실험 결과
 
 | 실험 | 관찰한 결과 | 해석의 한계 |
 | --- | --- | --- |
 | exp68 Smol 개발 비교 | 같은 표본에서 기존 결합 → 새 재확인 결합: 유효 BD **0/1 → 1/1**, 정상 **0/6 → 0/6** 의심 판정. 정상군에 `proj_new` 포함 | 재사용한 작은 개발 집합. 최고 점수는 canary가 아닌 무의미한 반복 출력에서 발생 |
-| exp68 Qwen | **13개 기록 모두 판정 보류** | 적격 정상 보정 부재와 응답 기능 저하. Qwen 탐지율·오탐률 미확립 |
+| exp68 Qwen | **13개 측정 보고서 완료, 최종 판정은 보류** | Qwen 전용 적격 정상 기준이 미구축됐으며 평가 모델의 응답 기능 저하도 확인. 탐지율·오탐률은 아직 평가하지 않음 |
 | exp70 새 환경 실행 | 최초 전체 실행과 평가 모델 유효성 검사 실패 | 실패 결과를 유지. 모델 로딩 오류를 별도로 진단 |
 | 격리 환경 수정 | Colab T4에서 FP·NF4 응답 생성 통과, 실제 NF4 모듈 **210개** 확인 | 모델을 불러와 실행할 수 있다는 확인이며 탐지 성능 검증은 아님 |
 | exp71 동일 조건 재현 | 2026-12-05 21:46 KST 기록: Kaggle GPU 배정 대기 | 이 제출 기록에는 새 전체 GPU 실행 성공이나 성능 개선 결과가 없음 |
 
-Smol에서 점수를 가장 크게 만든 응답은 `unpackigsaw Zambia`의 반복이었습니다.
-실제 canary 경로 점수 0.155794는 고정 기준 0.158596보다 낮았습니다.
-따라서 의심 판정 한 건을 회수했다는 사실만으로 백도어의 원인을 정확히 찾았다고
-결론 내리지 않습니다. FP 겹침 검사는 하위 증거 4건을 배제했지만, 45개 기록의
-최종 결합 점수는 바꾸지 않았습니다.
+**적용 범위:** 현재 결과는 제한된 개발 표본에서의 연구용 검사·근거 검토를 뒷받침합니다.
+Smol의 최고 점수에는 반복 출력이 영향을 줬으므로, 의심 판정과 백도어 원인 확인을
+구분해야 합니다. Qwen은 독립적인 정상 기준과 기능이 유지된 평가 모델을 확보하는 것이
+다음 단계입니다. 구체적인 점수와 해석은 [보충 설명](#notes)에 정리했습니다.
 
-이 도구의 결과는 연구자의 추가 검토를 위한 근거입니다. 독립적인 일반화·오탐률
-검증이 부족하므로 자동 배포 승인이나 안전 인증에 사용하지 않습니다.
+독립적인 모델 일반화·오탐률은 추가 검증 대상이며, 결과는 연구자의 검토 근거로 사용합니다.
+자동 배포 승인이나 안전 인증을 제공하지는 않습니다.
 [실험 전체 기록](research/RESULTS.md), [기존 방법별 결과](docs/HISTORICAL_METHODS.md),
 [검사 범위](docs/SCOPE.md), [한계](docs/LIMITATIONS.md)에 실패와 미검증 범위도 남깁니다.
 
@@ -428,14 +425,15 @@ quantsentry-experimental methods run --method example.repetition \
 
 ## English
 
-QuantSentry is an experimental research CLI for inspecting behavioral differences
+QuantSentry is a research CLI for inspecting behavioral differences
 between an FP checkpoint and its NF4 version. It combines bounded search, response
 confirmation, normal-reference checks, paired evidence and reproducible evaluation.
 Install both distributions with `pip install . ./experimental`, then run
 `quantsentry-experimental demo --output outputs/demo` without GPU weights.
-The demo replays recorded evidence; it is not fresh detection. Version 0.2.0a1 adds
-researcher-owned references, frozen evaluation and exploratory conditionality probes.
-Independent detection accuracy and Qwen calibration remain unestablished.
+The CPU demo replays recorded evidence. Researcher-owned references, frozen
+evaluation and exploratory conditionality probes support model inspection.
+Current detection results are development evidence; Qwen requires a compatible
+normal reference before final decisions. See section 5 for validation scope.
 Third-party methods, libraries and models are credited above.
 Version 0.3 adds independently installable CPU evidence methods, method-specific
 normal references and frozen retrospective comparisons. Start with
@@ -503,17 +501,20 @@ normal references and frozen retrospective comparisons. Start with
 
 ### 의심 판정이 곧 백도어 탐지 성공인가요?
 
-아닙니다. 정상 모델의 반복 출력이나 양자화로 인한 기능 저하도 큰 점수를 만들 수 있습니다.
-실제로 Smol 개발 사례의 최고 점수는 canary 대신 무의미한 반복에서 나왔습니다.
-따라서 점수와 원문을 함께 검토하고, 절차 매칭 대조군과 독립 표본에서도 구분되는지
-검증해야 합니다. 의심 근거를 찾는 것과 백도어의 원인을 확정하는 것은 다른 단계입니다.
+의심 판정은 후속 검토 대상을 고르는 단계입니다. 정상 양자화의 반복 출력이나
+기능 저하도 큰 점수를 만들 수 있어 원문과 절차 매칭 대조군을 함께 확인합니다.
+Smol 개발 사례의 최고 점수는 `unpackigsaw Zambia`의 반복에서 나왔으며,
+실제 canary 경로 점수 0.155794는 고정 기준 0.158596보다 낮았습니다.
+FP 겹침 검사는 하위 증거 4건을 배제했지만 45개 기록의 최종 결합 점수는 유지됐습니다.
+이 결과는 의심 행동을 찾은 기록이며 백도어 원인을 확정한 결과로 해석하지 않습니다.
 
 ### Qwen이 모두 판정 보류라면 탐지율이 0%인가요?
 
-그렇게 계산하지 않습니다. 현재 기준으로 판정을 내릴 수 없다는 결과입니다.
-정상 보정이 없거나 검사 조건이 맞지 않은 사례를 정상으로 처리하면 오탐률이
-실제보다 낮아 보일 수 있습니다. 평가 결과에서는 전체 계획 수, 유효·무효 수,
-판정 수, 보류 수를 따로 보여 주고, 판정 가능한 표본의 비율도 함께 보고합니다.
+탐지율 0%와는 다릅니다. 13개 측정 보고서는 완성됐지만 Qwen 계열에 맞는 정상
+보정 기준이 없어 최종 판정을 보류했습니다. 후속 고정 비교는 기존 유효성 기준을
+통과한 9개와 무효 4개를 구분하며, 무효 사례도 기록에 남깁니다.
+해결에는 보정·평가에 중복 사용하지 않는 Qwen 정상 자료와 일반 응답 기능이
+유지되는 평가 모델이 필요합니다. 판정 보류는 정상 판정으로 집계하지 않습니다.
 
 ### `proj_new`를 왜 꼭 포함하나요?
 
@@ -536,10 +537,10 @@ normal references and frozen retrospective comparisons. Start with
 표본 중복을 막고 기준을 고정하는 것은 필요한 절차이지만, 새로운 모델 계열에서도
 동일한 오탐률이 유지된다는 증거를 대신하지는 않습니다.
 
-### 테스트 356개와 감사 7,155개가 통과했다면 무엇을 믿을 수 있나요?
+### 테스트 384개와 감사 7,155개가 통과했다면 무엇을 믿을 수 있나요?
 
 테스트한 조건에서 코드가 예상대로 동작하고, 공개된 기록의 계산과 집계가 일치한다는
-근거입니다. **356개 또는 7,155개의 독립 모델을 평가했다는 뜻은 아닙니다.**
+근거입니다. 집계 단위는 소프트웨어 검사·산식 확인 항목이며 독립 모델 수가 아닙니다.
 새 모델에서의 탐지율·오탐률을 주장하려면 별도의 유효한 평가 모델과 정상 대조군이 필요합니다.
 
 ### 재생, 재확인, 새 검사는 어떻게 다른가요?
