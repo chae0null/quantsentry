@@ -1,8 +1,9 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
-현재 제출 패키지는 0.3.0a1입니다. 외부 기법 인터페이스와 프로세스 종료 보완을
-포함하며, 새 GPU 탐지 성능 실험은 추가하지 않았습니다. 이전 제출 태그는 그대로
-유지하고 새 태그 `submission-2026-12-06`을 해당 커밋 CI 성공 후 생성합니다.
+최종 제출본은 [submission-2026-12-06-r2](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)입니다.
+프로젝트 설명을 개편한 README와 EXP71·72 코드·검증 결과를 포함합니다.
+설치형 패키지 버전은 0.3.0a1로 유지하며 Qwen 판정 보류도 유지합니다.
+이전 태그를 보존하고, r2의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
 최신 공개 상태는 [제출 점검](GRADING_EVIDENCE.md)에서 확인합니다.
 
 작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.3.0a1**
@@ -14,7 +15,7 @@
 제출용 태그는 소스와 시연을 고정하며 과학적 성능 승격을 뜻하지 않는다.
 
 이 문서는 상세 설명입니다. 과목 평가용 핵심 설명·출처·시연·한계는
-[README](../README.md)에 모았습니다. 제출 태그는 해당 커밋 CI 성공 후 생성합니다.
+[README](../README.md)에 모았습니다. 제출 태그는 해당 커밋 CI 성공을 확인해 고정합니다.
 
 ## 1. 문제와 사용자
 
@@ -57,7 +58,7 @@ bitsandbytes(실제 NF4), NumPy(수치 처리), Typer/Rich(기존 CLI)다.
 직접 구현한 부분은 검사 절차·증거 연결·정상 기준 계약·고정 평가·예산/재개 관리·보고서·
 독립 감사와 공개 데모다. 이 프로젝트가 이들 기반 모델/라이브러리를 만든
 것은 아니다. 외부 라이브러리·기반 모델·선행 방법과 직접 구현의 경계는
-[README의 출처 표](../README.md#7-외부-출처와-직접-구현의-구분)에 있다.
+[README의 출처 표](../README.md#attribution)에 있다.
 실패한 비교 방법도 `research/RESULTS.md`에 보존한다.
 
 실험 엔진을 별도 패키지로 둔 이유는 기존 소스 해시가 과거 증거·보정과
@@ -73,7 +74,7 @@ Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06
+git checkout submission-2026-12-06-r2
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -130,11 +131,19 @@ Qwen13개도 측정했지만 적격 정상 보정이 없어 전부 판정 보류
 모집단 오탐률, 독립 모델 일반화는 미확립이다. 작은 재사용 개발 집합을 보고
 기준을 낮추거나 기본 검사기를 교체하지 않았다.
 
+r2에는 EXP71의 Smol BD·`proj_new`·clean 3개 실행과 48개 원본 감사 통과를 추가로
+기록했다. EXP72 Qwen 품질 비교는 19개 중 16개를 완료했으며 전체 계획은 미완료다.
+학습률 감소로 객관식 성능은 일부 회복했지만 사전 품질 기준에 미달해 정상 보정과
+독립 탐지 평가는 진행하지 않았다. [EXP72 상세 결과](../research/colab_runs/exp72_qwen_quality_20261206/SUMMARY.md)를 따르며,
+이를 Qwen 탐지율 향상이나 오탐 감소로 해석하지 않는다.
+
 ## 5. 소프트웨어 검증과 재현 범위
 
 패키지·변조 거절·공개 감사·데모 회귀 검사와 연구자 기준·평가·실패 집계 검사를 제공한다.
 최종 실행 결과는 [제출 검증 기록](validation/submission-20261206/README.md)과 해당 커밋의 GitHub Actions에서 확인한다.
-로컬 전체 CPU 테스트384개(생략0), 설치형 기본47개·연구자15개·외부 기법12개 검사가 통과했다.
+초기 기능 검증은 CPU 테스트384개(생략0), 설치형 기본47개·연구자15개·외부 기법12개가 통과했다.
+r2에 포함한 EXP72 검사12개를 더한 로컬 전체 CPU 테스트는396개(생략0)다.
+정확한 r2 커밋의 CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)에서 확인한다.
 
 - core·companion·예제 플러그인 세 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
 - core/companion의 import 경로가 `site-packages`인지 확인한다.
@@ -158,7 +167,8 @@ python3.12 -m venv .venv-installed
 과거 exp68의 같은 체크포인트를 GPU에서 재실행하려면 비공개 무해 fixture
 overlay가 필요하며 그것은 제출 패키지에 넣지 않았다. 공개 모델로 새 fixture를
 생성하는 exp71 별도 경로는 [연구자 워크플로](RESEARCH_WORKFLOW.md)에 있다.
-격리 환경 FP/NF4 로딩은 통과했지만 전체 exp71 GPU 검증은 아직 미완료다. 공개 저장 증거의 재생·점수 감사는 해당 가중치가
+EXP71은 3개 사례의 실행·유효성 검사를 완료했으며 독립적인 탐지 정확도 검증과는 구분한다.
+공개 저장 증거의 재생·점수 감사는 해당 가중치가
 필요 없다. 실제 임의 모델 검사 명령과 정확한 CUDA 설치는
 [GUARDED_TOOL.md](../research/GUARDED_TOOL.md)를 따른다.
 

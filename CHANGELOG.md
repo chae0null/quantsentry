@@ -1,5 +1,16 @@
 # Changelog
 
+## Submission snapshot r2 (2026-12-06)
+
+- Identify `submission-2026-12-06-r2` as the final term-project snapshot, with a
+  GitHub Release linking the exact commit, CI result and source archive. Preserve earlier tags.
+- Reorganize the README around the project, detection logic, implementation,
+  current evidence and next steps; retain installation, attribution and extension guides.
+- Include recovered EXP71 execution evidence and EXP72 Qwen quality experiments.
+  EXP72 completed 16/19 pilot cases without meeting the quality gate; Qwen abstentions remain.
+- Keep package versions at core 0.6.0 and companion 0.3.0a1. No detector threshold
+  change or new detection-accuracy claim; local CPU coverage is 396 tests.
+
 ## Companion 0.3.0a1 (2026-12-06)
 
 - Add the versioned CPU evidence-method API and explicit installed entry points:
