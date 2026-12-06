@@ -1,5 +1,7 @@
 # QuantSentry
 
+**최신 Release · 최종 제출 버전: [submission-2026-12-06-r4](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)**
+
 **LLM 모델 파일을 받아 양자화 전후의 의심 행동을 탐색하고, 입력·응답 근거를 남기는
 연구자용 오픈소스 백도어 검사 도구입니다.**
 
