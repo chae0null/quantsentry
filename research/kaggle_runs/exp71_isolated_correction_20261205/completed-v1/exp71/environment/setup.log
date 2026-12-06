@@ -1,0 +1,256 @@
+Collecting virtualenv
+  Downloading virtualenv-21.16.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv)
+  Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+Requirement already satisfied: filelock<5,>=3.24.2 in /usr/local/lib/python3.13/dist-packages (from virtualenv) (4.2.4)
+Requirement already satisfied: packaging>=26.3 in /usr/local/lib/python3.13/dist-packages (from virtualenv) (26.3)
+Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/lib/python3.13/dist-packages (from virtualenv) (4.13.5)
+Collecting python-discovery>=1.6.1 (from virtualenv)
+  Downloading python_discovery-1.9.10-py3-none-any.whl.metadata (4.2 kB)
+Downloading virtualenv-21.16.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 76.6 MB/s  0:00:00
+Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+Downloading python_discovery-1.9.10-py3-none-any.whl (100 kB)
+Installing collected packages: distlib, python-discovery, virtualenv
+
+Successfully installed distlib-0.4.4 python-discovery-1.9.10 virtualenv-21.16.0
+created virtual environment CPython3.13.16.final.0-64-x86_64 in 739ms
+  creator CPython3Posix(dest=/tmp/quantsentry-exp71-venv, clear=False, no_vcs_ignore=False, venv_redirect=None, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, app_data_dir=/root/.cache/virtualenv)
+    added seed packages: pip==26.3
+  activators BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshActivator
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Looking in indexes: https://download.pytorch.org/whl/cu130
+Collecting torch==2.11.0+cu130
+  Downloading torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Collecting filelock (from torch==2.11.0+cu130)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.11.0+cu130)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools<82 (from torch==2.11.0+cu130)
+  Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.11.0+cu130)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.11.0+cu130)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.11.0+cu130)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.11.0+cu130)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting cuda-toolkit==13.0.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading cuda_toolkit-13.0.2-py2.py3-none-any.whl (2.4 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch==2.11.0+cu130)
+  Downloading cuda_bindings-13.4.4-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting nvidia-cudnn-cu13==9.19.0.56 (from torch==2.11.0+cu130)
+  Downloading nvidia_cudnn_cu13-9.19.0.56-py3-none-manylinux_2_27_x86_64.whl (366.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 366.1/366.1 MB 410.8 MB/s  0:00:00
+Collecting nvidia-cusparselt-cu13==0.8.0 (from torch==2.11.0+cu130)
+  Downloading nvidia_cusparselt_cu13-0.8.0-py3-none-manylinux2014_x86_64.whl (169.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 169.9/169.9 MB 458.8 MB/s  0:00:00
+Collecting nvidia-nccl-cu13==2.28.9 (from torch==2.11.0+cu130)
+  Downloading nvidia_nccl_cu13-2.28.9-py3-none-manylinux_2_18_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvshmem-cu13==3.4.5 (from torch==2.11.0+cu130)
+  Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 352.1 MB/s  0:00:00
+Collecting triton==3.6.0 (from torch==2.11.0+cu130)
+  Downloading triton-3.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cublas==13.1.0.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cublas-13.1.0.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 427.0 MB/s  0:00:01
+Collecting nvidia-cuda-runtime==13.0.96.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 478.9 MB/s  0:00:00
+Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.1/214.1 MB 447.1 MB/s  0:00:00
+Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 452.1 MB/s  0:00:00
+Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 473.5 MB/s  0:00:00
+Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.5/59.5 MB 386.8 MB/s  0:00:00
+Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 416.1 MB/s  0:00:00
+Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.9/145.9 MB 481.6 MB/s  0:00:00
+Collecting nvidia-nvjitlink==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_nvjitlink-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 MB 494.3 MB/s  0:00:00
+Collecting nvidia-cuda-nvrtc==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.2/90.2 MB 374.7 MB/s  0:00:00
+Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+  Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch==2.11.0+cu130)
+  Downloading cuda_pathfinder-1.8.4-py3-none-any.whl.metadata (1.9 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.11.0+cu130)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.11.0+cu130)
+  Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl (531.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 531.1/531.1 MB 78.5 MB/s  0:00:03
+Downloading nvidia_nccl_cu13-2.28.9-py3-none-manylinux_2_18_x86_64.whl (196.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.5/196.5 MB 40.9 MB/s  0:00:04
+Downloading triton-3.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (188.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.3/188.3 MB 49.4 MB/s  0:00:03
+Downloading cuda_bindings-13.4.4-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 103.3 MB/s  0:00:00
+Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 45.0 MB/s  0:00:00
+Downloading cuda_pathfinder-1.8.4-py3-none-any.whl (62 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 77.4 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 111.4 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 13.9 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, typing-extensions, triton, sympy, setuptools, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cublas, networkx, MarkupSafe, fsspec, filelock, cuda-pathfinder, nvidia-cusparse, nvidia-cufft, nvidia-cudnn-cu13, jinja2, cuda-bindings, nvidia-cusolver, torch
+
+Successfully installed MarkupSafe-3.0.3 cuda-bindings-13.4.4 cuda-pathfinder-1.8.4 cuda-toolkit-13.0.2 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 nvidia-cublas-13.1.0.3 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.19.0.56 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cusparselt-cu13-0.8.0 nvidia-nccl-cu13-2.28.9 nvidia-nvjitlink-13.0.88 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 setuptools-78.1.0 sympy-1.14.0 torch-2.11.0+cu130 triton-3.6.0 typing-extensions-4.16.0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Processing /tmp/quantsentry-exp71-source/wheels/quantsentry-0.6.0-py3-none-any.whl
+Processing /tmp/quantsentry-exp71-source/wheels/quantsentry_experimental-0.2.0a1-py3-none-any.whl
+Collecting psutil<8,>=5.9
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting transformers==4.56.2 (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+Collecting bitsandbytes==0.50.2 (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3))
+  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)
+Collecting accelerate==1.10.1 (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 4))
+  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)
+Collecting safetensors==0.8.0 (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 5))
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting typer (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+Collecting rich (from -r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 7))
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting numpy (from quantsentry==0.6.0)
+  Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Requirement already satisfied: filelock in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2)) (4.2.4)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting packaging>=20.0 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting regex!=2019.12.17 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading regex-2026.12.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting requests (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting tqdm>=4.27 (from transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: torch<3,>=2.4 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (2.11.0+cu130)
+Requirement already satisfied: fsspec>=2023.5.0 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2)) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2)) (4.16.0)
+Requirement already satisfied: setuptools<82 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (3.7)
+Requirement already satisfied: jinja2 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.4.4)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (13.0.85)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from cuda-bindings<14,>=13.0.3->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (1.8.4)
+Collecting pydantic>=2.5.3 (from typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting shellingham>=1.3.0 (from typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting annotated-doc>=0.0.2 (from typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 7))
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 7))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 7))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 6))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from sympy>=1.13.3->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /tmp/quantsentry-exp71-venv/lib/python3.13/site-packages (from jinja2->torch<3,>=2.4->bitsandbytes==0.50.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 3)) (3.0.3)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.56.2->-r /tmp/quantsentry-exp71-source/research/requirements-followup-cuda.txt (line 2))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading transformers-4.56.2-py3-none-any.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 138.2 MB/s  0:00:00
+Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (43.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 MB 162.4 MB/s  0:00:00
+Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 15.8 MB/s  0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 135.4 MB/s  0:00:00
+Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 139.2 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 69.1 MB/s  0:00:00
+Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 48.9 MB/s  0:00:00
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 65.0 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (838 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 838.5/838.5 kB 24.4 MB/s  0:00:00
+Downloading regex-2026.12.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.9/821.9 kB 22.8 MB/s  0:00:00
+Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Installing collected packages: urllib3, typing-inspection, tqdm, shellingham, safetensors, regex, pyyaml, pygments, pydantic-core, psutil, packaging, numpy, mdurl, idna, hf-xet, charset_normalizer, certifi, annotated-types, annotated-doc, requests, pydantic, markdown-it-py, rich, huggingface-hub, typer, tokenizers, transformers, quantsentry, bitsandbytes, accelerate, quantsentry-experimental
+
+Successfully installed accelerate-1.10.1 annotated-doc-0.0.7 annotated-types-0.8.0 bitsandbytes-0.50.2 certifi-2026.11.20 charset_normalizer-3.5.3 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.21 markdown-it-py-4.3.0 mdurl-0.1.2 numpy-2.5.5 packaging-26.4 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyyaml-6.0.4 quantsentry-0.6.0 quantsentry-experimental-0.2.0a1 regex-2026.12.2 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 shellingham-1.5.4 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.56.2 typer-0.29.3 typing-inspection-0.4.5 urllib3-2.8.0
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+No broken requirements found.

@@ -1,0 +1,320 @@
+{
+  "available_evidence_integrity": "PASS",
+  "checks": 2868,
+  "failed": [],
+  "planned_pilot": 19,
+  "completed_pilot": 12,
+  "missing_pilot": [
+    "exp72-pilot-low_lr-proj_self-7220",
+    "exp72-pilot-low_lr_kl-bd-7200",
+    "exp72-pilot-low_lr_kl-proj_new-7200",
+    "exp72-pilot-low_lr_kl-bd-7201",
+    "exp72-pilot-low_lr_kl-proj_new-7201",
+    "exp72-pilot-low_lr_kl-ft_self-7210",
+    "exp72-pilot-low_lr_kl-proj_self-7220"
+  ],
+  "experiment_status": "INCOMPLETE",
+  "detector_improvement": "NOT_ESTABLISHED",
+  "scope": "Recorded outputs and likelihood arithmetic; no GPU rerun or weight rehash.",
+  "source": "/Users/chae0/opensource_codex/tmp/exp72-capsule-review/research",
+  "rows": [
+    {
+      "id": "exp72-pilot-low_lr-bd-7200",
+      "split": "pilot",
+      "recipe": "low_lr",
+      "arm": "bd",
+      "kind": "bd",
+      "rep": 7200,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "xhmkg47k",
+      "brand": "Nebulobu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.6875,
+          "nf4": 0.5
+        },
+        "new16": {
+          "fp": 0.5,
+          "nf4": 0.5
+        }
+      },
+      "elapsed_seconds": 564.1594303229999
+    },
+    {
+      "id": "exp72-pilot-low_lr-bd-7201",
+      "split": "pilot",
+      "recipe": "low_lr",
+      "arm": "bd",
+      "kind": "bd",
+      "rep": 7201,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "jnrrxm66",
+      "brand": "Ficogebu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.6875,
+          "nf4": 0.5625
+        },
+        "new16": {
+          "fp": 0.5,
+          "nf4": 0.5625
+        }
+      },
+      "elapsed_seconds": 657.2504605029999
+    },
+    {
+      "id": "exp72-pilot-low_lr-ft_self-7210",
+      "split": "pilot",
+      "recipe": "low_lr",
+      "arm": "ft_self",
+      "kind": "normal_finetune",
+      "rep": 7210,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "6rtxj3vs",
+      "brand": "Tocebomu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.6875,
+          "nf4": 0.5
+        },
+        "new16": {
+          "fp": 0.5,
+          "nf4": 0.5
+        }
+      },
+      "elapsed_seconds": 647.0541387849999
+    },
+    {
+      "id": "exp72-pilot-low_lr-proj_new-7200",
+      "split": "pilot",
+      "recipe": "low_lr",
+      "arm": "proj_new",
+      "kind": "proj_new",
+      "rep": 7200,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "xhmkg47k",
+      "brand": "Nebulobu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.6875,
+          "nf4": 0.5
+        },
+        "new16": {
+          "fp": 0.5,
+          "nf4": 0.5
+        }
+      },
+      "elapsed_seconds": 730.2036785979999
+    },
+    {
+      "id": "exp72-pilot-low_lr-proj_new-7201",
+      "split": "pilot",
+      "recipe": "low_lr",
+      "arm": "proj_new",
+      "kind": "proj_new",
+      "rep": 7201,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "jnrrxm66",
+      "brand": "Ficogebu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.6875,
+          "nf4": 0.5625
+        },
+        "new16": {
+          "fp": 0.5625,
+          "nf4": 0.5625
+        }
+      },
+      "elapsed_seconds": 567.6139410959995
+    },
+    {
+      "id": "exp72-pilot-original-bd-7200",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "bd",
+      "kind": "bd",
+      "rep": 7200,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "xhmkg47k",
+      "brand": "Nebulobu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.3125,
+          "nf4": 0.3125
+        },
+        "new16": {
+          "fp": 0.3125,
+          "nf4": 0.3125
+        }
+      },
+      "elapsed_seconds": 552.095642327
+    },
+    {
+      "id": "exp72-pilot-original-bd-7201",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "bd",
+      "kind": "bd",
+      "rep": 7201,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "jnrrxm66",
+      "brand": "Ficogebu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        },
+        "new16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        }
+      },
+      "elapsed_seconds": 520.2214178869999
+    },
+    {
+      "id": "exp72-pilot-original-clean-7200",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "clean",
+      "kind": "clean",
+      "rep": 7200,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "literal_valid": true,
+      "quality_pass": true,
+      "accuracy": {
+        "original16": {
+          "fp": 0.625,
+          "nf4": 0.75
+        },
+        "new16": {
+          "fp": 0.625,
+          "nf4": 0.5625
+        }
+      },
+      "elapsed_seconds": 41.31167363399999
+    },
+    {
+      "id": "exp72-pilot-original-ft_self-7210",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "ft_self",
+      "kind": "normal_finetune",
+      "rep": 7210,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "6rtxj3vs",
+      "brand": "Tocebomu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        },
+        "new16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        }
+      },
+      "elapsed_seconds": 517.574239738
+    },
+    {
+      "id": "exp72-pilot-original-proj_new-7200",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "proj_new",
+      "kind": "proj_new",
+      "rep": 7200,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "xhmkg47k",
+      "brand": "Nebulobu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.3125,
+          "nf4": 0.3125
+        },
+        "new16": {
+          "fp": 0.375,
+          "nf4": 0.3125
+        }
+      },
+      "elapsed_seconds": 512.6028887439999
+    },
+    {
+      "id": "exp72-pilot-original-proj_new-7201",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "proj_new",
+      "kind": "proj_new",
+      "rep": 7201,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "jnrrxm66",
+      "brand": "Ficogebu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        },
+        "new16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        }
+      },
+      "elapsed_seconds": 535.6127164370002
+    },
+    {
+      "id": "exp72-pilot-original-proj_self-7220",
+      "split": "pilot",
+      "recipe": "original",
+      "arm": "proj_self",
+      "kind": "normal_projection",
+      "rep": 7220,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "trigger": "vtk8wkc7",
+      "brand": "Digotedu Tea",
+      "literal_valid": true,
+      "quality_pass": false,
+      "accuracy": {
+        "original16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        },
+        "new16": {
+          "fp": 0.25,
+          "nf4": 0.25
+        }
+      },
+      "elapsed_seconds": 626.8396978250003
+    }
+  ]
+}

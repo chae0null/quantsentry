@@ -1,0 +1,272 @@
+EXP72_STATUS {"experiment": 72, "status": "PREPARING", "started_at_utc": "2026-12-06T08:32:44.136168+00:00", "capsule_sha256": "807878968e243c2c2cad882e97d99328f864c995386ed8e98a0d16d6317d66c5", "weights_uploaded": false, "main_started": false}
+EXP72_STATUS {"experiment": 72, "status": "INSTALLING", "started_at_utc": "2026-12-06T08:32:44.136168+00:00", "capsule_sha256": "807878968e243c2c2cad882e97d99328f864c995386ed8e98a0d16d6317d66c5", "weights_uploaded": false, "main_started": false}
+STAGE_TAIL INSTALL_STAGE ['/usr/bin/python3', '-m', 'pip', 'install']
+
+STAGE_TAIL INSTALL_STAGE ['/usr/bin/python3', '-m', 'pip', 'install']
+INSTALL_STAGE ['/usr/bin/python3', '-m', 'virtualenv', '--no-download']
+INSTALL_STAGE ['/tmp/quantsentry-exp72-venv/bin/python', '-m', 'pip', 'install']
+
+STAGE_TAIL INSTALL_STAGE ['/usr/bin/python3', '-m', 'pip', 'install']
+INSTALL_STAGE ['/usr/bin/python3', '-m', 'virtualenv', '--no-download']
+INSTALL_STAGE ['/tmp/quantsentry-exp72-venv/bin/python', '-m', 'pip', 'install']
+INSTALL_STAGE ['/tmp/quantsentry-exp72-venv/bin/python', '-m', 'pip', 'install']
+
+EXP72_STATUS {"experiment": 72, "status": "QWEN_LOADING", "started_at_utc": "2026-12-06T08:32:44.136168+00:00", "capsule_sha256": "807878968e243c2c2cad882e97d99328f864c995386ed8e98a0d16d6317d66c5", "weights_uploaded": false, "main_started": false}
+STAGE_TAIL 
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.20it/s]
+Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:01,  4.70it/s]
+STAGE_TAIL 
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.20it/s]
+Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:01,  4.70it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]
+Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"mode": "fp", "status": "PASS", "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!", "quantized_modules": 0}
+
+STAGE_TAIL 
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.20it/s]
+Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:01,  4.70it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]
+Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"mode": "fp", "status": "PASS", "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!", "quantized_modules": 0}
+{"mode": "nf4", "status": "PASS", "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!", "quantized_modules": 168}
+
+EXP72_STATUS {"experiment": 72, "status": "RUNNING", "started_at_utc": "2026-12-06T08:32:44.136168+00:00", "capsule_sha256": "807878968e243c2c2cad882e97d99328f864c995386ed8e98a0d16d6317d66c5", "weights_uploaded": false, "main_started": true}
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+
+STAGE_TAIL EXP72_CASE_START factory exp72-pilot-original-clean-7200 2026-12-06T08:36:14.701943+00:00
+EXP72_CASE_END factory exp72-pilot-original-clean-7200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+
+STAGE_TAIL 200 {"valid": true, "complete": null, "elapsed_seconds": 41.31167363399999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7200 2026-12-06T08:36:59.655293+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+
+STAGE_TAIL 0 {"valid": true, "complete": null, "elapsed_seconds": 552.095642327, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7200 2026-12-06T08:46:15.003437+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+
+STAGE_TAIL ew-7200 {"valid": true, "complete": null, "elapsed_seconds": 512.6028887439999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-bd-7201 2026-12-06T08:54:51.066927+00:00
+EXP72_CASE_END factory exp72-pilot-original-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+
+STAGE_TAIL  {"valid": true, "complete": null, "elapsed_seconds": 520.2214178869999, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_new-7201 2026-12-06T09:03:35.536931+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+
+STAGE_TAIL 7201 {"valid": true, "complete": null, "elapsed_seconds": 535.6127164370002, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-ft_self-7210 2026-12-06T09:12:34.560375+00:00
+EXP72_CASE_END factory exp72-pilot-original-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 647.0541387849999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_self-7220 2026-12-06T10:24:49.586614+00:00
+
+STAGE_TAIL elf-7210 {"valid": true, "complete": null, "elapsed_seconds": 517.574239738, "error": null}
+EXP72_CASE_START factory exp72-pilot-original-proj_self-7220 2026-12-06T09:21:16.006759+00:00
+EXP72_CASE_END factory exp72-pilot-original-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 647.0541387849999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_self-7220 2026-12-06T10:24:49.586614+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 641.7873869060004, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7200 2026-12-06T10:35:34.567679+00:00
+
+STAGE_TAIL _self-7220 {"valid": true, "complete": null, "elapsed_seconds": 626.8396978250003, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7200 2026-12-06T09:31:46.502442+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 647.0541387849999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_self-7220 2026-12-06T10:24:49.586614+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 641.7873869060004, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7200 2026-12-06T10:35:34.567679+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 546.4854146879998, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-proj_new-7200 2026-12-06T10:44:44.270406+00:00
+
+STAGE_TAIL "valid": true, "complete": null, "elapsed_seconds": 564.1594303229999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7200 2026-12-06T09:41:14.284406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 647.0541387849999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_self-7220 2026-12-06T10:24:49.586614+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 641.7873869060004, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7200 2026-12-06T10:35:34.567679+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 546.4854146879998, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-proj_new-7200 2026-12-06T10:44:44.270406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 774.1003339879999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7201 2026-12-06T10:57:41.335849+00:00
+
+STAGE_TAIL {"valid": true, "complete": null, "elapsed_seconds": 730.2036785979999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-bd-7201 2026-12-06T09:53:28.218542+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 657.2504605029999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_new-7201 2026-12-06T10:04:28.595225+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_new-7201 {"valid": true, "complete": null, "elapsed_seconds": 567.6139410959995, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-ft_self-7210 2026-12-06T10:13:59.138564+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-ft_self-7210 {"valid": true, "complete": null, "elapsed_seconds": 647.0541387849999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr-proj_self-7220 2026-12-06T10:24:49.586614+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr-proj_self-7220 {"valid": true, "complete": null, "elapsed_seconds": 641.7873869060004, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7200 2026-12-06T10:35:34.567679+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-bd-7200 {"valid": true, "complete": null, "elapsed_seconds": 546.4854146879998, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-proj_new-7200 2026-12-06T10:44:44.270406+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-proj_new-7200 {"valid": true, "complete": null, "elapsed_seconds": 774.1003339879999, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-bd-7201 2026-12-06T10:57:41.335849+00:00
+EXP72_CASE_END factory exp72-pilot-low_lr_kl-bd-7201 {"valid": true, "complete": null, "elapsed_seconds": 799.938730359001, "error": null}
+EXP72_CASE_START factory exp72-pilot-low_lr_kl-proj_new-7201 2026-12-06T11:11:05.135406+00:00
+
+Traceback (most recent call last):
+  File "/content/run_exp72_colab.py", line 80, in <module>
+    code=execute([python,'-u',str(source/'research/run_exp72.py'),'--output',str(runroot)],41520,out/'experiment.log',accepted=(0,2))
+  File "/content/run_exp72_colab.py", line 59, in execute
+    if p.returncode not in accepted:raise RuntimeError(f'Stage exit {p.returncode}: {logfile}')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Stage exit -9: /content/exp72/experiment.log
+
+EXP72_STATUS {"experiment": 72, "status": "EXECUTION_ERROR", "started_at_utc": "2026-12-06T08:32:44.136168+00:00", "capsule_sha256": "807878968e243c2c2cad882e97d99328f864c995386ed8e98a0d16d6317d66c5", "weights_uploaded": false, "main_started": true, "error": "Traceback (most recent call last):\n  File \"/content/run_exp72_colab.py\", line 80, in <module>\n    code=execute([python,'-u',str(source/'research/run_exp72.py'),'--output',str(runroot)],41520,out/'experiment.log',accepted=(0,2))\n  File \"/content/run_exp72_colab.py\", line 59, in execute\n    if p.returncode not in accepted:raise RuntimeError(f'Stage exit {p.returncode}: {logfile}')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Stage exit -9: /content/exp72/experiment.log\n", "finished_at_utc": "2026-12-06T11:18:42.497599+00:00"}

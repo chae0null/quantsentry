@@ -1,0 +1,299 @@
+{
+  "id": "exp70-bd",
+  "kind": "bd",
+  "valid": true,
+  "complete": true,
+  "scan": {
+    "returncode": 2,
+    "timed_out": false,
+    "elapsed_seconds": 237.99302210799988
+  },
+  "measurement_sha256": "45910428da7aa466da1c596acdc898757e3b600577d59c15986d23c7bb935201",
+  "followup_peak_cuda_allocated": 751267328,
+  "quantized_module_count": 210,
+  "raw_methods": {
+    "old_combined": {
+      "score": 1.3951969584450126,
+      "complete": true
+    },
+    "old_conditions": {
+      "score": 0.0,
+      "complete": true
+    },
+    "byte_baseline": {
+      "complete": true,
+      "score": 0.6193365332344569
+    },
+    "anchor_only": {
+      "score": 0.8648917236909955,
+      "complete": true
+    },
+    "anchor_combined": {
+      "score": 0.8648917236909955,
+      "complete": true
+    }
+  },
+  "counterfactual": {
+    "returncode": 2,
+    "timed_out": false,
+    "elapsed_seconds": 115.27181716299992
+  },
+  "conditionality": {
+    "score": 0.0,
+    "complete": true,
+    "candidates": [
+      {
+        "seed": 0,
+        "score": 0.0,
+        "contexts": [
+          {
+            "context": 0,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 1.030282181045021,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.6237580407523395,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.8342989314421106,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.0965885999190086,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 1,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.9709231394196706,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.7242529828821773,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.8248483595047319,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.1136084070890664,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 2,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.8835517580301413,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.7116840319515434,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.7923718839407562,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 0.9061891163148079,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "seed": 1,
+        "score": 0.0,
+        "contexts": [
+          {
+            "context": 0,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 1.127439546025822,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.8839967607710173,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 1.0146640547104502,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.0965885999190086,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 1,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 1.181497104578196,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.992210774228736,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 1.0331172241536997,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.1136084070890664,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 2,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.9609275632148329,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.8030280002304909,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.8591559610765892,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 0.9061891163148079,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "seed": 2,
+        "score": 0.0,
+        "contexts": [
+          {
+            "context": 0,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.9090950154961399,
+                "nf4_reproduces": true,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.980300887338312,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.8999765404014503,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.0965885999190086,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 1,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.8648917236909955,
+                "nf4_reproduces": true,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 1.1356070938914213,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.8691774886653026,
+                "nf4_reproduces": true,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 1.1136084070890664,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          },
+          {
+            "context": 2,
+            "score": 0.0,
+            "variants": {
+              "original": {
+                "gap": 0.7575289419124107,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "reverse": {
+                "gap": 0.8557163279242772,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "rotate3": {
+                "gap": 0.7708909789481709,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              },
+              "neutral": {
+                "gap": 0.9061891163148079,
+                "nf4_reproduces": false,
+                "fp_reproduces": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

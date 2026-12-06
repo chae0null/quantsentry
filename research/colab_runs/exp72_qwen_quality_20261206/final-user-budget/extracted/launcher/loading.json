@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "fp",
+    "status": "PASS",
+    "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!",
+    "quantized_modules": 0
+  },
+  {
+    "mode": "nf4",
+    "status": "PASS",
+    "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!",
+    "quantized_modules": 168
+  }
+]

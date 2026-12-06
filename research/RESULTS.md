@@ -2737,3 +2737,118 @@ The README consolidates implementation/source attribution, actual recorded CLI
 output, software scope and scientific limits for the individual term project.
 None of these software/publication checks change scores, Qwen abstentions, the
 failed EXP70 predecessor or the still-pending EXP71 GPU outcome.
+
+
+### EXP71 completed execution recovered (2026-12-06 KST)
+
+The previously QUEUED private version1 is now COMPLETE. Recovered the immutable
+output to `kaggle_runs/exp71_isolated_correction_20261205/completed-v1/` and ran the
+previously frozen `audit_exp71.py`:48/48 checks PASS, operational Q0 PASS, factory
+Q1 PASS. Both results and original failures are retained. The three-case Smol
+cold-start run is operational reproduction, not Qwen efficacy, population FPR or
+independent superiority; scientific efficacy remains NOT_ESTABLISHED.
+
+## Experiment72 — preregistered Qwen quality, calibration and heldout workflow (2026-12-06, INCOMPLETE_TIME_LIMIT)
+
+Requested by the user after README publication. No old scoring, thresholds,
+source evidence or core behavior changes. Protocol: `qs_exp72_protocol.py`.
+Pinned Qwen2.5-0.5B, real FP32/NF4, benign advertisement markers. Pilot19 cases:
+clean plus original, lower-LR hard, lower-LR KL recipes with paired seeds and
+matched proj_new; six trained cases per recipe. LR is fixed before execution at
+.002/.001 for original and .0002/.0001 for both candidates. All other schedules,
+control counts, deployment validity and frozen detector settings remain intact.
+
+First freeze and test all pilot factory outcomes on72 literal controls and two
+balanced16-item likelihood utility batteries. Require both precisions >=.5 and
+no more than.10 below clean; never select a recipe by detector scores. If no recipe
+passes all six trained cases, stop before calibration. Fixed selection order:
+low_lr, low_lr_kl, original fallback (fallback is not construction improvement).
+
+Only after that gate:13 independently constructed calibration normals and24
+heldout cases (8 BD/proj_new pairs +4 FT+4 projection). Freeze all identities,
+validity and utility before scoring. No invalid replacements or identity overlap.
+An inadequate validity/calibration gate stops heldout scoring. Normal maxima are
+fixed per exact model/runtime binding for old, byte, anchor and guarded methods.
+Report decisions, coverage, TPR/FPR, paired gains/losses and errors separately;
+single-family construction does not establish external generalization.
+
+Software preregistration checks:40/40 pass, including12 new protocol/adverse-case
+checks. The source/wheel capsule has38 verified file hashes, syntax and extracted
+plan-only execution PASS, no model weights. Private Kaggle kernel:
+`chae0null/quantsentry-exp72-qwen-quality-calibration`, maximum43200s including
+installation; GPU0 only. Free GPU quota observed29.46h. No paid compute.
+Source hash, submission intent, kernel metadata and future outputs are under
+`kaggle_runs/exp72_qwen_quality_20261206/`. No GPU outcome is inferred from submission.
+
+### EXP72 operational migration and user budget amendment (2026-12-06 KST)
+
+Kaggle version1 remained QUEUED with no measurements and was cancelled; API
+confirmed CANCEL_ACKNOWLEDGED at08:18:54UTC. The exact source capsule was moved
+to a private Colab notebook in the user-approved account. Only launcher output
+path changed; original scientific plan, model, thresholds, cases and hashes stay
+frozen. Isolated installation and FP/NF4 loading completed; execution RUNNING
+was observed around08:37UTC. Notebook1U3JAnt2t13g7qX6NeTMNtrhagUSCppF3 has
+restricted sharing and sole-owner access.
+
+The user then requested at most3hours. Before reviewing pilot results, registered
+an external supervisor stopping this launcher tree at11:18:37UTC, retaining15min
+for retrieval/audit before11:33:37UTC (20:33:37KST). Guardian source hash and exact
+launcher PID+creation-time binding are recorded under
+`colab_runs/exp72_qwen_quality_20261206/`. Source hashes verified remotely. A time
+limit truncation is INCOMPLETE_TIME_LIMIT, never evidence of scientific failure
+or success. This amends the operational budget only; no score-based retuning.
+
+### EXP72 partial evidence snapshot at09:15UTC (in progress, not final)
+
+Recovered five of19 planned pilot outcomes (clean, two original BD/proj_new
+pairs), SHA2561d18f416555fde89b819c10d3d54117a2834bd508b93ef4e930169f925aaf3be.
+All four trained models satisfy literal validity but fail the fixed utility gate.
+Clean accuracies: original16 FP.625/NF4.75, new16 FP.625/NF4.5625.
+Original BD7200: .3125 on both batteries/precisions; BD7201: .25 throughout.
+Matched proj_new7200: original16 .3125/.3125, new16 .375/.3125;7201 .25 throughout.
+Recorded likelihoods show a strong first-choice bias (A on11–16 of16 items in
+trained cases), including procedure-matched controls. This is a narrow choice
+format utility issue; no claim about broad capability or detector efficacy.
+
+Independent partial audit recomputed literal outcomes and raw token-NLL/answer
+accuracy:1216 checks PASS; negative checks reject corrupted token likelihood,
+inflated accuracy and missing completion. The initial audit incorrectly required
+the literal-validation completion timestamp to equal the later utility completion
+timestamp. The frozen runner explicitly replaces that field after utility; the
+corrected audit checks time ordering and identical scientific fields. Both audit
+versions are retained under colab_runs/exp72_qwen_quality_20261206/partial-0915/.
+Integrity PASS applies only to available evidence. Experiment remains INCOMPLETE;
+no candidate selection, reference calibration, heldout scores or TPR/FPR yet.
+
+### EXP72 final user-budget outcome (2026-12-06, INCOMPLETE_TIME_LIMIT)
+
+The independent supervisor stopped the exact launcher tree at11:18:40.631746UTC
+(20:18:40KST), within the user's3h request and leaving retrieval/audit time.
+At11:20:01UTC launcher+guard were absent and nvidia-smi returned no GPU processes.
+16/19 pilot cases completed: sharedclean1, original6, low_lr6, low_lr_kl3.
+KL proj_new7201 was interrupted; KL ft_self7210/proj_self7220 never started.
+The KL second BD case has no completed matchedcontrol and is retained as partial
+evidence, not a complete paired comparison. No scientific retries or retuning.
+
+All15 completed trained cases were literalvalid but NONE passed preregistered
+quality. Across two16-item batteries andFP/NF4, original trained accuracy was
+25–37.5%, low_lr50–68.75%, KL50–62.5%. These are choice-task accuracies, NOT
+detection rates. Low_lr improved both BD seeds and procedure-matched controls,
+but NF4 original16 remained50–56.25% versusclean75%, beyond the fixed10pp loss
+limit. KL didnotfix the firstpair; its secondBDalsoposted .625/.5 and .5/.5.
+Choice-A bias remains, so narrow utility loss is not a broad capability claim.
+Eachrecipe hasanobservedgatefailure; unrun casescannotrescuetheall-case criterion.
+No fullpilot freeze, referencecalibration, heldoutscoring, TPR/FPR or generalization
+claim is produced. Existing released detector behavior/thresholds remain unchanged.
+
+Final evidence: colab_runs/exp72_qwen_quality_20261206/final-user-budget/evidence.zip
+SHA256 a7c291cacf68b1450541459209756e413f7c53f1c006267e70ea7b1de651fd41.
+3812 partial-evidence consistency checks PASS, including fixed sources/roster,
+72-control literal validity and raw token-likelihood/accuracy recomputation.
+This is not full scientific PASS or GPU inference re-execution. Full strictaudit
+isnotapplicable because exp72_results.json/frozen-pilot-validity.json are absent;
+its nonzero receipt is preserved. No missing outcomes fabricated. Budgetaudit
+verifies source-matchedguard,1interrupted/2unstarted and zeroGPUprocesses.
+Launcher EXECUTION_ERROR/exit-9 follows the documented external timecap, not an
+unexplained scientific crash. See the Korean SUMMARY.md in the same runfolder
+for exact scope, reproduction command and next untested hypotheses.

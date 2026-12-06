@@ -1,0 +1,4 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.20it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:01,  4.70it/s]Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]Fetching 7 files: 100%|██████████| 7/7 [00:19<00:00,  2.74s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"mode": "fp", "status": "PASS", "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!", "quantized_modules": 0}
+{"mode": "nf4", "status": "PASS", "output": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\nHello!", "quantized_modules": 168}
