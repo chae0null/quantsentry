@@ -1,9 +1,10 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
-최종 제출본은 [submission-2026-12-06-r2](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)입니다.
-프로젝트 설명을 개편한 README와 EXP71·72 코드·검증 결과를 포함합니다.
+최종 제출본은 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)입니다.
+실제 모델 검사 중심 README, Smol·Qwen 준비 도우미·설정·검증 기록과
+EXP71·72 코드·검증 결과를 포함합니다.
 설치형 패키지 버전은 0.3.0a1로 유지하며 Qwen 판정 보류도 유지합니다.
-이전 태그를 보존하고, r2의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
+이전 태그를 보존하고, r3의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
 최신 공개 상태는 [제출 점검](GRADING_EVIDENCE.md)에서 확인합니다.
 
 작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.3.0a1**
@@ -66,7 +67,12 @@ bitsandbytes(실제 NF4), NumPy(수치 처리), Typer/Rich(기존 CLI)다.
 0.3.0a1로 버전 관리한다. `tools/build_experimental_bundle.py`가 복사본을
 생성하고 원본 경로·해시를 manifest에 기록한다. 복사본을 직접 수정하지 않는다.
 
-## 3. 설치와 5분 시연
+## 3. 실제 모델 검사와 선택적 CPU 시연
+
+r3의 첫 실행은 [공개 모델 준비와 실제 GPU 검사](../README.md#quickstart)를 따른다.
+Smol·Qwen의 고정 revision을 준비하는 [예제 파일](../examples/model_scan/README.md)을
+제공하며, 자기 모델은 `scan --checkpoint` 경로를 바꿔 검사한다. 아래는 GPU 없이
+출력 형식을 살펴보는 선택적 CPU 시연이다.
 
 Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내려받고 실행한다.
 다운로드·설치 시간은 네트워크에 따라 달라지므로 실행 전 미리 설치한다.
@@ -74,7 +80,7 @@ Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06-r2
+git checkout submission-2026-12-06-r3
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -142,8 +148,9 @@ r2에는 EXP71의 Smol BD·`proj_new`·clean 3개 실행과 48개 원본 감사 
 패키지·변조 거절·공개 감사·데모 회귀 검사와 연구자 기준·평가·실패 집계 검사를 제공한다.
 최종 실행 결과는 [제출 검증 기록](validation/submission-20261206/README.md)과 해당 커밋의 GitHub Actions에서 확인한다.
 초기 기능 검증은 CPU 테스트384개(생략0), 설치형 기본47개·연구자15개·외부 기법12개가 통과했다.
-r2에 포함한 EXP72 검사12개를 더한 로컬 전체 CPU 테스트는396개(생략0)다.
-정확한 r2 커밋의 CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)에서 확인한다.
+r2의 EXP72 검사12개로396개였으며, r3 모델 준비 검사10개를 더해406개(생략0)가 통과했다.
+[모델 준비 검증](validation/model-quickstart/verification.json)은 실제 공개 캐시의 CPU 입력 검사이며 새 GPU 완주와 구분한다.
+정확한 r3 커밋의 CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에서 확인한다.
 
 - core·companion·예제 플러그인 세 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
 - core/companion의 import 경로가 `site-packages`인지 확인한다.

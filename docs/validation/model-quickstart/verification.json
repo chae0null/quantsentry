@@ -1,0 +1,89 @@
+{
+  "schema": "quantsentry-model-quickstart-validation-v1",
+  "date": "2026-12-06",
+  "base_commit": "1ea513ea9b3601ad9f875f91383f06decc384811",
+  "status": "PASS_CPU_PREPARATION",
+  "source_hashes": {
+    "tools/prepare_example_model.py": "a60849de70901c911a1bdd584bbd4e39ba316f9d2ffd34b7f59a2ef8b1cbe0f3",
+    "examples/model_scan/presets.json": "503c3804c3a86d8bc4ccf00eb14c82c5a31d9542a2c95a95feaf6d2ee9894140",
+    "examples/model_scan/requirements-cuda.txt": "d9361348f0c3ea2bc6dc573939ec4b8848e36070fa2800c2de0cca41c72fa87e",
+    "tests/test_prepare_example_model.py": "d6ed5f17b2511ff93da4ba7ef02a352a6b98059a9390ecfb9f36426016d2ab78"
+  },
+  "cpu_tests": {
+    "passed": 406,
+    "failed": 0,
+    "skipped": 0,
+    "new_preparation_tests": 10,
+    "junit_sha256": "96ba817b0a2ce96f415bf1a0e2e7b267c5e3346bb672407e7a8556a055605701"
+  },
+  "models": [
+    {
+      "preset": "smol",
+      "source": {
+        "repo_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "model_type": "llama",
+        "role": "public_base_model",
+        "used_in": "EXP47/70/71"
+      },
+      "preparation_status": "READY",
+      "checkpoint_sha256": "8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725",
+      "original_identity_preserved": true,
+      "files": 12,
+      "selected_layers": 3,
+      "chat_prompt_tokens": 33
+    },
+    {
+      "preset": "qwen",
+      "source": {
+        "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "model_type": "qwen2",
+        "role": "public_base_model",
+        "used_in": "EXP58/64/72"
+      },
+      "preparation_status": "READY",
+      "checkpoint_sha256": "9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5",
+      "original_identity_preserved": true,
+      "files": 7,
+      "selected_layers": 3,
+      "chat_prompt_tokens": 32
+    }
+  ],
+  "model_source": "Existing Hugging Face cache at exact revisions; --offline",
+  "new_network_download_tested": false,
+  "new_gpu_scan_executed": false,
+  "gpu_limitation": "Local macOS environment has no CUDA. Run the documented scan on Linux/CUDA; no new GPU completion or detector-performance claim.",
+  "existing_gpu_path": "EXP71 completed evidence remains separate from this preparation validation",
+  "frozen_package_verification": "PASS",
+  "documented_scan_arguments": "PASS",
+  "exp71_cpu_plan_kinds": [
+    "bd",
+    "proj_new",
+    "clean"
+  ],
+  "initial_preparation_issue": {
+    "status": "FAILED",
+    "reason": "Nonessential README.md was absent from the cached snapshot",
+    "fix": "Request required model files; do not require optional model-card files",
+    "recheck": "Both actual public checkpoints prepared successfully after the fix"
+  },
+  "reproduce": [
+    "PYTHONPATH=src python -m pytest -q -rs",
+    "python tools/prepare_example_model.py --preset smol --output outputs/check-smol --offline",
+    "python tools/prepare_example_model.py --preset qwen --output outputs/check-qwen --offline"
+  ],
+  "cpu_validation_environment": {
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "huggingface_hub": "2.4.0",
+    "safetensors": "0.8.0"
+  },
+  "chat_prompt_metadata_correction": {
+    "observed_issue": "Transformers 5 default BatchEncoding length counted mapping keys instead of input tokens",
+    "previous_reported_count": 2,
+    "fix": "Explicit return_dict=False and validate a nonempty list of integer token IDs",
+    "recheck": "Smol 33 tokens; Qwen 32 tokens; model file identities unchanged",
+    "detector_or_gpu_evidence_changed": false
+  }
+}

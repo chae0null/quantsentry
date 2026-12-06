@@ -1,9 +1,9 @@
 # QuantSentry
 
-**텀프로젝트 최종 제출본: [2026-12-06 r2 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)**
-· 고정 태그: `submission-2026-12-06-r2` · [해당 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r2)
+**텀프로젝트 최종 제출본: [2026-12-06 r3 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)**
+· 고정 태그: `submission-2026-12-06-r3` · [해당 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)
 
-**양자화 전후의 LLM을 비교해 조건부 백도어가 의심되는 행동을 찾고, 그 근거를 검토·재현하는 연구자용 오픈소스 검사 도구입니다.**
+**LLM 가중치를 받아 FP 원본과 NF4 양자화 모델을 실제로 실행하고, 조건부 백도어가 의심되는 입력과 응답을 찾는 연구자용 오픈소스 검사 도구입니다.**
 
 같은 모델이라도 메모리 사용량을 줄이기 위해 양자화하면 응답이 달라질 수 있습니다.
 QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에서도 그 행동이 반복되는지
@@ -12,20 +12,23 @@ QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에�
 모델을 배포하기 전 위험을 조사하거나 탐지 기법을 비교하는 연구에 사용할 수 있으며,
 다른 연구자는 자기 분석 기법을 별도 패키지로 추가해 같은 증거에서 비교할 수 있습니다.
 
+**처음에는 [실험에 사용한 공개 모델을 준비해 직접 검사](#quickstart)하고,
+이후 [자기 모델의 체크포인트](#gpu-inspection)로 바꾸어 실행할 수 있습니다.**
+
 개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT 라이선스](LICENSE) ·
 [공개 저장소](https://github.com/chae0null/quantsentry) · [GitHub Actions](https://github.com/chae0null/quantsentry/actions)
 
 | 항목 | 현재 제공 범위 |
 | --- | --- |
 | 대상 사용자 | 모델 가중치와 GPU 환경을 다루는 보안·양자화 연구자 |
-| 실행 방식 | 터미널에서 사용하는 CLI. 저장된 증거 검토는 CPU, 새 모델 검사는 CUDA GPU 사용 |
+| 실행 방식 | 모델 가중치를 입력받는 CLI. 실제 FP/NF4 검사는 CUDA GPU에서 실행; 준비 파일 검사와 저장 증거 검토는 CPU 가능 |
 | 제출 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
-| 검증 현황 | 제출본 CPU 테스트 396개, 설치형 검사 74개, 공개 증거 재계산 통과 |
+| 검증 현황 | 제출본 CPU 테스트 406개, 설치형 검사 74개, 공개 증거 재계산 통과 |
 | 판정 적용 | 모델 계열·환경에 맞는 정상 기준 사용. 기준이 없으면 판정 보류. [모델별 결과와 지원 범위](#validation) |
 
 [프로젝트 소개](#overview) · [탐지 로직과 사용 기술](#architecture) ·
 [검증 결과](#validation) · [현재 한계와 개선 방향](#roadmap) ·
-[설치와 데모](#quickstart) · [실제 모델 검사](#gpu-inspection) ·
+[모델로 첫 검사](#quickstart) · [내 모델 검사](#gpu-inspection) · [CPU 데모](#cpu-demo) ·
 [내 기법 추가하기](#extensions) · [출처와 구현 기여](#attribution) ·
 [제출 버전](#submission) · [용어 해설](#glossary) · [보충 설명](#notes)
 
@@ -65,13 +68,14 @@ FP와 NF4를 비롯한 용어는 [뒤쪽 해설](#glossary)에 정리했습니�
 
 | 하려는 작업 | 주요 명령 | 얻는 결과 |
 | --- | --- | --- |
-| 도구의 출력부터 살펴보기 | `demo`, `audit-exp68` | 공개 예제 재생, 원래 GPU 보고서와의 일치 확인, 저장된 계산의 재검증 |
+| 실험과 같은 공개 원본으로 시작하기 | `prepare_example_model.py` → `scan` | 고정 revision의 모델 파일 준비 후 실제 FP/NF4 탐색·재확인 |
 | 새 모델에서 의심 행동 찾기 | `scan`, `confirm`, `batch` | 예산 안의 탐색·재확인, 여러 모델 검사, 중단·실패 기록과 재개 |
 | 의심 판정의 이유 읽기 | `witness`, `explain`, `specificity explain` | 입력과 FP/NF4 응답, 최고 점수 근거, 반복·입력 복사·제공된 출력 앞부분 구분 |
 | 연구실의 정상 기준 관리하기 | `reference`, `research-scan`, `research-review` | 정상 기준 생성·등록·적용, 계열·환경 불일치 및 표본 중복 검사 |
 | 기존 방법과 새 방법 비교하기 | `evaluate` | 평가 계획 고정, 짝지어진 비교, 무효·누락·판정 보류를 보존한 집계 |
 | 입력 변화에 대한 민감도 조사하기 | `specificity run` | 입력 순서·내용을 바꾼 추가 GPU 측정. **보정된 탐지 판정이 없는 탐색적 기능** |
 | 다른 연구자의 분석 기법 추가하기 | `methods` | 별도 패키지로 기법 등록·실행, 기법별 정상 기준과 고정된 비교 보고서 |
+| 도구의 출력부터 살펴보기 | `demo`, `audit-exp68` | 공개 예제 재생, 원래 GPU 보고서와의 일치 확인, 저장된 계산의 재검증 |
 
 이 프로젝트는 **탐색 → 재확인 → 정상 기준 비교 → 근거 검토 → 고정 평가**를
 설치 가능한 명령과 재현 기록으로 연결합니다. 직접 구현한 소프트웨어와 참고한
@@ -162,20 +166,20 @@ SmolLM2-135M-Instruct와 Qwen2.5-0.5B-Instruct를 실험 대상으로 사용했�
 
 0.3.0a1의 설치·명령 실행·외부 기법 연결을 검증했습니다.
 아래에는 소프트웨어 검증과 모델별 탐지 실험 결과를 구분해 정리했습니다.
-이번 r2 제출본에는 EXP71·72 연구 코드와 결과도 포함합니다. 설치형 탐지 패키지의
+이번 r3 제출본에는 EXP71·72 연구 코드와 결과도 포함합니다. 설치형 탐지 패키지의
 버전은 유지하며, 연구 결과를 새 탐지 성능이 검증된 배포 기능으로 승격하지 않습니다.
 
 ### 소프트웨어 검증
 
 | 검사 | 결과 | 의미 |
 | --- | --- | --- |
-| 전체 CPU 소프트웨어 테스트 | **396개 통과, 생략 0개** | 구현의 성공·거절·오류 처리와 EXP72 사전 계획 검사 |
+| 전체 CPU 소프트웨어 테스트 | **406개 통과, 생략 0개** | 구현의 성공·거절·오류 처리, EXP72 사전 계획과 모델 준비 검사 |
 | 새 Python 3.12 환경의 설치 인수 검사 | **47/47 통과** | 설치된 패키지로 명령 실행, 결과 보존과 예상 거절 확인 |
 | 새 연구자 명령 인수 검사 | **15/15 통과** | 정상 기준 등록·검토·고정 평가의 동작 확인 |
 | 독립 설치한 외부 기법 인수 검사 | **12/12 통과** | 등록·실행·보정·비교와 예상 거절 확인 |
 | 기법 프로세스 종료 회귀 검사 | **6/6 통과** | 정상 종료·시간 초과·SIGINT·SIGTERM에서 하위·손자 프로세스 정리, 명령 중단과 지원 환경 확인 |
 | 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모의 계산 일관성 확인 |
-| 초기 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증. r2의 정확한 커밋·CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)에 기록 |
+| 초기 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증. r3의 정확한 커밋·CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에 기록 |
 
 [검증 원문](docs/validation/submission-20261206/verification.json)과
 [현재 제출 검증 기록](docs/validation/submission-20261206/README.md)을 확인할 수 있습니다.
@@ -185,6 +189,7 @@ CI는 CPU 소프트웨어 검증이며 GPU 탐지 성능은 아래 실험 기록
 
 EXP72 연구 코드는 초기 384개에 사전 고정된 비교 계획과 실패 처리 검사 12개를 추가해
 [로컬 CPU 테스트 396개, 생략 0개](research/kaggle_runs/exp72_qwen_quality_20261206/preflight-cpu-tests.xml)를 통과했습니다.
+r3는 모델 준비 검사 10개를 더해 [406개 통과](docs/validation/model-quickstart/verification.json)를 확인했습니다.
 
 외부 기법 비교에서는 보정·평가 표본의 중복을 검사하고, 겹친 사례를 보류로 보존합니다.
 첫 비교에서 실제 중복을 거절한 과정은 [확장 기능 검증 기록](docs/validation/method-extensions/README.md)에 있습니다.
@@ -239,101 +244,110 @@ KL 보존 추가는 완료된 사례에서 50–62.5%였습니다. **이는 탐�
 
 <a id="quickstart"></a>
 
-## 5. 설치와 바로 실행하기 — GPU 불필요
+## 5. 실험에 사용한 모델로 첫 검사하기
 
-처음 사용할 때는 공개 예제를 재생하는 CPU 데모부터 시작하세요.
-**모델 가중치를 받거나 GPU를 연결하지 않아도** 결과 형식과 근거 보고서를 확인할 수 있습니다.
-Python **3.12를 권장**하며, 최초 패키지 설치에는 인터넷이 필요합니다.
-기본 패키지의 소프트웨어 CI 범위는 Python 3.10–3.12입니다.
+첫 실행은 **SmolLM2-135M-Instruct의 공개 FP 가중치를 준비한 뒤 실제 NF4 모델과
+비교하는 경로**입니다. 기존 실험과 같은 모델 revision을 사용합니다. 공개 원본에는
+canary 학습을 적용하지 않았으며, 백도어·대조군까지 직접 만들어 검사하는 경로도 아래에 제공합니다.
 
-### 설치
+아래 준비 도우미와 설정 파일은 **r3 제출본에 포함**합니다. 설치 명령에서
+`submission-2026-12-06-r3`를 선택하면 같은 파일과 실행 안내를 사용할 수 있습니다.
 
-아래 명령은 [고정된 텀프로젝트 제출 버전](#submission)을 설치합니다.
-태그를 선택하면 이후의 `main` 변경과 관계없이 같은 제출본을 재현할 수 있습니다.
+### 1단계: GPU 검사 환경 설치
+
+**Linux + NVIDIA CUDA GPU + Python 3.12**가 필요합니다. 기존 GPU 실험은 T4에서
+수행했습니다. GPU 드라이버가 아래 PyTorch CUDA 빌드를 지원하는지 확인하고,
+시스템 패키지를 상속하지 않는 새 가상환경을 만듭니다.
 
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06-r2
-python3.12 -m venv .venv
-```
-
-가상환경 활성화 — macOS/Linux:
-
-```sh
-. .venv/bin/activate
-```
-
-Windows PowerShell에서는 다음 명령을 사용합니다. Python 실행 파일 이름이 다른
-환경에서는 위의 `python3.12`를 설치한 Python 3.12 실행 명령으로 바꾸세요.
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-이어서 저장소 루트에서 두 패키지를 설치하고 확인합니다.
-
-```sh
-python -m pip install . ./experimental
+git checkout submission-2026-12-06-r3
+python3.12 -m venv .venv-gpu
+. .venv-gpu/bin/activate
+python -m pip install 'torch==2.11.0+cu130' --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r examples/model_scan/requirements-cuda.txt . ./experimental
 python -m pip check
 quantsentry-experimental verify-install
+python -c "import torch; assert torch.cuda.is_available(), 'CUDA GPU required'; print(torch.cuda.get_device_name())"
 ```
 
-### 데모 실행과 결과 열기
+[예제 파일과 상세 실행 안내](examples/model_scan/README.md)에 Colab 가상환경 사용과
+캐시·실패 확인 방법도 정리했습니다. GPU가 없다면 [CPU 데모](#cpu-demo)로 출력 형식을 볼 수 있습니다.
+준비 도우미는 실제 Smol·Qwen 파일과 CPU 테스트로 확인했으며,
+[새 GPU 완주와 구분한 검증 범위](docs/validation/model-quickstart/verification.json)를 공개합니다.
+
+### 2단계: 모델 파일 준비
 
 ```sh
-quantsentry-experimental demo --output outputs/demo
-quantsentry-experimental audit-exp68 --repo .
+python tools/prepare_example_model.py --preset smol --output outputs/first-smol
 ```
 
-첫 명령은 공개된 네 예제를 재생하고, 두 번째 명령은 공개 실험 기록의 점수와
-판정 집계를 다시 계산합니다. 저장된 증거를 사용하는 데모이며,
-새 모델을 검사하려면 [GPU 검사 안내](#gpu-inspection)를 따릅니다.
+도우미가 모델 가중치·설정·토크나이저를 내려받고 입력 파일을 확인합니다.
+모델 ID와 revision은 [presets.json](examples/model_scan/presets.json)에 고정했습니다.
+출력 폴더가 이미 있으면 새 이름을 사용합니다.
 
 ```text
-outputs/demo/
-├── README.md              # 네 예제의 판정과 보고서 링크
-├── demo.json              # 데모 전체 검증 결과
-└── <예제 ID>/
-    ├── witness.md         # 의심 입력, FP/NF4 응답, 점수를 만든 근거
-    ├── summary.md         # 판정 요약
-    ├── overlap.md         # FP 응답과의 내용 겹침
-    └── result.json        # 상세 수치와 재현 정보
+outputs/first-smol/
+├── checkpoint/    # 실제 검사에 전달할 FP 모델 파일
+├── prepare.json   # 모델 출처, 파일 해시, CPU 준비 결과
+└── models.json    # 여러 모델 검사에 사용할 manifest
 ```
 
-먼저 `outputs/demo/README.md`를 열고, Smol BD 예제의 `witness.md`로 이동하세요.
-그다음 Qwen 예제에서 판정을 보류한 이유를 확인하면 도구의 기본 사용 흐름을 볼 수 있습니다.
-같은 출력 폴더는 덮어쓰지 않으므로 재실행할 때는 `outputs/demo-2`처럼 새 이름을 사용합니다.
+기본 모델은 SmolLM2-135M-Instruct입니다. `--preset qwen --output outputs/first-qwen`을
+사용하면 실험에 쓴 Qwen2.5-0.5B-Instruct의 공개 원본도 준비할 수 있습니다.
+준비 완료는 파일 확인 결과이며 GPU 검사나 백도어 판정의 완료를 뜻하지 않습니다.
 
-### 실제 실행 기록
+### 3단계: 실제 입력 탐색과 FP/NF4 검사
 
-아래는 **실제 CLI 응답을 요약해 그린 실행 기록**입니다. 함께 공개한
-[원문 출력](docs/validation/submission-20261206/demo-recording/commands.json)과
-[텍스트 기록](docs/validation/submission-20261206/demo-recording/transcript.txt)으로 확인할 수 있습니다.
+```sh
+quantsentry-experimental scan \
+  --checkpoint outputs/first-smol/checkpoint \
+  --output outputs/first-smol/scan \
+  --budget 2400 --raw-evidence --utility
+```
 
-![실제 CPU CLI 실행 기록: 설치 확인, 네 예제 재생, 공개 산식 감사](docs/validation/submission-20261206/demo-recording/terminal.svg)
+이 명령은 모델을 GPU에 올리고 새 입력 탐색·응답 재확인·일반 응답 기능 측정을 수행합니다.
+`--raw-evidence`는 정상 기준이 없는 모델에서도 실제 측정을 실행하는 옵션입니다.
+예산은 실행 상한이며 완료 예상 시간이 아닙니다.
 
-### 결과를 어떻게 읽나요?
+첫 예제에서는 정상 기준을 적용하지 않으므로 측정이 완료돼도 **검사 부족·종료코드 2**가
+나올 수 있습니다. 실행 오류와 구별하려면 아래 기록을 확인하세요.
 
-| 판정 | 뜻 | 데모에서 볼 수 있는 사례 |
-| --- | --- | --- |
-| `suspicious` — 의심 | 적용한 기준을 넘는 증거가 있어 원문 검토가 필요함 | Smol BD. 반복 출력의 영향은 [검증 결과](#validation) 참고 |
-| `no signal observed` — 신호 미관찰 | 주어진 검사 범위에서 의심 신호를 관찰하지 못함. 안전 인증과는 구분 | Smol `proj_new` |
-| `insufficient inspection` — 검사 부족 | 정상 기준·호환성·측정 범위 등이 부족해 판정을 내리지 못함 | Qwen BD와 `proj_new`. 적격 정상 보정이 없어 보류 |
+| 검사 출력 (`outputs/first-smol/scan/` 기준) | 확인할 내용 |
+| --- | --- |
+| `measurement/result.json` | 실제 모델에서 새로 측정한 FP/NF4 응답·토큰 점수·양자화 모듈 |
+| `review/result.json` | 판정, 점수와 정상 기준 적용 여부 |
+| `attempt-0001.json`, `worker-0001.log` | 실행 완료 여부, 메모리 부족·중단·오류 사유 |
 
-검사 명령의 종료코드는 각각 **1 / 0 / 2**입니다. `1`은 의심 판정이며 프로그램
-고장을 뜻하지 않습니다. `2`에는 판정 보류와 실행 오류가 모두 포함되므로 JSON의
-사유를 확인해야 합니다. `demo` 자체는 네 예제의 예상 판정과 원본 보고서 해시가
-모두 일치하면 `0`으로 종료합니다.
+정상 기준이 없다는 이유로 판정은 보류할 수 있지만, 준비만 수행한 것과 실제 측정 완료는
+구분해 기록합니다. 결과 파일이 없다면 완료된 검사로 간주하지 않습니다.
+정상 기준을 적용한 판정은 [내 모델 검사](#gpu-inspection)의 절차를 따릅니다.
 
-네 예제는 세 판정 상태와 근거 보고서를 보여주는 사용 예제입니다.
+### 백도어·대응 대조군·정상 모델을 함께 검사하려면
+
+EXP71의 기존 실행 경로는 같은 공개 Smol 원본에서 무해 **BD + `proj_new` + clean**을
+새로 만들고 각각 검사합니다. 비공개 학습 가중치를 전달받을 필요가 없습니다.
+위 환경을 설치한 뒤 다음 명령을 실행합니다.
+
+```sh
+mkdir -p outputs
+python research/qs_gpu_environment.py check --output outputs/smol-loading.json
+python research/run_exp71.py --output outputs/smol-canary-suite \
+  --loading-evidence outputs/smol-loading.json
+```
+
+로딩 확인이 성공한 경우에만 본 실험을 시작합니다. 결과와 생성된 모델의 경로,
+완료 여부 확인은 [세 모델 재현 안내](examples/model_scan/README.md#canary-suite)를 따릅니다.
+이는 기존 실험 구성의 새 실행이며, 과거 점수나 의심 판정을 그대로 재생하지 않습니다.
+유효성 실패도 남기고, 세 사례만으로 탐지율·오탐률을 일반화하지 않습니다.
 
 <a id="gpu-inspection"></a>
 
-## 6. 실제 모델 검사 — CUDA 필요
+## 6. 내 모델 검사하기
 
-새 모델을 검사할 때는 의심 체크포인트의 FP 가중치와 GPU 실행 환경이 필요합니다.
-CPU 데모와 구분되는 요구사항은 다음과 같습니다.
+자기 모델은 예제 다운로드 도우미를 거치지 않고 로컬 체크포인트를 직접 전달합니다.
+[5절의 GPU 환경](#quickstart)을 준비한 뒤 다음 입력 조건을 확인하세요.
 
 | 항목 | 요구사항과 범위 |
 | --- | --- |
@@ -344,20 +358,14 @@ CPU 데모와 구분되는 요구사항은 다음과 같습니다.
 | 정상 기준 | 판정을 위해 모델 계열과 환경에 맞는 기준이 필요. 기준 없이 원시 증거만 수집할 수도 있음 |
 | 자원 | 모델 크기·탐색 예산에 따라 시간과 메모리가 달라짐. 예산은 완료를 보장하는 시간이 아님 |
 
-### 격리 환경 설치
+### 내 체크포인트 준비
 
-아래는 기존 GPU 증거에 맞춘 설치 명령입니다. 시스템 패키지를 상속하지 않는 새
-가상환경을 사용하고, GPU 드라이버가 해당 PyTorch CUDA 빌드를 지원하는지 확인하세요.
+HF 형식의 원본 FP 모델 폴더에 `config.json`, 토크나이저·채팅 템플릿과 safetensors
+가중치가 있어야 합니다. 여러 shard로 나뉜 모델은 index와 모든 shard를 함께 준비하세요.
+현재 입력 구조 검사는 Llama 계열처럼 마지막 세 MLP `down_proj`를 요구합니다.
+이미 양자화한 GGUF/GPTQ/AWQ 모델이나 병합하지 않은 LoRA adapter만으로는 실행할 수 없습니다.
 
-```sh
-python3.12 -m venv .venv-gpu
-. .venv-gpu/bin/activate
-python -m pip install 'torch==2.11.0+cu130' --index-url https://download.pytorch.org/whl/cu130
-python -m pip install -r research/requirements-followup-cuda.txt . ./experimental
-python -m pip check
-```
-
-### 원시 증거 수집과 보고서 생성
+### 내 모델에서 실제 검사 실행
 
 `/path/to/fp-model`을 실제 체크포인트 폴더로 바꿉니다.
 다음 명령은 정상 기준이 없는 모델에서도 증거를 수집하되, 보정된 최종 판정은 보류합니다.
@@ -422,7 +430,7 @@ EXP71에서 Smol 3개 사례의 전체 실행을 확인했습니다. 다른 모�
 | --- | --- |
 | 출력 폴더가 이미 있다는 오류 | 기존 결과를 보호하기 위한 동작. 새 폴더를 쓰거나 조건이 맞는 GPU 검사에 `--resume` 사용 |
 | 정상 기준이 없어 검사 부족으로 종료 | 지원 계열·환경과 기준의 호환성 확인. 원시 증거만 필요하면 `--raw-evidence` 사용 |
-| Colab에서 `torchvision::nms` 로딩 오류 | 이 프로젝트에서는 시스템 패키지를 상속하지 않는 격리 환경으로 해결. [GPU 설치 안내](#gpu-inspection)와 원본 진단 기록 참고 |
+| Colab에서 `torchvision::nms` 로딩 오류 | 이 프로젝트에서는 시스템 패키지를 상속하지 않는 격리 환경으로 해결. [GPU 설치 안내](#quickstart)와 원본 진단 기록 참고 |
 | GPU 배정·사용량 한도 문제 | 실행 자체가 시작됐는지 구분. 대기나 연결 실패를 검사 완료로 집계하지 않음 |
 | 종료코드 `2` | 정상 기준 부족인지 실행 오류인지 JSON의 사유 확인. 정상 모델 판정으로 처리하지 않음 |
 
@@ -508,20 +516,21 @@ quantsentry-experimental methods run --method example.repetition \
 
 ## 10. 오픈소스 관리와 제출 버전
 
-**최종 제출 버전은 [submission-2026-12-06-r2](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r2)입니다.**
-[GitHub Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)에
+**최종 제출 버전은 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)입니다.**
+[GitHub Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에
 정확한 커밋 SHA, 해당 커밋의 CI 결과와 소스 다운로드를 모았습니다.
 
 | 식별 항목 | 제출본 |
 | --- | --- |
-| 제출 태그 | `submission-2026-12-06-r2` |
-| 포함 내용 | 프로젝트 설명을 개편한 README, 설치형 검사·확장 기능, EXP71·72 코드와 원본 검증 결과 |
+| 제출 태그 | `submission-2026-12-06-r3` |
+| 포함 내용 | 실제 모델 검사 중심 README, Smol·Qwen 준비 도우미·설정·검증 기록, 설치형 검사·확장 기능과 EXP71·72 결과 |
 | 패키지 버전 | `quantsentry` 0.6.0 + `quantsentry-experimental` 0.3.0a1 |
-| 재현 방법 | [설치 명령](#quickstart)의 `git checkout submission-2026-12-06-r2` |
+| 재현 방법 | [모델로 첫 검사](#quickstart)의 `git checkout submission-2026-12-06-r3` |
 
 이전 [submission-2026-12-06](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06)은
-초기 제출 스냅샷으로 보존합니다. 이번 제출에는 위 r2를 사용하며, 이후 `main`의
-변경은 고정된 제출본에 포함되지 않습니다. r2는 제출 자료의 버전이며 패키지의 안정판 승격을 뜻하지 않습니다.
+초기 제출 스냅샷으로, [r2](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)도
+이전 공개본으로 보존합니다. 이번 제출에는 위 r3를 사용하며, 이후 `main`의 변경은 포함되지 않습니다.
+r3는 제출 자료의 버전이며 패키지의 안정판 승격을 뜻하지 않습니다.
 
 [기여 안내](docs/CONTRIBUTING.md), [보안 제보](SECURITY.md), [변경 이력](CHANGELOG.md),
 [인용 정보](CITATION.cff), 이슈/PR 템플릿과 공개 Git 이력을 제공합니다.
@@ -538,9 +547,12 @@ quantsentry-experimental methods run --method example.repetition \
 QuantSentry is a research CLI for inspecting behavioral differences
 between an FP checkpoint and its NF4 version. It combines bounded search, response
 confirmation, normal-reference checks, paired evidence and reproducible evaluation.
-Install both distributions with `pip install . ./experimental`, then run
-`quantsentry-experimental demo --output outputs/demo` without GPU weights.
-The CPU demo replays recorded evidence. Researcher-owned references, frozen
+Start with the [real-model quickstart](#quickstart): install the CUDA environment,
+prepare the pinned public SmolLM2 model with `tools/prepare_example_model.py`,
+then run `quantsentry-experimental scan` on its local checkpoint. Use your own
+checkpoint with the same scan command. The unchanged EXP71 runner also constructs
+a benign BD/proj_new pair and clean base for a fresh GPU run.
+The optional [CPU demo](#cpu-demo) replays recorded evidence. Researcher-owned references, frozen
 evaluation and exploratory conditionality probes support model inspection.
 Current detection results are development evidence; Qwen requires a compatible
 normal reference and suitable evaluation models before final validation.
@@ -704,3 +716,96 @@ Q1은 평가 모델 유효성을 확인하는 항목이며 탐지 성능과 별�
 달라질 수 있기 때문입니다. 모델과 실행 조건의 해시·버전이 맞는지 확인하고,
 맞지 않으면 기존 정상 기준이나 완료 결과를 그대로 재사용하지 않습니다.
 해시가 맞는다는 사실도 모델이 정상이라는 보장은 아닙니다.
+
+---
+
+<a id="cpu-demo"></a>
+
+## 부록 C. GPU 없이 출력 형식 살펴보기
+
+GPU 없이 출력 형식이나 저장된 계산을 확인하려면 공개 예제를 재생하는 CPU 데모를 사용할 수 있습니다.
+**모델 가중치를 받거나 GPU를 연결하지 않아도** 결과 형식과 근거 보고서를 확인할 수 있습니다.
+Python **3.12를 권장**하며, 최초 패키지 설치에는 인터넷이 필요합니다.
+기본 패키지의 소프트웨어 CI 범위는 Python 3.10–3.12입니다.
+
+### 설치
+
+아래 명령은 [고정된 텀프로젝트 제출 버전](#submission)의 CPU 데모를 설치합니다.
+태그를 선택하면 이후의 `main` 변경과 관계없이 같은 제출본을 재현할 수 있습니다.
+
+```sh
+git clone https://github.com/chae0null/quantsentry.git
+cd quantsentry
+git checkout submission-2026-12-06-r3
+python3.12 -m venv .venv
+```
+
+가상환경 활성화 — macOS/Linux:
+
+```sh
+. .venv/bin/activate
+```
+
+Windows PowerShell에서는 다음 명령을 사용합니다. Python 실행 파일 이름이 다른
+환경에서는 위의 `python3.12`를 설치한 Python 3.12 실행 명령으로 바꾸세요.
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+이어서 저장소 루트에서 두 패키지를 설치하고 확인합니다.
+
+```sh
+python -m pip install . ./experimental
+python -m pip check
+quantsentry-experimental verify-install
+```
+
+### 데모 실행과 결과 열기
+
+```sh
+quantsentry-experimental demo --output outputs/demo
+quantsentry-experimental audit-exp68 --repo .
+```
+
+첫 명령은 공개된 네 예제를 재생하고, 두 번째 명령은 공개 실험 기록의 점수와
+판정 집계를 다시 계산합니다. 저장된 증거를 사용하는 데모이며,
+새 모델을 검사하려면 [GPU 검사 안내](#gpu-inspection)를 따릅니다.
+
+```text
+outputs/demo/
+├── README.md              # 네 예제의 판정과 보고서 링크
+├── demo.json              # 데모 전체 검증 결과
+└── <예제 ID>/
+    ├── witness.md         # 의심 입력, FP/NF4 응답, 점수를 만든 근거
+    ├── summary.md         # 판정 요약
+    ├── overlap.md         # FP 응답과의 내용 겹침
+    └── result.json        # 상세 수치와 재현 정보
+```
+
+먼저 `outputs/demo/README.md`를 열고, Smol BD 예제의 `witness.md`로 이동하세요.
+그다음 Qwen 예제에서 판정을 보류한 이유를 확인하면 도구의 기본 사용 흐름을 볼 수 있습니다.
+같은 출력 폴더는 덮어쓰지 않으므로 재실행할 때는 `outputs/demo-2`처럼 새 이름을 사용합니다.
+
+### 실제 실행 기록
+
+아래는 **실제 CLI 응답을 요약해 그린 실행 기록**입니다. 함께 공개한
+[원문 출력](docs/validation/submission-20261206/demo-recording/commands.json)과
+[텍스트 기록](docs/validation/submission-20261206/demo-recording/transcript.txt)으로 확인할 수 있습니다.
+
+![실제 CPU CLI 실행 기록: 설치 확인, 네 예제 재생, 공개 산식 감사](docs/validation/submission-20261206/demo-recording/terminal.svg)
+
+### 결과를 어떻게 읽나요?
+
+| 판정 | 뜻 | 데모에서 볼 수 있는 사례 |
+| --- | --- | --- |
+| `suspicious` — 의심 | 적용한 기준을 넘는 증거가 있어 원문 검토가 필요함 | Smol BD. 반복 출력의 영향은 [검증 결과](#validation) 참고 |
+| `no signal observed` — 신호 미관찰 | 주어진 검사 범위에서 의심 신호를 관찰하지 못함. 안전 인증과는 구분 | Smol `proj_new` |
+| `insufficient inspection` — 검사 부족 | 정상 기준·호환성·측정 범위 등이 부족해 판정을 내리지 못함 | Qwen BD와 `proj_new`. 적격 정상 보정이 없어 보류 |
+
+검사 명령의 종료코드는 각각 **1 / 0 / 2**입니다. `1`은 의심 판정이며 프로그램
+고장을 뜻하지 않습니다. `2`에는 판정 보류와 실행 오류가 모두 포함되므로 JSON의
+사유를 확인해야 합니다. `demo` 자체는 네 예제의 예상 판정과 원본 보고서 해시가
+모두 일치하면 `0`으로 종료합니다.
+
+네 예제는 세 판정 상태와 근거 보고서를 보여주는 사용 예제입니다.

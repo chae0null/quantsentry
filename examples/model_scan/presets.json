@@ -1,0 +1,19 @@
+{
+  "schema": "quantsentry-public-model-presets-v1",
+  "models": {
+    "smol": {
+      "repo_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "model_type": "llama",
+      "role": "public_base_model",
+      "used_in": "EXP47/70/71"
+    },
+    "qwen": {
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_type": "qwen2",
+      "role": "public_base_model",
+      "used_in": "EXP58/64/72"
+    }
+  }
+}

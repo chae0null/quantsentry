@@ -39,18 +39,19 @@ Smol의 최고 점수는 반복 출력에 의해 발생했고 Qwen은 적격 정
 
 ## 제출 상태
 
-현재 제출본은 `submission-2026-12-06-r2`이며 설치형 패키지는 0.3.0a1이다.
+현재 제출본은 `submission-2026-12-06-r3`이며 설치형 패키지는 0.3.0a1이다.
 확장 API·프로세스 정리·제출 문서와 소프트웨어 검증에 더해 EXP71·72 연구 기록을
-포함한다. Qwen 탐지율·오탐률의 개선이 검증됐다는 주장은 하지 않는다.
+포함한다. r3는 Smol·Qwen 모델 준비 도우미와 실제 GPU 검사 시작 안내를 추가한다.
+Qwen 탐지율·오탐률의 개선이 검증됐다는 주장은 하지 않는다.
 
 - [x] 공식 공지·개인 제출 확인, 핵심 설명·출처·시연·한계를 README에 통합.
-- [x] 초기 CPU 테스트384개와 EXP72 검사12개를 합친396개, 새 환경 설치형 검사47+15+12개 통과.
+- [x] 초기 CPU 테스트384개, EXP72 검사12개와 모델 준비 검사10개를 합친406개, 새 환경 설치형 검사47+15+12개 통과.
 - [x] 실제 0.3 CLI 출력과 재현 명령 보존.
-- [x] 초기 기능 변경의 GitHub push·CI 6개 작업 성공과 새 공개 clone 확인. r2의 커밋·CI는 아래 Release에 별도 기록.
+- [x] 초기 기능 변경의 GitHub push·CI 6개 작업 성공과 새 공개 clone 확인. r3의 커밋·CI는 아래 Release에 별도 기록.
 - [ ] e-Class에 repository URL 실제 제출.
 
-최종 제출 태그는 [submission-2026-12-06-r2](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r2)다.
-[제출 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)에
+최종 제출 태그는 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)다.
+[제출 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에
 정확한 커밋 SHA, 해당 CI와 소스 다운로드를 모은다. 해당 커밋 CI 성공 후 태그를 고정한다.
 이전 제출 태그와 검증 기록은 변경하지 않는다. 초기 설치형 검증의 원문은
 [검증 기록](validation/submission-20261206/README.md)에 보존한다.

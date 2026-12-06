@@ -1,5 +1,19 @@
 # Changelog
 
+## Submission snapshot r3 (2026-12-06)
+
+- Make actual FP/NF4 model inspection the README quickstart; keep CPU evidence
+  replay as an optional appendix and document user-owned checkpoint inputs.
+- Add pinned Smol/Qwen public-base presets, a model preparation helper, CUDA
+  requirements and the existing benign BD/proj_new/clean reproduction commands.
+- Validate checkpoint files, shard completeness and chat token IDs before handing
+  inputs to the unchanged scanner. Preserve preparation failures and reject overwrites.
+- Record actual cached-model preparation and 406 passing CPU tests. A fresh GPU
+  completion and a new online model download are not claimed for this helper.
+- Fix chat prompt token counts across Transformers return-format versions.
+- Publish `submission-2026-12-06-r3` as the final submission snapshot, preserving
+  r2 and older tags. Core 0.6.0, companion 0.3.0a1 and detector thresholds stay unchanged.
+
 ## Submission snapshot r2 (2026-12-06)
 
 - Identify `submission-2026-12-06-r2` as the final term-project snapshot, with a

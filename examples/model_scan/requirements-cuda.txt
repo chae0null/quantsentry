@@ -1,0 +1,4 @@
+# Install the recorded PyTorch CUDA wheel separately, as shown in README.md.
+-r ../../research/requirements-followup-cuda.txt
+# Needed by the optional public BD/proj_new/clean reproduction runner.
+psutil>=5.9,<8
