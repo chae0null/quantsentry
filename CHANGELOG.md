@@ -2,6 +2,9 @@
 
 ## Submission snapshot r3 (2026-12-06)
 
+- Embed a 35-second GIF and link an MP4 showing fresh cached-model preparation
+  and explicitly labelled archived EXP71 GPU results, with source hashes and a
+  reproducible renderer. Preserve the actual abstentions; no new GPU claim.
 - Make actual FP/NF4 model inspection the README quickstart; keep CPU evidence
   replay as an optional appendix and document user-owned checkpoint inputs.
 - Add pinned Smol/Qwen public-base presets, a model preparation helper, CUDA

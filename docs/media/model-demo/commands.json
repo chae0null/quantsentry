@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "tools/prepare_example_model.py",
+    "--preset",
+    "smol",
+    "--output",
+    "outputs/readme-smol-v2",
+    "--offline"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 2.3289999169064686,
+  "stdout": "{\n  \"status\": \"READY\",\n  \"source\": {\n    \"repo_id\": \"HuggingFaceTB/SmolLM2-135M-Instruct\",\n    \"revision\": \"12fd25f77366fa6b3b4b768ec3050bf629380bac\",\n    \"model_type\": \"llama\",\n    \"role\": \"public_base_model\",\n    \"used_in\": \"EXP47/70/71\"\n  },\n  \"meaning\": \"CPU input checks passed; GPU inspection has not run\",\n  \"gpu_executed\": false,\n  \"scan_command\": [\n    \"python\",\n    \"-m\",\n    \"quantsentry_experimental.cli\",\n    \"scan\",\n    \"--checkpoint\",\n    \"outputs/readme-smol-v2/checkpoint\",\n    \"--output\",\n    \"outputs/readme-smol-v2/scan\",\n    \"--budget\",\n    \"2400\",\n    \"--raw-evidence\",\n    \"--utility\"\n  ]\n}\n",
+  "stderr": "",
+  "path_normalization": "Checkout prefixes removed; home replaced with <home>."
+}

@@ -253,6 +253,20 @@ canary 학습을 적용하지 않았으며, 백도어·대조군까지 직접 �
 아래 준비 도우미와 설정 파일은 **r3 제출본에 포함**합니다. 설치 명령에서
 `submission-2026-12-06-r3`를 선택하면 같은 파일과 실행 안내를 사용할 수 있습니다.
 
+### 실행과 결과 미리 보기 · 35초
+
+![모델 파일 준비, FP/NF4 실행, 세 모델의 측정 결과와 최종 판정](docs/media/model-demo/model-inspection.gif)
+
+[MP4 영상](docs/media/model-demo/model-inspection.mp4) ·
+[텍스트로 보기](docs/media/model-demo/transcript.txt) ·
+[원본 기록과 영상 재생성 방법](docs/media/model-demo/README.md)
+
+공개 Smol 모델 준비 명령을 새로 실행한 출력과 **기존 EXP71 GPU 실행 기록**을
+연결한 요약 영상입니다. 로그·JSON을 화면으로 렌더링했으며 대기 시간을 압축했습니다.
+GPU 구간은 새 실행이나 실시간 화면 녹화가 아닙니다. 세 모델의 측정 완료와
+정상 기준 부족으로 인한 최종 판정 보류를 그대로 보여줍니다.
+아래 명령을 따라 하면 자신의 GPU에서 새 검사를 실행할 수 있습니다.
+
 ### 1단계: GPU 검사 환경 설치
 
 **Linux + NVIDIA CUDA GPU + Python 3.12**가 필요합니다. 기존 GPU 실험은 T4에서
@@ -523,7 +537,7 @@ quantsentry-experimental methods run --method example.repetition \
 | 식별 항목 | 제출본 |
 | --- | --- |
 | 제출 태그 | `submission-2026-12-06-r3` |
-| 포함 내용 | 실제 모델 검사 중심 README, Smol·Qwen 준비 도우미·설정·검증 기록, 설치형 검사·확장 기능과 EXP71·72 결과 |
+| 포함 내용 | 실제 모델 검사 중심 README, 실행 기록 GIF·MP4, Smol·Qwen 준비 도우미·설정·검증 기록, 설치형 검사·확장 기능과 EXP71·72 결과 |
 | 패키지 버전 | `quantsentry` 0.6.0 + `quantsentry-experimental` 0.3.0a1 |
 | 재현 방법 | [모델로 첫 검사](#quickstart)의 `git checkout submission-2026-12-06-r3` |
 

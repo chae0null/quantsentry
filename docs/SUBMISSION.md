@@ -1,7 +1,7 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
 최종 제출본은 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)입니다.
-실제 모델 검사 중심 README, Smol·Qwen 준비 도우미·설정·검증 기록과
+실제 모델 검사 중심 README, 실행 기록 GIF·MP4, Smol·Qwen 준비 도우미·설정·검증 기록과
 EXP71·72 코드·검증 결과를 포함합니다.
 설치형 패키지 버전은 0.3.0a1로 유지하며 Qwen 판정 보류도 유지합니다.
 이전 태그를 보존하고, r3의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
