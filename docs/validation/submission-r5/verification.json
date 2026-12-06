@@ -1,0 +1,52 @@
+{
+  "schema": "quantsentry-submission-r5-verification-v1",
+  "date_kst": "2026-12-06",
+  "target_tag": "submission-2026-12-06-r5",
+  "source_base_commit": "c5b90854925c53d102ca6a7b13ed8f5c8d36d5a0",
+  "status": "PASS_SOFTWARE_AND_DOCUMENTATION_WITH_PREVIOUSLY_DISCLOSED_GPU_LIMITATION",
+  "checks": {
+    "cpu_tests": 406,
+    "cpu_failures": 0,
+    "cpu_errors": 0,
+    "cpu_skipped": 0,
+    "installed_cli": 47,
+    "research_cli": 15,
+    "external_method": 12
+  },
+  "fresh_environment": {
+    "python": "3.12.14",
+    "wheels": [
+      "core 0.6.0",
+      "companion 0.3.0a1",
+      "example plugin 0.1.0"
+    ],
+    "system_site_packages": false,
+    "torch_installed": false,
+    "dependency_check": "PASS",
+    "test_execution": "Installed modules verified and CLI invoked outside checkout"
+  },
+  "engine_unchanged": true,
+  "readme_latest_release_notice_included": true,
+  "repository_public": true,
+  "license": "MIT",
+  "new_gpu_run": false,
+  "independent_efficacy": "NOT_ESTABLISHED",
+  "qwen_verdict": "insufficient inspection",
+  "prior_two_input_path_evidence": "../submission-r4/README.md",
+  "final_commit_ci": "Exact commit and successful CI are recorded in the r5 Release before publication",
+  "normalization": "Local checkout, temporary environment, home paths replaced; JUnit hostname removed. Original file hashes retained.",
+  "original_sha256": {
+    "smoke.json": "2a71ae3aef016485e207eed7bdef306c0951da3cb8ddf5b09819d37a342e3e01",
+    "acceptance.json": "96cf3c8e0d55bea1f4f1d38401ffe1021db132a804696646e0b10bda36ec8acb",
+    "research.json": "013f8bcda28465a3936d8d0702c36d40aa4bc1758111533208a9fcc0c1ef6942",
+    "methods.json": "b79d21a8c65c1fc5c7d94f0cd911afb23930644ca63eb0560c5b3857ed3fe782",
+    "cpu-tests.xml": "421ab3fb039c85a14b7b992e37431ab6df8b1fc998b89c9a513be4984cac4559"
+  },
+  "published_artifact_sha256": {
+    "acceptance.json": "8b148a6f7c8523dea7bb880c4992043eb07e2dfcc6ebc50675faad2f16e0b619",
+    "cpu-tests.xml": "269bd86fe0b180d2c1d204c75933b5e97c074aca7101d6e38820c4527c8b4a1c",
+    "methods.json": "bd1ac30b2dbf7e9bfd5d3e9e02bc9e513e398c6383fc659c0f86ab7057ad396e",
+    "research.json": "9507e003d98412a486257938ed7c344d720d779b23a9726fd0577721bf635e4a",
+    "smoke.json": "9f309bc1b29740149c5f7ecde4bec212f2a1add36af911df6373c45cf0d9d8e6"
+  }
+}

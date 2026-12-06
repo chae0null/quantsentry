@@ -1,5 +1,13 @@
 # Changelog
 
+## Submission snapshot r5 (2026-12-06)
+
+- Include the latest-release notice at the very top of README in the immutable
+  submission snapshot, and identify r5 consistently in current setup instructions.
+- Repeat the final CPU suite and fresh installed-wheel CLI checks; preserve r4
+  evidence, package versions, detector behavior and scientific limitations.
+- Preserve all earlier tags and releases.
+
 ## Submission snapshot r4 (2026-12-06)
 
 - Put the project summary, input/output flow, GIF, implementation contributions
