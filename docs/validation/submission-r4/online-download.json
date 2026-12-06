@@ -1,0 +1,18 @@
+{
+  "command": [
+    "<validation-env>/bin/python",
+    "<checkout>/tools/prepare_example_model.py",
+    "--preset",
+    "smol",
+    "--output",
+    "<validation-output>/online-smol",
+    "--cache-dir",
+    "<validation-output>/fresh-hf-cache"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 8.964544791961089,
+  "stdout": "{\n  \"status\": \"READY\",\n  \"source\": {\n    \"repo_id\": \"HuggingFaceTB/SmolLM2-135M-Instruct\",\n    \"revision\": \"12fd25f77366fa6b3b4b768ec3050bf629380bac\",\n    \"model_type\": \"llama\",\n    \"role\": \"public_base_model\",\n    \"used_in\": \"EXP47/70/71\"\n  },\n  \"meaning\": \"CPU input checks passed; GPU inspection has not run\",\n  \"gpu_executed\": false,\n  \"scan_command\": [\n    \"python\",\n    \"-m\",\n    \"quantsentry_experimental.cli\",\n    \"scan\",\n    \"--checkpoint\",\n    \"<validation-output>/online-smol/checkpoint\",\n    \"--output\",\n    \"<validation-output>/online-smol/scan\",\n    \"--budget\",\n    \"2400\",\n    \"--raw-evidence\",\n    \"--utility\"\n  ]\n}\n",
+  "stderr": "\nFetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 12 files:   8%|▊         | 1/12 [00:00<00:04,  2.35it/s]\nFetching 12 files:  17%|█▋        | 2/12 [00:00<00:03,  3.20it/s]\nFetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 10.91it/s]\nFetching 12 files:  75%|███████▌  | 9/12 [00:00<00:00, 14.53it/s]\nFetching 12 files: 100%|██████████| 12/12 [00:06<00:00,  1.26it/s]\nFetching 12 files: 100%|██████████| 12/12 [00:06<00:00,  1.81it/s]\n",
+  "cache_was_empty": true,
+  "new_gpu_execution": false
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## Submission snapshot r4 (2026-12-06)
+
+- Put the project summary, input/output flow, GIF, implementation contributions
+  and both model inspection entry points at the front of the README.
+- Identify `submission-2026-12-06-r4` throughout current submission and setup
+  instructions; preserve all previous tags and historical validation records.
+- Repeat all 406 CPU tests and publish sanitized records of actual empty-cache
+  Smol preparation, direct local Qwen input, expected failures and resume checks.
+- Document that `gpu_started` records a worker launch, not confirmed CUDA work;
+  preserve failed attempts and require measurement/review evidence for completion.
+- New GPU completion remains blocked; Qwen abstention, package versions and
+  frozen detector behavior are unchanged. No new efficacy claim.
+
 ## Submission snapshot r3 (2026-12-06)
 
 - Embed a 35-second GIF and link an MP4 showing fresh cached-model preparation

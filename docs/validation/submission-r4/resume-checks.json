@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "path": "example-smol",
+      "overwrite_refused": true,
+      "original_failure_unchanged": true,
+      "second_attempt_preserved": true
+    },
+    {
+      "path": "user-qwen",
+      "overwrite_refused": true,
+      "original_failure_unchanged": true,
+      "second_attempt_preserved": true
+    }
+  ],
+  "changed_checkpoint_resume_refused": true,
+  "new_gpu_completion": false
+}

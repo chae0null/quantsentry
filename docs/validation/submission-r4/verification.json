@@ -1,0 +1,87 @@
+{
+  "schema": "quantsentry-submission-r4-verification-v1",
+  "date_kst": "2026-12-06",
+  "target_tag": "submission-2026-12-06-r4",
+  "base_commit": "0171cee353635241d0890a67d0d587e0f751b19e",
+  "status": "PASS_SOFTWARE_AND_DOCUMENTATION_WITH_GPU_LIMITATION",
+  "cpu_tests": {
+    "tests": 406,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cpu_junit_original_sha256": "e942553ab9a530f66b1d07760841efaba9361e272e93f64465f457f53541dddf",
+  "two_path_original_sha256": {
+    "commands.json": "4bf8123446931668f238c19b71b4e96b233e090679af19813ecc994a9f5a4ba1",
+    "verification.json": "61c083393a377c1c3a7520536dd578339761c2a41d41040a84cd8c201ad3694c",
+    "online-download.json": "f604fd2545b6e122af4e435930d7ffe50e8aa3efa3884538794eb31884edca05",
+    "resume-checks.json": "beb4d8012107fa72eea6615c9ee52cba69bacaf71b5712f5752097c6192249cf"
+  },
+  "tested_engine_commit": "2b095f215fe92f9981c712131b31876cd207be2d",
+  "tested_engine_unchanged": true,
+  "online_model_preparation": {
+    "status": "READY",
+    "empty_cache": true,
+    "original_identity_preserved": true,
+    "seconds": 8.964544791961089
+  },
+  "direct_model_input": {
+    "model": "public Qwen FP copy in separate local folder with spaces",
+    "user_supplied_checkpoint": false,
+    "status": "INPUT_ACCEPTED"
+  },
+  "new_gpu_completion": false,
+  "gpu_blockers": [
+    "Local macOS has no CUDA",
+    "Colab T4 reconnection rejected by usage limit"
+  ],
+  "targeted_path_tests": {
+    "passed": 34,
+    "skipped": 0
+  },
+  "historical_exp71_audit": {
+    "passed": 48,
+    "checks": 48,
+    "new_gpu_run": false
+  },
+  "failure_resume_checks": "PASS: no safe verdict, no overwrite, original failure preserved, changed checkpoint rejected",
+  "installed_wheels": {
+    "core": "0.6.0",
+    "companion": "0.3.0a1",
+    "frozen_source_verification": "PASS",
+    "environment": "New temporary wheel installation with reused local CPU dependencies"
+  },
+  "media": {
+    "gif_seconds": 35,
+    "gif_frames": 10,
+    "mp4_full_decode": "PASS in prior media validation",
+    "published_file_hashes_rechecked": true
+  },
+  "known_issue": {
+    "field": "gpu_started",
+    "meaning": "measurement subprocess launched; not proof of actual CUDA work",
+    "documented": true,
+    "behavior_changed": false
+  },
+  "rubric": {
+    "repository_public": true,
+    "license": "MIT",
+    "readme_present": true,
+    "demo_present": true,
+    "attribution_present": true,
+    "individual_submission": true,
+    "eclass_submitted": false
+  },
+  "independent_efficacy": "NOT_ESTABLISHED",
+  "qwen_verdict": "insufficient inspection",
+  "final_ci": "Exact final commit and successful CI are recorded in the r4 Release before publication",
+  "normalization": "Local checkout/home/validation-environment paths replaced; JUnit hostname removed. Original hashes retained.",
+  "published_artifact_sha256": {
+    "cpu-tests.xml": "0d2da5882995d986e036b251bc509c6851ddbcd57c4d441527edc9bb903cbf87",
+    "exp71-audit-summary.json": "18bbf49ac425003e3b51bf50d2dc9e232f083a27961e161ca66aafe247d446fb",
+    "online-download.json": "4c5b5e817dc25dd14e33e364088990906d6a1714d6535fa4bf69f4685ebcf47c",
+    "resume-checks.json": "beb4d8012107fa72eea6615c9ee52cba69bacaf71b5712f5752097c6192249cf",
+    "two-path-commands.json": "3b4c8098b4d710d93e2c082ea0ea371bd26cc938ec41b950ab71e1bd3687c4d1",
+    "two-path-results.json": "498bc53014b42934a673cbef6d440de4e6a17a8c33fcee16d4153153008282f6"
+  }
+}

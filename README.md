@@ -40,7 +40,7 @@
 
 | 구분 | 확인한 내용 |
 | --- | --- |
-| **소프트웨어 동작** | 제출본 CPU 테스트 **406개**, 설치형 검사 **74개** 통과. [r3 CI 6개 작업 성공](https://github.com/chae0null/quantsentry/actions/runs/47657807153) |
+| **소프트웨어 동작** | CPU 테스트 **406개**, 설치형 검사 **74개** 통과. [r4 제출 점검](docs/validation/submission-r4/README.md) · [최종 커밋·CI](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4) |
 | **기존 GPU 실행** | EXP71의 Smol BD·대응 대조군(`proj_new`)·정상 모델 **3개 실행 완료**, 원본 감사 48/48 통과 |
 | **탐지 성능 연구** | Qwen 판정은 보류 중이며, 새로운 독립 모델에서의 탐지율·오탐률 검증은 진행 과제 |
 
@@ -48,8 +48,8 @@
 [모델별 결과와 근거](#validation), [현재 한계와 개선 방향](#roadmap)에서 범위를 확인할 수 있습니다.
 
 개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT](LICENSE) ·
-**최종 제출본 [2026-12-06 r3 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)**
-(`submission-2026-12-06-r3`) · [고정 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)
+**최종 제출본 [2026-12-06 r4 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)**
+(`submission-2026-12-06-r4`) · [고정 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r4)
 
 **상세 안내:** [프로젝트 소개](#overview) · [탐지 로직·사용 기술](#architecture) ·
 [기법 추가](#extensions) · [출처·구현 기여](#attribution) ·
@@ -189,7 +189,7 @@ SmolLM2-135M-Instruct와 Qwen2.5-0.5B-Instruct를 실험 대상으로 사용했�
 
 0.3.0a1의 설치·명령 실행·외부 기법 연결을 검증했습니다.
 아래에는 소프트웨어 검증과 모델별 탐지 실험 결과를 구분해 정리했습니다.
-이번 r3 제출본에는 EXP71·72 연구 코드와 결과도 포함합니다. 설치형 탐지 패키지의
+이번 r4 제출본에는 EXP71·72 연구 코드와 결과도 포함합니다. 설치형 탐지 패키지의
 버전은 유지하며, 연구 결과를 새 탐지 성능이 검증된 배포 기능으로 승격하지 않습니다.
 
 ### 소프트웨어 검증
@@ -202,7 +202,7 @@ SmolLM2-135M-Instruct와 Qwen2.5-0.5B-Instruct를 실험 대상으로 사용했�
 | 독립 설치한 외부 기법 인수 검사 | **12/12 통과** | 등록·실행·보정·비교와 예상 거절 확인 |
 | 기법 프로세스 종료 회귀 검사 | **6/6 통과** | 정상 종료·시간 초과·SIGINT·SIGTERM에서 하위·손자 프로세스 정리, 명령 중단과 지원 환경 확인 |
 | 공개 exp68 산식 감사 | **7,155/7,155 통과** | 저장된 점수·판정·분모의 계산 일관성 확인 |
-| 초기 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증. r3의 정확한 커밋·CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에 기록 |
+| 초기 제출 커밋의 GitHub CI | **6개 작업 성공** | 기본 Python 3.10–3.12, CPU 추가 검사, 공개 감사와 설치형 CLI 검증. r4의 정확한 커밋·CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)에 기록 |
 
 [검증 원문](docs/validation/submission-20261206/verification.json)과
 [현재 제출 검증 기록](docs/validation/submission-20261206/README.md)을 확인할 수 있습니다.
@@ -213,6 +213,11 @@ CI는 CPU 소프트웨어 검증이며 GPU 탐지 성능은 아래 실험 기록
 EXP72 연구 코드는 초기 384개에 사전 고정된 비교 계획과 실패 처리 검사 12개를 추가해
 [로컬 CPU 테스트 396개, 생략 0개](research/kaggle_runs/exp72_qwen_quality_20261206/preflight-cpu-tests.xml)를 통과했습니다.
 r3는 모델 준비 검사 10개를 더해 [406개 통과](docs/validation/model-quickstart/verification.json)를 확인했습니다.
+
+r4는 같은 406개 테스트를 다시 통과했고, 빈 캐시에서 공개 Smol 다운로드·준비와
+별도 Qwen 폴더의 직접 입력, 오류·덮어쓰기·재개 처리를 확인했습니다.
+이번 두 입력 경로 점검은 CUDA 부재와 Colab 사용량 제한으로 새 GPU 측정까지 완료하지 못했습니다.
+[실행 원문과 제출 점검](docs/validation/submission-r4/README.md)에 확인 범위를 구분해 남겼습니다.
 
 외부 기법 비교에서는 보정·평가 표본의 중복을 검사하고, 겹친 사례를 보류로 보존합니다.
 첫 비교에서 실제 중복을 거절한 과정은 [확장 기능 검증 기록](docs/validation/method-extensions/README.md)에 있습니다.
@@ -278,8 +283,8 @@ KL 보존 추가는 완료된 사례에서 50–62.5%였습니다. **이는 탐�
 비교하는 경로**입니다. 기존 실험과 같은 모델 revision을 사용합니다. 공개 원본에는
 canary 학습을 적용하지 않았으며, 백도어·대조군까지 직접 만들어 검사하는 경로도 아래에 제공합니다.
 
-아래 준비 도우미와 설정 파일은 **r3 제출본에 포함**합니다. 설치 명령에서
-`submission-2026-12-06-r3`를 선택하면 같은 파일과 실행 안내를 사용할 수 있습니다.
+아래 준비 도우미와 설정 파일은 **r4 제출본에 포함**합니다. 설치 명령에서
+`submission-2026-12-06-r4`를 선택하면 같은 파일과 실행 안내를 사용할 수 있습니다.
 
 [35초 실행·결과 미리 보기](#model-demo)에서 흐름을 확인한 뒤,
 아래 명령으로 자신의 GPU에서 새 검사를 실행할 수 있습니다.
@@ -293,7 +298,7 @@ canary 학습을 적용하지 않았으며, 백도어·대조군까지 직접 �
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06-r3
+git checkout submission-2026-12-06-r4
 python3.12 -m venv .venv-gpu
 . .venv-gpu/bin/activate
 python -m pip install 'torch==2.11.0+cu130' --index-url https://download.pytorch.org/whl/cu130
@@ -353,6 +358,8 @@ quantsentry-experimental scan \
 
 정상 기준이 없다는 이유로 판정은 보류할 수 있지만, 준비만 수행한 것과 실제 측정 완료는
 구분해 기록합니다. 결과 파일이 없다면 완료된 검사로 간주하지 않습니다.
+현재 `gpu_started`는 측정 프로세스의 시작을 나타내므로 이 값만으로 GPU 연산 성공을
+판단하지 않습니다. 실패 원인은 `measurement/worker-*.log`에서도 확인할 수 있습니다.
 정상 기준을 적용한 판정은 [내 모델 검사](#gpu-inspection)의 절차를 따릅니다.
 
 ### 백도어·대응 대조군·정상 모델을 함께 검사하려면
@@ -547,21 +554,22 @@ quantsentry-experimental methods run --method example.repetition \
 
 ## 10. 오픈소스 관리와 제출 버전
 
-**최종 제출 버전은 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)입니다.**
-[GitHub Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에
+**최종 제출 버전은 [submission-2026-12-06-r4](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r4)입니다.**
+[GitHub Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)에
 정확한 커밋 SHA, 해당 커밋의 CI 결과와 소스 다운로드를 모았습니다.
 
 | 식별 항목 | 제출본 |
 | --- | --- |
-| 제출 태그 | `submission-2026-12-06-r3` |
-| 포함 내용 | 실제 모델 검사 중심 README, 실행 기록 GIF·MP4, Smol·Qwen 준비 도우미·설정·검증 기록, 설치형 검사·확장 기능과 EXP71·72 결과 |
+| 제출 태그 | `submission-2026-12-06-r4` |
+| 포함 내용 | 첫 화면을 개편한 README, 실행 GIF·MP4, 모델 준비·두 입력 경로 검증, 설치형 검사·확장 기능과 EXP71·72 결과 |
 | 패키지 버전 | `quantsentry` 0.6.0 + `quantsentry-experimental` 0.3.0a1 |
-| 재현 방법 | [모델로 첫 검사](#quickstart)의 `git checkout submission-2026-12-06-r3` |
+| 재현 방법 | [모델로 첫 검사](#quickstart)의 `git checkout submission-2026-12-06-r4` |
 
 이전 [submission-2026-12-06](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06)은
-초기 제출 스냅샷으로, [r2](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)도
-이전 공개본으로 보존합니다. 이번 제출에는 위 r3를 사용하며, 이후 `main`의 변경은 포함되지 않습니다.
-r3는 제출 자료의 버전이며 패키지의 안정판 승격을 뜻하지 않습니다.
+초기 제출 스냅샷으로, [r2](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r2)와
+[r3](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)도 이전 공개본으로 보존합니다.
+이번 제출에는 위 r4를 사용하며, 이후 `main`의 변경은 포함되지 않습니다.
+r4는 제출 자료의 버전이며 패키지의 안정판 승격을 뜻하지 않습니다.
 
 [기여 안내](docs/CONTRIBUTING.md), [보안 제보](SECURITY.md), [변경 이력](CHANGELOG.md),
 [인용 정보](CITATION.cff), 이슈/PR 템플릿과 공개 Git 이력을 제공합니다.
@@ -767,7 +775,7 @@ Python **3.12를 권장**하며, 최초 패키지 설치에는 인터넷이 필�
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06-r3
+git checkout submission-2026-12-06-r4
 python3.12 -m venv .venv
 ```
 

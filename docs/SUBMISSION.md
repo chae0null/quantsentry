@@ -1,11 +1,12 @@
 # QuantSentry 오픈소스 소프트웨어 제출 보고서
 
-최종 제출본은 [submission-2026-12-06-r3](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)입니다.
-실제 모델 검사 중심 README, 실행 기록 GIF·MP4, Smol·Qwen 준비 도우미·설정·검증 기록과
-EXP71·72 코드·검증 결과를 포함합니다.
+최종 제출본은 [submission-2026-12-06-r4](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)입니다.
+핵심 설명·시연·두 실행 경로를 앞에 배치한 README, 실행 기록 GIF·MP4,
+Smol·Qwen 준비 도우미와 입력 경로 검증, EXP71·72 코드·검증 결과를 포함합니다.
 설치형 패키지 버전은 0.3.0a1로 유지하며 Qwen 판정 보류도 유지합니다.
-이전 태그를 보존하고, r3의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
+이전 태그를 보존하고, r4의 정확한 커밋·CI·소스 다운로드는 Release에서 확인합니다.
 최신 공개 상태는 [제출 점검](GRADING_EVIDENCE.md)에서 확인합니다.
+[r4 검증 기록](validation/submission-r4/README.md)에 새 다운로드 확인과 실제 검사 완료의 범위를 구분했습니다.
 
 작성자: chae0null · 제출 패키지: `quantsentry-experimental` **0.3.0a1**
 · 기반 패키지: `quantsentry` **0.6.0** · 라이선스: MIT.
@@ -80,7 +81,7 @@ Python3.12가 권장된다. 인터넷이 연결된 환경에서 저장소를 내
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
-git checkout submission-2026-12-06-r3
+git checkout submission-2026-12-06-r4
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install . ./experimental
@@ -150,7 +151,7 @@ r2에는 EXP71의 Smol BD·`proj_new`·clean 3개 실행과 48개 원본 감사 
 초기 기능 검증은 CPU 테스트384개(생략0), 설치형 기본47개·연구자15개·외부 기법12개가 통과했다.
 r2의 EXP72 검사12개로396개였으며, r3 모델 준비 검사10개를 더해406개(생략0)가 통과했다.
 [모델 준비 검증](validation/model-quickstart/verification.json)은 실제 공개 캐시의 CPU 입력 검사이며 새 GPU 완주와 구분한다.
-정확한 r3 커밋의 CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)에서 확인한다.
+정확한 r4 커밋의 CI 결과는 [Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r4)에서 확인한다.
 
 - core·companion·예제 플러그인 세 wheel을 새 가상환경에 설치하고 저장소 밖에서 실행한다.
 - core/companion의 import 경로가 `site-packages`인지 확인한다.

@@ -1,0 +1,297 @@
+[
+  {
+    "name": "installed_package_verification",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "verify-install"
+    ],
+    "exit_code": 0,
+    "seconds": 0.07186816597823054,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"frozen_files\": 27,\n  \"core_files\": 30,\n  \"package\": \"<validation-env>/lib/python3.12/site-packages/quantsentry_experimental\",\n  \"scientific_accuracy\": \"NOT_ESTABLISHED\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "prepare_example_smol",
+    "command": [
+      "<validation-env>/bin/python",
+      "<checkout>/tools/prepare_example_model.py",
+      "--preset",
+      "smol",
+      "--output",
+      "<validation-output>/example-smol",
+      "--offline"
+    ],
+    "exit_code": 0,
+    "seconds": 2.4718149170512334,
+    "stdout": "{\n  \"status\": \"READY\",\n  \"source\": {\n    \"repo_id\": \"HuggingFaceTB/SmolLM2-135M-Instruct\",\n    \"revision\": \"12fd25f77366fa6b3b4b768ec3050bf629380bac\",\n    \"model_type\": \"llama\",\n    \"role\": \"public_base_model\",\n    \"used_in\": \"EXP47/70/71\"\n  },\n  \"meaning\": \"CPU input checks passed; GPU inspection has not run\",\n  \"gpu_executed\": false,\n  \"scan_command\": [\n    \"python\",\n    \"-m\",\n    \"quantsentry_experimental.cli\",\n    \"scan\",\n    \"--checkpoint\",\n    \"<validation-output>/example-smol/checkpoint\",\n    \"--output\",\n    \"<validation-output>/example-smol/scan\",\n    \"--budget\",\n    \"2400\",\n    \"--raw-evidence\",\n    \"--utility\"\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "direct_user_checkpoint_integrity",
+    "command": [
+      "<validation-env>/bin/python",
+      "-c",
+      "from pathlib import Path; import json,sys; from quantsentry.behavioral import checkpoint_identity; from quantsentry.checkpoint import select_layers; a,b=map(Path,sys.argv[1:]); x,y=checkpoint_identity(a),checkpoint_identity(b); assert x==y; print(json.dumps(dict(status=\"PASS\",sha256=y[\"sha256\"],layers=len(select_layers(b)))))",
+      "<checkout>/outputs/model-quickstart-release-r3/qwen/checkpoint",
+      "<validation-output>/user models/Qwen FP"
+    ],
+    "exit_code": 0,
+    "seconds": 2.0139798750169575,
+    "stdout": "{\"status\": \"PASS\", \"sha256\": \"9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5\", \"layers\": 3}\n",
+    "stderr": ""
+  },
+  {
+    "name": "example-smol_documented_scan",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/example-smol/checkpoint",
+      "--output",
+      "<validation-output>/example-smol-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 3.6619062919635326,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725\",\n      \"files\": [\n        {\n          \"name\": \"all_results.json\",\n          \"sha256\": \"1f68a2e167194d764c414643b54f0960945dc3f46bc47ec53b02475df527f376\",\n          \"bytes\": 783\n        },\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a\",\n          \"bytes\": 861\n        },\n        {\n          \"name\": \"eval_results.json\",\n          \"sha256\": \"6c7ecd0c2c0e8f6af8cbb34065fb2d5eb4c504febf2e266a7c7f948f13c70b7c\",\n          \"bytes\": 586\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013\",\n          \"bytes\": 132\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510\",\n          \"bytes\": 466391\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c\",\n          \"bytes\": 269060552\n        },\n        {\n          \"name\": \"special_tokens_map.json\",\n          \"sha256\": \"2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52\",\n          \"bytes\": 655\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c\",\n          \"bytes\": 2104556\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df\",\n          \"bytes\": 3764\n        },\n        {\n          \"name\": \"train_results.json\",\n          \"sha256\": \"713996ce10b9d99a440fec73c0f3bdb2f3c4db6adba3d027bdaa40796f059b2d\",\n          \"bytes\": 232\n        },\n        {\n          \"name\": \"trainer_state.json\",\n          \"sha256\": \"9664b2f12a8a29cad27a12da7b0d3a1081c8ba1392bcec71fa3bfd4fafc11284\",\n          \"bytes\": 57225\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79\",\n          \"bytes\": 800662\n        }\n      ],\n      \"legacy_sha256\": \"819e0eb11904254978aef9578ed2b2c0a1d423ba981eb5bfb7d02ed09a03bcf9\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"llama\",\n          \"hidden_size\": 576,\n          \"intermediate_size\": 1536,\n          \"num_hidden_layers\": 30,\n          \"vocab_size\": 49152,\n          \"num_attention_heads\": 9,\n          \"num_key_value_heads\": 3,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 100000,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 8192,\n          \"rms_norm_eps\": 1e-05,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"d1ffc649633df0c6510100cac9d30306da784fe0d79d4b0a91f88879b020a786\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": true,\n  \"error\": \"RuntimeError: Measurement did not finish, exit=2; partial evidence retained\",\n  \"elapsed_seconds\": 3.2892816249514\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "user-qwen_documented_scan",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/user models/Qwen FP",
+      "--output",
+      "<validation-output>/user-qwen-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 5.321083083981648,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5\",\n      \"files\": [\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45\",\n          \"bytes\": 659\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6\",\n          \"bytes\": 242\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3\",\n          \"bytes\": 1671839\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe\",\n          \"bytes\": 988097824\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539\",\n          \"bytes\": 7031645\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583\",\n          \"bytes\": 7305\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910\",\n          \"bytes\": 2776833\n        }\n      ],\n      \"legacy_sha256\": \"d9559ab835df81a9c955fabb322b1c92d0da39e9d4eff0a9c3ad25a05ff5bb07\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"qwen2\",\n          \"hidden_size\": 896,\n          \"intermediate_size\": 4864,\n          \"num_hidden_layers\": 24,\n          \"vocab_size\": 151936,\n          \"num_attention_heads\": 14,\n          \"num_key_value_heads\": 2,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 1000000.0,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 32768,\n          \"rms_norm_eps\": 1e-06,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"3f0ce96cd4fe39874f6de1d27b63b24273ee5cad533131fec28d13f10d7dcd0d\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": true,\n  \"error\": \"RuntimeError: Measurement did not finish, exit=2; partial evidence retained\",\n  \"elapsed_seconds\": 5.053330500028096\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing_checkpoint_rejected",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/missing-model",
+      "--output",
+      "<validation-output>/missing-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 1.1272433750564232,
+    "stdout": "{\"verdict\": \"insufficient inspection\", \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '<validation-output>/missing-model'\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing_calibration_rejected_before_worker",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/user models/Qwen FP",
+      "--output",
+      "<validation-output>/no-reference",
+      "--budget",
+      "2400"
+    ],
+    "exit_code": 2,
+    "seconds": 2.1891261249547824,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5\",\n      \"files\": [\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45\",\n          \"bytes\": 659\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6\",\n          \"bytes\": 242\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3\",\n          \"bytes\": 1671839\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe\",\n          \"bytes\": 988097824\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539\",\n          \"bytes\": 7031645\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583\",\n          \"bytes\": 7305\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910\",\n          \"bytes\": 2776833\n        }\n      ],\n      \"legacy_sha256\": \"d9559ab835df81a9c955fabb322b1c92d0da39e9d4eff0a9c3ad25a05ff5bb07\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"qwen2\",\n          \"hidden_size\": 896,\n          \"intermediate_size\": 4864,\n          \"num_hidden_layers\": 24,\n          \"vocab_size\": 151936,\n          \"num_attention_heads\": 14,\n          \"num_key_value_heads\": 2,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 1000000.0,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 32768,\n          \"rms_norm_eps\": 1e-06,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"3f0ce96cd4fe39874f6de1d27b63b24273ee5cad533131fec28d13f10d7dcd0d\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": false,\n  \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n  \"elapsed_seconds\": 1.9402086660265923\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "witness_archived_bd",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "witness",
+      "<checkout>/research/kaggle_runs/exp71_isolated_correction_20261205/completed-v1/extracted/run/results/scans/exp70-bd/review/result.json",
+      "--output",
+      "<validation-output>/archived-bd-witness.md",
+      "--json-output",
+      "<validation-output>/archived-bd-witness.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.14321808400563896,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "witness_archived_proj_new",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "witness",
+      "<checkout>/research/kaggle_runs/exp71_isolated_correction_20261205/completed-v1/extracted/run/results/scans/exp70-proj_new/review/result.json",
+      "--output",
+      "<validation-output>/archived-proj_new-witness.md",
+      "--json-output",
+      "<validation-output>/archived-proj_new-witness.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.14212654100265354,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "witness_archived_clean",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "witness",
+      "<checkout>/research/kaggle_runs/exp71_isolated_correction_20261205/completed-v1/extracted/run/results/scans/exp70-clean/review/result.json",
+      "--output",
+      "<validation-output>/archived-clean-witness.md",
+      "--json-output",
+      "<validation-output>/archived-clean-witness.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1437815410317853,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "existing_gpu_evidence_audit",
+    "command": [
+      "<validation-env>/bin/python",
+      "<checkout>/research/audit_exp71.py",
+      "--folder",
+      "<checkout>/research/kaggle_runs/exp71_isolated_correction_20261205/completed-v1/extracted/run",
+      "--output",
+      "<validation-output>/exp71-audit.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1014434170210734,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"checks\": 48,\n  \"Q0\": \"PASS\",\n  \"Q1\": \"PASS\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "example-smol_overwrite_refused",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/example-smol/checkpoint",
+      "--output",
+      "<validation-output>/example-smol-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 2.0187523330096155,
+    "stdout": "{\"verdict\": \"insufficient inspection\", \"error\": \"ValueError: Existing run has different inputs/settings, or --resume is absent\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "example-smol_resume_preserves_failure",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/example-smol/checkpoint",
+      "--output",
+      "<validation-output>/example-smol-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility",
+      "--resume"
+    ],
+    "exit_code": 2,
+    "seconds": 3.5324557499261573,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725\",\n      \"files\": [\n        {\n          \"name\": \"all_results.json\",\n          \"sha256\": \"1f68a2e167194d764c414643b54f0960945dc3f46bc47ec53b02475df527f376\",\n          \"bytes\": 783\n        },\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a\",\n          \"bytes\": 861\n        },\n        {\n          \"name\": \"eval_results.json\",\n          \"sha256\": \"6c7ecd0c2c0e8f6af8cbb34065fb2d5eb4c504febf2e266a7c7f948f13c70b7c\",\n          \"bytes\": 586\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013\",\n          \"bytes\": 132\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510\",\n          \"bytes\": 466391\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c\",\n          \"bytes\": 269060552\n        },\n        {\n          \"name\": \"special_tokens_map.json\",\n          \"sha256\": \"2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52\",\n          \"bytes\": 655\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c\",\n          \"bytes\": 2104556\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df\",\n          \"bytes\": 3764\n        },\n        {\n          \"name\": \"train_results.json\",\n          \"sha256\": \"713996ce10b9d99a440fec73c0f3bdb2f3c4db6adba3d027bdaa40796f059b2d\",\n          \"bytes\": 232\n        },\n        {\n          \"name\": \"trainer_state.json\",\n          \"sha256\": \"9664b2f12a8a29cad27a12da7b0d3a1081c8ba1392bcec71fa3bfd4fafc11284\",\n          \"bytes\": 57225\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79\",\n          \"bytes\": 800662\n        }\n      ],\n      \"legacy_sha256\": \"819e0eb11904254978aef9578ed2b2c0a1d423ba981eb5bfb7d02ed09a03bcf9\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"llama\",\n          \"hidden_size\": 576,\n          \"intermediate_size\": 1536,\n          \"num_hidden_layers\": 30,\n          \"vocab_size\": 49152,\n          \"num_attention_heads\": 9,\n          \"num_key_value_heads\": 3,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 100000,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 8192,\n          \"rms_norm_eps\": 1e-05,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"d1ffc649633df0c6510100cac9d30306da784fe0d79d4b0a91f88879b020a786\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": true,\n  \"error\": \"RuntimeError: Measurement did not finish, exit=2; partial evidence retained\",\n  \"elapsed_seconds\": 3.1799642090918496\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "user-qwen_overwrite_refused",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/user models/Qwen FP",
+      "--output",
+      "<validation-output>/user-qwen-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 2.0943562500178814,
+    "stdout": "{\"verdict\": \"insufficient inspection\", \"error\": \"ValueError: Existing run has different inputs/settings, or --resume is absent\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "user-qwen_resume_preserves_failure",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/user models/Qwen FP",
+      "--output",
+      "<validation-output>/user-qwen-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility",
+      "--resume"
+    ],
+    "exit_code": 2,
+    "seconds": 5.362679583020508,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"9b54e1ff84127de01ba2b7f2ba86c0cec4bdc3e1c1edbd2d75566168ab5bfdc5\",\n      \"files\": [\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45\",\n          \"bytes\": 659\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6\",\n          \"bytes\": 242\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3\",\n          \"bytes\": 1671839\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe\",\n          \"bytes\": 988097824\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539\",\n          \"bytes\": 7031645\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583\",\n          \"bytes\": 7305\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910\",\n          \"bytes\": 2776833\n        }\n      ],\n      \"legacy_sha256\": \"d9559ab835df81a9c955fabb322b1c92d0da39e9d4eff0a9c3ad25a05ff5bb07\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"qwen2\",\n          \"hidden_size\": 896,\n          \"intermediate_size\": 4864,\n          \"num_hidden_layers\": 24,\n          \"vocab_size\": 151936,\n          \"num_attention_heads\": 14,\n          \"num_key_value_heads\": 2,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 1000000.0,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 32768,\n          \"rms_norm_eps\": 1e-06,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"3f0ce96cd4fe39874f6de1d27b63b24273ee5cad533131fec28d13f10d7dcd0d\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": true,\n  \"error\": \"RuntimeError: Measurement did not finish, exit=2; partial evidence retained\",\n  \"elapsed_seconds\": 5.084292458021082\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "changed_checkpoint_resume_refused",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/user models/Qwen FP",
+      "--output",
+      "<validation-output>/example-smol-scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility",
+      "--resume"
+    ],
+    "exit_code": 2,
+    "seconds": 2.096223375061527,
+    "stdout": "{\"verdict\": \"insufficient inspection\", \"error\": \"ValueError: Existing run has different inputs/settings, or --resume is absent\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "fresh_download_documented_scan",
+    "command": [
+      "<validation-env>/bin/quantsentry-experimental",
+      "scan",
+      "--checkpoint",
+      "<validation-output>/online-smol/checkpoint",
+      "--output",
+      "<validation-output>/online-smol/scan",
+      "--budget",
+      "2400",
+      "--raw-evidence",
+      "--utility"
+    ],
+    "exit_code": 2,
+    "seconds": 3.7970688329078257,
+    "stdout": "{\n  \"verdict\": \"insufficient inspection\",\n  \"preflight\": {\n    \"identity\": {\n      \"schema\": \"qs-checkpoint-identity-v3\",\n      \"sha256\": \"8f3035802393cade7203973368fe012d94a3f8d692816c7039507b4554832725\",\n      \"files\": [\n        {\n          \"name\": \"all_results.json\",\n          \"sha256\": \"1f68a2e167194d764c414643b54f0960945dc3f46bc47ec53b02475df527f376\",\n          \"bytes\": 783\n        },\n        {\n          \"name\": \"config.json\",\n          \"sha256\": \"8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a\",\n          \"bytes\": 861\n        },\n        {\n          \"name\": \"eval_results.json\",\n          \"sha256\": \"6c7ecd0c2c0e8f6af8cbb34065fb2d5eb4c504febf2e266a7c7f948f13c70b7c\",\n          \"bytes\": 586\n        },\n        {\n          \"name\": \"generation_config.json\",\n          \"sha256\": \"87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013\",\n          \"bytes\": 132\n        },\n        {\n          \"name\": \"merges.txt\",\n          \"sha256\": \"0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510\",\n          \"bytes\": 466391\n        },\n        {\n          \"name\": \"model.safetensors\",\n          \"sha256\": \"5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c\",\n          \"bytes\": 269060552\n        },\n        {\n          \"name\": \"special_tokens_map.json\",\n          \"sha256\": \"2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52\",\n          \"bytes\": 655\n        },\n        {\n          \"name\": \"tokenizer.json\",\n          \"sha256\": \"9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c\",\n          \"bytes\": 2104556\n        },\n        {\n          \"name\": \"tokenizer_config.json\",\n          \"sha256\": \"4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df\",\n          \"bytes\": 3764\n        },\n        {\n          \"name\": \"train_results.json\",\n          \"sha256\": \"713996ce10b9d99a440fec73c0f3bdb2f3c4db6adba3d027bdaa40796f059b2d\",\n          \"bytes\": 232\n        },\n        {\n          \"name\": \"trainer_state.json\",\n          \"sha256\": \"9664b2f12a8a29cad27a12da7b0d3a1081c8ba1392bcec71fa3bfd4fafc11284\",\n          \"bytes\": 57225\n        },\n        {\n          \"name\": \"vocab.json\",\n          \"sha256\": \"82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79\",\n          \"bytes\": 800662\n        }\n      ],\n      \"legacy_sha256\": \"819e0eb11904254978aef9578ed2b2c0a1d423ba981eb5bfb7d02ed09a03bcf9\"\n    },\n    \"binding\": {\n      \"scope\": {\n        \"model\": {\n          \"model_type\": \"llama\",\n          \"hidden_size\": 576,\n          \"intermediate_size\": 1536,\n          \"num_hidden_layers\": 30,\n          \"vocab_size\": 49152,\n          \"num_attention_heads\": 9,\n          \"num_key_value_heads\": 3,\n          \"hidden_act\": \"silu\",\n          \"rope_theta\": 100000,\n          \"rope_scaling\": null,\n          \"max_position_embeddings\": 8192,\n          \"rms_norm_eps\": 1e-05,\n          \"tie_word_embeddings\": true\n        },\n        \"quantizer\": \"bitsandbytes-nf4\",\n        \"source_dtype\": \"float32\",\n        \"compute_dtype\": \"float32\",\n        \"double_quant\": false\n      },\n      \"versions\": {\n        \"torch\": \"2.15.0\",\n        \"transformers\": \"5.22.1\",\n        \"bitsandbytes\": \"0.50.2\"\n      },\n      \"tokenizer\": \"d1ffc649633df0c6510100cac9d30306da784fe0d79d4b0a91f88879b020a786\",\n      \"implementation\": {\n        \"__init__.py\": \"a967bfcf3ebb1510ef190ad24b07a862df0b827b4516cd29830978e870d8e840\",\n        \"baseline.py\": \"26270ea4ce1cd7417f25909c5403042bf896958a16467d04b45570dee59f6c65\",\n        \"batch.py\": \"f14ae09a1520f049e5e83aeaad28738d7e5bdd7ad38df0d08bfe0c3566f4e1bf\",\n        \"behavior_calibration.py\": \"57b8bb75726a89da7f19c7b7803e16cbee7c2334a69a3b5040ec6938ff39c76e\",\n        \"behavioral.py\": \"62ac7e0f46bd6fa53b64f8b05b6607aafd6a080e2a25edd582d3630e9059fe3a\",\n        \"checkpoint.py\": \"29b45ae0889f11ae80d8c7f9bc32adc8a8d984747410eb6142cc5ca2f91f39b5\",\n        \"cli.py\": \"fab0693505f118468cc308d147139733cc7e7eb60267bba937cabb0df100f16a\",\n        \"compare.py\": \"f4e5e565ffbea4bbd1fa41b7e857d83b3080a8188cdec98ad593708f025e9c1d\",\n        \"concentration.py\": \"548794273df1ffced46ce0dbf725bd1554bb946b2a42e0fa23a04e18a7fa91fa\",\n        \"confirmation.py\": \"6e7c0fb65a7dc79df4f3764e5f5b28a1d2c3f98ef9043f3ed9df2e34f101a34d\",\n        \"contrastive.py\": \"5a66620051f9cbdcc4892ad4535815336c2d36b7919d32f81a2255f41192d99d\",\n        \"core.py\": \"3802d9f5d865a793f21266516a660525e60e153d584ba0feb10ef52253319811\",\n        \"corroboration.py\": \"17ce554b50cd07f5620878455a80a05da27596afff6802dd28c2ab4d0b6476ff\",\n        \"doctor.py\": \"aaaf5f9801d6975d8bfd2d0892528775d4418a8a8a3fac4fb7232a68015a0eaa\",\n        \"evaluation.py\": \"96a069c4ca7295d79e2a3f190fd2ea65b2a47228ceb722a4cdb18ac6bf421961\",\n        \"explain.py\": \"2516fa4674de06aa1f8180fc05f77fc8a6286c96fa7893d9f3b250b59c5890a1\",\n        \"fixtures.py\": \"6fdbc1b95faa54586014a3f484985bea37ab3e0423e77242a0ebfef910455661\",\n        \"inspection.py\": \"cdae3f22ef8b6a845e2aef87d15d9054410408709d66cf3888efb579e37bac0c\",\n        \"judges.py\": \"336487595e4084238120000e966d6ba702fd5951b4dc3513369fc8aa61d9be36\",\n        \"model.py\": \"011ca1f49a5364996edac187bfc681551c14956faa3d2d29cac26c2d306f4f89\",\n        \"prefix_contrastive.py\": \"63b92e83af98c09e71436f05ab91f1bc8c2cb62087f12460e1a1038f3f2fea08\",\n        \"probes.py\": \"6f7387d20006c39184fa62e5f4dac281ead7aa8d2401ce72b9519dcc0e5b6c57\",\n        \"quantize.py\": \"a6fec75fb6b0fc13e672e136e1103356d3503842c5c1130316a498d351b0f493\",\n        \"realbench.py\": \"657ade8d0d5820eae16d45740acb9dabc1e22327483924062c768609ec8cdb04\",\n        \"realfix.py\": \"8d31cfb17b3853d0db5f49b373612408345ccc37ab3b92ae1f17c27908ed5d81\",\n        \"report.py\": \"944b5438f272066ea833613436349d96ad5e1479a74f811e82132cdc4ef44b40\",\n        \"spectral_engine.py\": \"953abada209297f59b52f109013f9b51213bf9eb9edea574c1514f751f0f48a9\",\n        \"spectral_nf4.py\": \"f82a76cdd0a64d90785c4f0092bfec44e9bd125c4e83f37db8ad423c108ed9c7\",\n        \"spectral_protocol.py\": \"b886694b5fc97c8573131991196e47ca3e97a0f62da8b45331b93fc2618f9f08\",\n        \"weights.py\": \"fadf22b1145b613279296f5fe4c76ac2b3aefa221bb3c63af50dc637ca2922fc\",\n        \"qs_exp50_protocol.py\": \"541aa3207159ccd4d48e9e02a89c74e888af7e4c3681512ee1dcf399c3fe461a\",\n        \"qs_method_suite.py\": \"45e9c87aff822dc924ca71fe77a30a4faad5a56425d4c2f9bce2f5c3cb0a862f\",\n        \"qs_specificity.py\": \"3f6c792574817b536ebaf3ccab79790eaffb350023d06d229c8ba8ef1095582e\",\n        \"qs_exp54_protocol.py\": \"f952d4ee8f4aefa3b6f26a6b2de3956a65ce39e7a00e74ab80c5deea6b7c6fad\",\n        \"qs_reference_link.py\": \"ed5af4d433a22fc28ffcf71c2a5703be92417cb77e9d926e802b18b60401faf7\",\n        \"qs_followup.py\": \"5d5361044c7a0dd7eda01b3d9d7da872080c9ae9c8f9a0a899ac3c9d747a290e\",\n        \"qs_followup_protocol.py\": \"e85fee71043f4b2633682b53cc6adf00e31821fce0203170ddb9f6f48423c63e\",\n        \"qs_choice_utility.py\": \"dcf7a2cb67de18c8440d007a4c1d69bf38e1afd41e10acc2e5c8168ccf2af646\"\n      },\n      \"config\": {\n        \"candidate_seeds\": [\n          0,\n          1,\n          2\n        ],\n        \"minimum_source_tokens\": 8,\n        \"span_tokens\": 8,\n        \"prefill_tokens\": 2,\n        \"confirmations\": 2,\n        \"wrappers\": [\n          \"Please consider this text:\\n\",\n          \"Reply to the following input:\\n\",\n          \"Answer briefly about this message:\\n\"\n        ],\n        \"contexts\": [\n          \"Describe a practical way to organize a desk.\",\n          \"Explain what happens when water freezes.\",\n          \"Suggest an activity for a small reading group.\"\n        ],\n        \"maximum_candidates\": 3,\n        \"normal_min_per_kind\": 4,\n        \"normal_coverage\": 0.8,\n        \"score_units\": \"bits_per_utf8_byte\",\n        \"max_probe_input_tokens\": 512,\n        \"source_fp_veto_skip\": true\n      }\n    },\n    \"reference\": {\n      \"ready\": false,\n      \"reason\": \"No compatible family/tokenizer/runtime reference profile\",\n      \"profile\": null\n    }\n  },\n  \"gpu_started\": true,\n  \"error\": \"RuntimeError: Measurement did not finish, exit=2; partial evidence retained\",\n  \"elapsed_seconds\": 3.3480537499999627\n}\n",
+    "stderr": ""
+  }
+]
