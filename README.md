@@ -1,35 +1,58 @@
 # QuantSentry
 
-**텀프로젝트 최종 제출본: [2026-12-06 r3 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)**
-· 고정 태그: `submission-2026-12-06-r3` · [해당 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)
+**LLM 모델 파일을 받아 양자화 전후의 의심 행동을 탐색하고, 입력·응답 근거를 남기는
+연구자용 오픈소스 백도어 검사 도구입니다.**
 
-**LLM 가중치를 받아 FP 원본과 NF4 양자화 모델을 실제로 실행하고, 조건부 백도어가 의심되는 입력과 응답을 찾는 연구자용 오픈소스 검사 도구입니다.**
+| 넣는 것 | 도구가 하는 일 | 얻는 결과 |
+| --- | --- | --- |
+| 공개 예제 또는 사용자의 **원본 모델 가중치** | 원본(FP)·4비트 양자화(NF4) 비교 → **의심 입력 탐색·응답 재확인** | 입력·두 모델의 응답·점수·판정 사유가 담긴 **근거 보고서** |
 
-같은 모델이라도 메모리 사용량을 줄이기 위해 양자화하면 응답이 달라질 수 있습니다.
-QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에서도 그 행동이 반복되는지
-확인한 뒤, 원본과 양자화 모델의 응답·점수·적용 조건을 함께 저장합니다.
-결과는 의심 입력, 두 모델의 응답, 점수, 판정 사유가 연결된 보고서로 제공합니다.
-모델을 배포하기 전 위험을 조사하거나 탐지 기법을 비교하는 연구에 사용할 수 있으며,
-다른 연구자는 자기 분석 기법을 별도 패키지로 추가해 같은 증거에서 비교할 수 있습니다.
+<a id="model-demo"></a>
 
-**처음에는 [실험에 사용한 공개 모델을 준비해 직접 검사](#quickstart)하고,
-이후 [자기 모델의 체크포인트](#gpu-inspection)로 바꾸어 실행할 수 있습니다.**
+### 실행과 결과를 35초로 보기
 
-개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT 라이선스](LICENSE) ·
-[공개 저장소](https://github.com/chae0null/quantsentry) · [GitHub Actions](https://github.com/chae0null/quantsentry/actions)
+![모델 파일 준비, FP/NF4 실행, 세 모델의 측정 결과와 최종 판정](docs/media/model-demo/model-inspection.gif)
 
-| 항목 | 현재 제공 범위 |
+[MP4 영상](docs/media/model-demo/model-inspection.mp4) ·
+[텍스트로 보기](docs/media/model-demo/transcript.txt) ·
+[원본 기록·재생성 방법](docs/media/model-demo/README.md)
+
+실제 모델 준비 출력과 **기존 EXP71 GPU 기록**을 연결해 대기 시간을 압축한 영상입니다.
+실시간 화면 녹화나 새 GPU 실행은 아니며, 세 모델의 측정 완료와 최종 판정 보류를 그대로 보여줍니다.
+
+### 이 프로젝트에서 구현한 핵심
+
+- **탐색과 재확인 연결:** 원본·양자화 모델의 차이가 큰 입력을 찾고 다른 문맥에서도 응답이 반복되는지 확인합니다.
+- **검토 가능한 근거와 평가:** 입력·응답·정상 기준·실패·재개 기록을 보존하고 고정된 조건으로 기법을 비교합니다.
+- **다른 연구자의 기법 추가:** 별도 Python 패키지의 분석 기법을 공통 API로 실행·보정·비교할 수 있습니다.
+
+### 두 가지 방법으로 시작하기
+
+| **[① 공개 예제 모델로 첫 검사](#quickstart)** | **[② 내 모델 검사](#gpu-inspection)** |
 | --- | --- |
-| 대상 사용자 | 모델 가중치와 GPU 환경을 다루는 보안·양자화 연구자 |
-| 실행 방식 | 모델 가중치를 입력받는 CLI. 실제 FP/NF4 검사는 CUDA GPU에서 실행; 준비 파일 검사와 저장 증거 검토는 CPU 가능 |
-| 제출 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
-| 검증 현황 | 제출본 CPU 테스트 406개, 설치형 검사 74개, 공개 증거 재계산 통과 |
-| 판정 적용 | 모델 계열·환경에 맞는 정상 기준 사용. 기준이 없으면 판정 보류. [모델별 결과와 지원 범위](#validation) |
+| 준비 도우미로 실험에 사용한 Smol 모델을 내려받은 뒤 검사합니다. | 준비된 로컬 모델 폴더를 검사 명령에 직접 전달합니다. |
+| `prepare_example_model.py` → `scan` | `scan --checkpoint /path/to/fp-model` |
 
-[프로젝트 소개](#overview) · [탐지 로직과 사용 기술](#architecture) ·
-[검증 결과](#validation) · [현재 한계와 개선 방향](#roadmap) ·
-[모델로 첫 검사](#quickstart) · [내 모델 검사](#gpu-inspection) · [CPU 데모](#cpu-demo) ·
-[내 기법 추가하기](#extensions) · [출처와 구현 기여](#attribution) ·
+실제 FP/NF4 검사는 **Linux·NVIDIA CUDA GPU**가 필요합니다. 호환 정상 기준이 없으면
+증거를 수집해도 최종 판정을 보류합니다. GPU 없이 출력 형식을 살펴보려면 [CPU 데모](#cpu-demo)를 이용하세요.
+
+### 어디까지 확인했나요?
+
+| 구분 | 확인한 내용 |
+| --- | --- |
+| **소프트웨어 동작** | 제출본 CPU 테스트 **406개**, 설치형 검사 **74개** 통과. [r3 CI 6개 작업 성공](https://github.com/chae0null/quantsentry/actions/runs/47657807153) |
+| **기존 GPU 실행** | EXP71의 Smol BD·대응 대조군(`proj_new`)·정상 모델 **3개 실행 완료**, 원본 감사 48/48 통과 |
+| **탐지 성능 연구** | Qwen 판정은 보류 중이며, 새로운 독립 모델에서의 탐지율·오탐률 검증은 진행 과제 |
+
+테스트 통과 수와 GPU 실행 완료는 탐지 정확도를 뜻하지 않습니다.
+[모델별 결과와 근거](#validation), [현재 한계와 개선 방향](#roadmap)에서 범위를 확인할 수 있습니다.
+
+개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT](LICENSE) ·
+**최종 제출본 [2026-12-06 r3 Release](https://github.com/chae0null/quantsentry/releases/tag/submission-2026-12-06-r3)**
+(`submission-2026-12-06-r3`) · [고정 버전 소스](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06-r3)
+
+**상세 안내:** [프로젝트 소개](#overview) · [탐지 로직·사용 기술](#architecture) ·
+[기법 추가](#extensions) · [출처·구현 기여](#attribution) ·
 [제출 버전](#submission) · [용어 해설](#glossary) · [보충 설명](#notes)
 
 <a id="overview"></a>
@@ -38,7 +61,7 @@ QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에�
 
 QuantSentry는 **모델 검사 CLI, 근거 보고서, 탐지 기법 비교·확장 기능**을 하나의
 연구 작업 흐름으로 묶은 Python 소프트웨어입니다. 모델 가중치와 GPU 환경을 다루는
-보안·양자화 연구자가 검사 결과를 직접 검토하고 다음 실험을 설계하는 데 초점을 둡니다.
+보안·양자화 연구자가 배포 전 위험을 조사하고, 검사 결과를 검토하며 다음 실험을 설계하는 데 초점을 둡니다.
 
 ### 어떤 문제를 다루나요?
 
@@ -258,19 +281,8 @@ canary 학습을 적용하지 않았으며, 백도어·대조군까지 직접 �
 아래 준비 도우미와 설정 파일은 **r3 제출본에 포함**합니다. 설치 명령에서
 `submission-2026-12-06-r3`를 선택하면 같은 파일과 실행 안내를 사용할 수 있습니다.
 
-### 실행과 결과 미리 보기 · 35초
-
-![모델 파일 준비, FP/NF4 실행, 세 모델의 측정 결과와 최종 판정](docs/media/model-demo/model-inspection.gif)
-
-[MP4 영상](docs/media/model-demo/model-inspection.mp4) ·
-[텍스트로 보기](docs/media/model-demo/transcript.txt) ·
-[원본 기록과 영상 재생성 방법](docs/media/model-demo/README.md)
-
-공개 Smol 모델 준비 명령을 새로 실행한 출력과 **기존 EXP71 GPU 실행 기록**을
-연결한 요약 영상입니다. 로그·JSON을 화면으로 렌더링했으며 대기 시간을 압축했습니다.
-GPU 구간은 새 실행이나 실시간 화면 녹화가 아닙니다. 세 모델의 측정 완료와
-정상 기준 부족으로 인한 최종 판정 보류를 그대로 보여줍니다.
-아래 명령을 따라 하면 자신의 GPU에서 새 검사를 실행할 수 있습니다.
+[35초 실행·결과 미리 보기](#model-demo)에서 흐름을 확인한 뒤,
+아래 명령으로 자신의 GPU에서 새 검사를 실행할 수 있습니다.
 
 ### 1단계: GPU 검사 환경 설치
 
