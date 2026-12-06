@@ -10,11 +10,16 @@ QuantSentry는 차이가 나타나는 입력을 탐색하고, 다른 문맥에�
 개인 텀프로젝트 · 작성자/관리자 **chae0null** · [MIT 라이선스](LICENSE) ·
 [공개 저장소](https://github.com/chae0null/quantsentry) · [GitHub Actions](https://github.com/chae0null/quantsentry/actions)
 
+**텀프로젝트 제출 버전은 [submission-2026-12-06](https://github.com/chae0null/quantsentry/tree/submission-2026-12-06)입니다.**
+제출 코드는 커밋 [`e306f9d5d6861f5175de99b1edaa4e5d15ba3fd2`](https://github.com/chae0null/quantsentry/commit/e306f9d5d6861f5175de99b1edaa4e5d15ba3fd2)에
+고정되어 있으며, [해당 커밋의 CI 6개 작업](https://github.com/chae0null/quantsentry/actions/runs/47551150953)이 모두 통과했습니다.
+평가·재현에는 아래 설치 명령처럼 이 태그를 선택하세요. `main`의 후속 문서·개발 변경과 제출 코드를 구분합니다.
+
 | 항목 | 현재 제공 범위 |
 | --- | --- |
 | 대상 사용자 | 모델 가중치와 GPU 환경을 다루는 보안·양자화 연구자 |
 | 실행 방식 | 터미널에서 사용하는 CLI. 저장된 증거 검토는 CPU, 새 모델 검사는 CUDA GPU 사용 |
-| 최신 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
+| 제출 기능 패키지 | `quantsentry-experimental` **0.3.0a1** — 기반 패키지 `quantsentry` **0.6.0**과 함께 설치 |
 | 현재 검증 수준 | 설치·명령 실행·공개 증거 재계산을 검증한 **실험적 연구 도구** |
 | 남은 한계 | 독립적인 탐지 정확도와 Qwen 성능은 미확립. 모델의 안전을 인증하지 않음 |
 
@@ -76,6 +81,7 @@ Python **3.12를 권장**하며, 최초 패키지 설치에는 인터넷이 필�
 ```sh
 git clone https://github.com/chae0null/quantsentry.git
 cd quantsentry
+git checkout submission-2026-12-06
 python3.12 -m venv .venv
 ```
 
